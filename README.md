@@ -31,6 +31,8 @@ The proposed argument passes to a stationary limit of a hypothetical sequence of
 
 Use Python 3.10 or later, a C++17 compiler, GNU Make and Z3. The Python scripts use only the standard library. The SMT runner accepts either the `z3` executable on `PATH` or a system `libz3` discoverable through `ctypes`.
 
+On macOS with Homebrew, run `brew install z3` to install the solver. Run `z3 -version` to confirm that the executable is on `PATH`.
+
 ```sh
 make check
 ```

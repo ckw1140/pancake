@@ -23,6 +23,14 @@ notes:
 formal:
 	$(PYTHON) formal/check.py
 
+# Some Apple Command Line Tools installations omit the SDK's libc++ headers
+# from the default search path. Leave custom compilers and include paths alone.
+ifeq ($(shell uname -s),Darwin)
+ifeq ($(origin CXX):$(shell command -v g++),default:/usr/bin/g++)
+finite: export CPLUS_INCLUDE_PATH ?= $(shell xcrun --show-sdk-path)/usr/include/c++/v1
+endif
+endif
+
 finite:
 	$(PYTHON) verification/check.py
 
