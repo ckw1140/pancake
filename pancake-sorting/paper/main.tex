@@ -12,7 +12,7 @@
  pdfsubject={Prefix reversals, local limits and finite case analysis}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink}Prefix reversals and local limits}
-\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\quad 22 DEC 2026}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\quad 23 DEC 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}Pancake sorting\quad / \quad Proposed proof}
 \fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -44,7 +44,7 @@
 \begin{document}
 \thispagestyle{opening}
 \noindent{\sffamily\bfseries\small\color{teal}COMBINATORICS\quad / \quad RESEARCH DRAFT
-\hfill 22 DECEMBER 2026}\par
+\hfill 23 DECEMBER 2026}\par
 \vspace{3pt}
 \noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
 \noindent{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}
@@ -58,7 +58,7 @@ nonquantitative improvement of the coefficient \(4/3\) in the upper bound
 of Qin, Sun and Wang. Our construction varies the spacing of marks in the
 target order. Three suitably placed gaps of length four recover the initial
 phase and save one reversal in the two-plan estimate. We argue that a
-sequence with asymptotic cost \(4n/3\) would have a stationary local limit
+sequence with limiting cost ratio at least \(4/3\) would have a stationary local limit
 in which such a modification is impossible. Finite tests reduce this
 obstruction to a relation between lines of the two orders. That relation
 forces one line to meet at least three lines of the opposite order and at
@@ -80,11 +80,14 @@ and every \(P,Q\) on \(n\) letters,
 \]
 \end{claim}
 
-Theorem 1 of Qin, Sun and Wang \cite{qsw}, hereafter \qsw, gives
-\(\limsup f(n)/n\le 4/3\). If the claim fails, there is a sequence with
-\(n\to\infty\) and
+Qin, Sun and Wang \cite{qsw}, hereafter \qsw, obtain an asymptotic
+upper bound of \(4/3\). We use their plan construction and estimates.
+If the proposed claim fails, for each \(j\ge1\) we can choose a size
+\(n_j\) larger than all previous choices and orders with
+\(d(P_{n_j},Q_{n_j})/n_j>4/3-1/j\). Thus along a sequence of sizes,
+written simply as \(n\), we have
 \begin{equation}\label{eq:tight}
-                       d(P_n,Q_n)/n\longrightarrow 4/3.
+               \liminf_{n\to\infty}d(P_n,Q_n)/n\ge 4/3 .
 \end{equation}
 Interchanging the two orders preserves distance. Reversing either order
 changes it by at most one. We will use all these symmetries on the same
@@ -244,6 +247,14 @@ successive lists in one interval, include the ordinary operation owning
 one intervening cut as a preliminary step. Include each such operation
 only once. We choose the special tests with disjoint neighborhoods
 containing these operations, as detailed in Section~\ref{sec:transfer}.
+Fix the order and directions of these preliminary rows. They form a
+prefix of the special operation and cease to be separate operations.
+Table~\ref{tab:tests} gives at most 11 named cuts in at most eight
+units. Expanding a quartet adds two cuts within the units. At most
+seven intervening gaps require ordinary operations of at most four
+cuts each. Thus the special operation has at most \(11+2+7\cdot4=41\)
+cuts.
+
 After the preliminary steps, a list starts with a free left end and
 the only additional links between lists can pair their right ends.
 Indeed, an earlier operation can split a stretch, or join preceding
@@ -261,12 +272,17 @@ gain links, always at their right ends. This restores the stretch
 invariant and proves the induction over operations.
 
 \caseof{Conflicts and signs}
+Here the conflicts to be covered are those at boundaries between
+whole operations. Intermediate rows of an unfinished operation need
+not satisfy the same conflict bound.
 Record every interval met by each operation. On the target side a
 shared interval suffices to cover all conflicts by the backward trace
 argument. On the input side also join operations meeting intervals linked
 by endpoints of an \(E\)-path. The stretch invariant covers every shared
-piece. Each interval has at most \(K\) cuts and meets only boundedly
-many operations for fixed \(K\). This bounds both conflict degrees.
+piece. On the target side an operation meets \(O(K)\) intervals,
+each with at most \(K\) cuts. On the input side it meets at most 41
+intervals, each linked to at most \(K\) others. Thus both conflict
+degrees are \(O(K^2)\).
 Where both colors meet, they use opposite ends of the letter. Where
 only one assigns ends, the contracting side adopts that assignment.
 Fix a correspondence for isolated letters. This gives the sign
@@ -287,13 +303,18 @@ side the pair is now \((xy),z\) and the cut before \(xy\) is a root.
 There was no crossing exchange involving the arrow \(x\to y\).
 An incoming arrow to the item is at the \(x\) end and the contact to
 \(z\) at the \(y\) end. Thus the item's initial orientation agrees on
-the two sides. Whole-item reversals lift to prefix reversals, using
-the signed-piece convention of \cite[Sections 2 and 5.3]{qsw}.
+the two sides. Keep the two physical ends of the contracted item
+identified even if cleanup leaves it isolated. We need the signed
+construction in \cite[Sections 2 and 5.3]{qsw}. The final reordering
+there aligns both the positions and the signs of the common pieces.
+Reversing a prefix of items reverses their order and each item's
+internal order. After expansion this is a single prefix reversal of
+the original letters. Thus every signed step lifts without extra cost.
 
 For \(m\) contractions the number of items and the retained edge count
 each fall by \(m\). With ordinary marks this gives
 \(d(P,Q)\le 4n/3-m+O(n/K+1)+o(n)\), using the interval cleanup of
-Section~\ref{sec:transfer}. A positive limiting density contradicts
+Section~\ref{sec:transfer}. A positive density along any subsequence contradicts
 \eqref{eq:tight} by first fixing \(K\) large.
 \end{proof}
 
@@ -333,7 +354,7 @@ B12 & \texttt{wb vr ut a c f} & \texttt{abc wru vtf} &288&4,051&101\\
 2g & \texttt{wb vr da c u e} & \texttt{vabc wru de} &384&4,051&0\\
 B3 & \texttt{wb vr ua c} & \texttt{vabc wru} &48&73&14\\
 \midrule
-Total &&&&415,201&134\\
+Total &&&5,046&415,201&134\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -345,7 +366,8 @@ Discard assignments with a closed component. Each open component gives
 a visit row. Try all orders of rows and both traversals of every row.
 A lowercase cut outputs \(L\), an uppercase or barred cut outputs \(R\).
 For each candidate verify the multiset of physical contacts against
-the prescribed paths. Every row here has at most six visits.
+the prescribed paths. In this table the longest row has five visits
+before the quartet expansion and seven after it.
 
 \caseof{Quantifiers and execution}
 For each family we require one plan such that for every matching of its
@@ -362,7 +384,15 @@ a deletion follows the original trace or stops sooner. Thus it suffices
 to try maximal matchings. A second implementation independently tries
 all partial matchings as well. It generates feasible presentations by
 inverting the visits, and traces through all earlier contacts directly.
-The two programs classify the same 134 families as failures.
+These two programs classify the same 134 families as failures.
+
+For example, consider \(\mathtt{c\mid ua\mid vrwb}\) and
+\(\mathtt{uac\mid vr\mid wb}\) in \typ{B3}. Each family admits four
+tail matchings. Each matching admits a plan, but any one plan works
+for at most three of the four. Choosing the plan after the matching
+would miss exactly these two failures. Of the other 132 families,
+121 already fail with no links, and 11 admit a plan for the empty
+matching but fail for some nonempty matching.
 
 \caseof{An ordinary pair expanded to a quartet}
 A companion pair \(de\) in a test may itself have been exchanged.
@@ -384,8 +414,12 @@ compressed lists. This also applies to a companion pair on the main line.
 
 The remaining argument treats every failed family as a possible
 obstruction. It requires no assertion that these families are
-intrinsically infeasible.
+intrinsically infeasible. Table~\ref{tab:tests} also includes two
+redundant successes. In \typ{1c} the input unit requires \(b\to a\)
+and in \typ{2f} it requires \(b\to c\). Both would be common
+adjacencies, which Lemma~\ref{lem:common} excludes in the limit.
 
+\clearpage
 \section{Passing between finite orders and lines}\label{sec:transfer}
 \subsection{The rooted limit}
 Root the directed two-colored graph \(P_n\cup Q_n\) at a uniform
@@ -400,19 +434,17 @@ path of that color joins them. There can be several lines of either color
 in one connected limit graph.
 
 Moving the root one step in either direction along either color
-preserves its law, by counting roots in the finite paths. We also use
-the mass-transport identity \cite{al} for nonnegative measurable rules
-\(m\) on doubly rooted graphs,
-\begin{equation}\label{eq:mtp}
-  \mathbb E\sum_y m(G,o,y)=\mathbb E\sum_x m(G,x,o).
-\end{equation}
-For bounded-distance pairs and finite ball events this follows by
-interchanging the two finite sums before taking the limit. Uniqueness
-of measures on the generating events extends the equality for bounded
-distances, and monotone convergence removes the distance bound. A
-null event at the root is absent throughout the component almost surely,
-by the countably many finite words in the four root shifts. In
-particular Lemma~\ref{lem:common} rules out every common adjacency.
+preserves its law. In the finite paths this changes a uniform root
+distribution only at the endpoints. This stationarity suffices for the
+bounded mass transports below (see \cite{al}). A null event at the root
+is absent throughout the component almost surely, by the countably
+many finite words in the four root shifts. In particular
+Lemma~\ref{lem:common} rules out every common adjacency.
+
+The line and distance events used below are measurable. Existence of
+a path of one color is a countable union of finite ball events.
+For fixed named letters all finite order comparisons and possible
+list breaks are determined by these events and the intervening paths.
 
 When needed, choose one residue class modulo three uniformly and
 independently on each \(Q\)-line. One construction enumerates vertices
@@ -456,73 +488,94 @@ gaps exceeds the number of length-two gaps. Assume the individual tests
 are separated far enough to protect their finite data and preliminary
 operations. Then \eqref{eq:tight} is impossible.
 \end{prp}
+\newpage
 \begin{proof}
-We give the order of the cutoffs explicitly.
+\textbf{Finite data first.}\enspace For one test collect the possible named letters, both possible partners
+of an external letter and the flanking marks of a possible quartet.
+Protect the finite \(P\)-interval between each two of these letters on
+the same \(P\)-line. Enlarge this set by a fixed number of steps to
+include incident requests and the ordinary operations owning the
+intervening cuts. The name of an input cut is the final letter of its
+contracted item. Finding its owner uses only the neighboring pair or
+quartet and the incident arrows, even when the contracted chain is long.
+On each \(Q\)-line touched so far, protect the interval spanned by the
+selected points. These last intervals preserve phases and require no
+further search for intervening input cuts.
 
-\caseof{Finite data first}
-Bound the number of changes, all finite \(P\)-paths used in the tests,
-all finite \(Q\)-distances witnessing line membership, and the full
-intervals of changed phase. Include both partner choices, the marks of
-any exchanged pair and a fixed neighborhood of the intervening cuts
-large enough to contain their ordinary operations. This is possible
-because ordinary pairs and quartets use only a bounded number of
-successor and neighbor steps. Include the paths to the test centers in
-the two-colored graph as well. By countable union we can fix one
-finite radius \(R\) and finite data of positive probability \(\rho\).
-When several tests are selected below, we first bound individual
-radii, then separate the individual tests, then bound the entire
-arrangement. A phase interval within one arrangement may cover a
-condition of another test if it supplies the required local phase.
+Bound these individual radii before separating the tests. A changed
+interval of one test may cover a condition of another if it supplies
+the required local phase. Next bound the whole arrangement, including
+the spans over which phases change, the paths from the root to all the
+tests and a margin for endpoint cleanup. Record separately each
+required infinite distance in one color. By countable union we can
+fix finite data, a common radius \(R\) for the whole arrangement and
+an upper bound \(m\) on the number of prescribed target intervals,
+on an event of probability \(\rho>0\).
 
 \caseof{The interval scale second}
-Fix \(K\) arbitrarily large compared with this data. Replace each
-required infinite distance in a single color by distance greater than
-\(K\) in that color. The resulting conditions depend on a finite ball
-for this fixed \(K\). Their limiting probability is at least \(\rho\),
-independently of \(K\), since the original event implies them. Divide
-both finite orders into intervals of length at most \(K\) with
-\(\lambda=\lceil n/K\rceil\). Points at distance greater than \(K\)
-cannot lie in the same interval. Excluding roots within a fixed
-two-colored radius of the interval ends costs \(O_R(n/K+1)\) roots.
+Write \(V(t)=2\cdot3^t-1\), an upper bound on the size of a ball of
+radius \(t\) in a graph of degree at most four. Fix \(K\) arbitrarily
+large with \(K\ge32V(R)/\rho\). Require each recorded infinite distance
+to exceed \(K\) in the corresponding color. This test depends on a
+finite ball for fixed \(K\), and the original event implies it.
+Consequently, for all sufficiently large \(n\ge K\), at least
+\(\rho n/2\) roots qualify. Divide each order into
+\(\lambda=\lceil n/K\rceil\) intervals of size at most \(K\).
+Excluding roots within radius \(R\) of an interval endpoint costs
+at most \(4\lambda V(R)\le\rho n/4\) roots. Finite intervals in the
+protected data stay intact. Points with single-color distance greater
+than \(K\) cannot belong to one interval of that color.
 
 \caseof{Phase selection and packing}
-Choose an independent uniform phase on each target interval. Only
-boundedly many intervals have prescribed phases for any one candidate.
-Coincident prescriptions on the same line were fixed consistently in
-the finite data. Distinct lines used in the prescription are now in
-distinct intervals. Thus the chance of matching is bounded below
-independently of \(K\). By expectation some choice leaves a positive
-density of candidates for all sufficiently large fixed \(K\).
-Greedily retain disjoint protected neighborhoods, using the degree
-bound four. This loses only a factor depending on \(R\). We pack the
-actual data of radius \(R\), never the balls used to decide the
-distance tests at scale \(K\). All changes return to the starting
-phase outside their protected spans. Hence the choices can be made
-simultaneously.
+Fix one acceptable phase on each prescribed target interval of each
+candidate. Consistent prescriptions on the same line stay consistent,
+and distinct prescribed lines occupy different intervals. Independent
+uniform phases on the target intervals therefore retain each candidate
+with probability at least \(3^{-m}\). Linearity of expectation gives
+an assignment retaining at least \(\rho n/(4\cdot3^m)\) candidates.
+Choosing one and deleting all candidates within distance \(2R\)
+removes at most \(V(2R)\) at a time. We can therefore place at least
+\[
+             \frac{\rho n}{4\cdot3^m V(2R)}
+\]
+arrangements with disjoint protected balls. Detecting long single-color
+distances may require looking out to radius \(K\). The packing bound
+uses only \(R\), fixed first. Each change restores the starting phase
+beyond its protected span, so these placements are simultaneous.
 
 \caseof{Cleanup}
-At each interval endpoint remove the entire \(E\)-component there and
-all arrows incident with that component, at cost \(O(n/K+1)\), as in
-\cite[Section 3]{qsw}. The selected neighborhoods avoid these boundary
-changes. Next perform the target splitting of Section~\ref{sec:target}.
-If a deleted arrow affects a protected short path or an operation
-needed in a test, discard the special contacts of the affected test
-and all requests incident with its special paths. Leave the phases as
-chosen. No sender is added. Newly exposed internal cuts are unrequested
-roots and former senders leave their two cuts grouped as before.
-Any surviving facing pair retains its intervening witness, or has
-additional intervening cuts. This costs \(O_R(n/K+1)\) edges because
-the protected data include the adjacent operations and are disjoint.
-The intact special operations still have their preliminary cuts.
-All remaining unused cuts can be visited singly.
+At each interval endpoint remove its whole \(E\)-component and all
+arrows incident with that component, as in \cite[Section 3]{qsw}.
+Every such path has at most five letters. This costs \(O(\lambda)\)
+edges, and the protected margins keep the chosen tests intact.
+The incomplete gaps at the interval ends also cost \(O(\lambda)\).
 
-Each retained arrangement contributes at least \(1/3\) before losses.
-For some \(\eta>0\) independent of \(K\) we obtain
+Now perform the target splitting of Section~\ref{sec:target}. Breaking
+cycles of large components and detaching subtrees of size at least \(K\)
+deletes at most \(2n/K\) requests. Each deleted request can touch at
+most two disjoint protected sets. When it affects a test or a necessary
+preliminary operation, drop that test's special paths and all requests
+incident with them. These incident requests and their endpoints lie
+within the protected data, so no further test is damaged. A preliminary
+operation no longer needed can be executed as an ordinary operation.
+
+Leave the phases and the groups of indices unchanged. No new sender
+appears. A former sender leaves its two cuts in the same group, and
+newly exposed internal cuts are unrequested roots. Every surviving
+waiting pair still has its intervening cut in its group. Intact tests
+retain their preliminary operations. All remaining unused cuts can be
+visited singly. The extra loss is \(O_R(\lambda)\).
+
+Each arrangement contributes at least \(1/3\) before losses. With
+\(\eta=\rho/(12\cdot3^m V(2R))>0\), independent of \(K\), this gives
 \[
-  |E|+|F|\ \ge\ 2n/3+\eta n-O_R(n/K+1).
+     |E|+|F|\ge 2n/3+\eta n-O_R(\lambda).
 \]
-Take \(K\) sufficiently large first, and then \(n\) sufficiently large
-in \eqref{eq:plans}. This contradicts \eqref{eq:tight}.
+Fix \(K\) large enough that the interval losses here and in
+\eqref{eq:plans} sum to at most \(\eta n/2\) for large \(n\).
+With the operation bounds now fixed, the remaining \(o(n)\) term is
+at most \(\eta n/4\) for sufficiently large \(n\). This contradicts
+\eqref{eq:tight}.
 \end{proof}
 
 \section{Counting the obstructions on one line}\label{sec:count}
@@ -538,7 +591,7 @@ Suppose with positive probability this residue has no successful test
 anywhere on the line. Choose the residue through the root, translating
 the root if necessary. The conditioned law is stationary under
 translation by three along the line. All assertions through
-Section~\ref{sec:mixed} concern this event.
+Section~\ref{sec:endpoints} concern this event.
 
 \subsection{Two positions per center}
 For \(x=b-2,\ y=b+2,\ a=b-1,\ c=b+1\), call the center \typ{F} if
@@ -577,9 +630,13 @@ the requests for \(J(S)\) defining \(T\) have distinct sources disjoint
 from \(U\cup S\). Each center has therefore recorded two distinct
 positions without collision. Group the line into blocks
 \((3i,3i+1,3i+2)\). Each sends two units of mass to the blocks of its
-records and receives at most two. Stationarity under the block shift
-equates expected receipts and emissions by summing over displacements.
-The expected deficit is zero. Countably many shifts give saturation
+records and receives at most two. For each integer displacement the
+expected mass sent that far equals the expected mass received from the
+opposite displacement, by stationarity under the block shift. Sum
+first over displacements of absolute value at most \(t\), then let
+\(t\) grow. Both counts are bounded by two and the outgoing count
+tends to two. Thus the expected deficit is zero, with no moment
+assumption on the displacement. Countably many shifts give saturation
 everywhere.
 \end{proof}
 
@@ -738,59 +795,54 @@ The first two force \(a\goesto c\). Reflect and translate so that
 \[
                  b=0,\qquad v=-2,\qquad a=-1,\qquad c=1.
 \]
-Follow the finite trace from \(a\) to \(c\) backwards. At a current
-letter \(z_j=3j+1\), initially \(j=0\), its predecessor on the trace
-is in \(T\). Therefore \(J(z_j)=3j+2\in S\). Let its successor be
-\(3k\), and index the data at center \(3k\) by \(k\). We have
-\[
-          w_k=3j+2,\qquad r_k=z_j,\qquad v_k=\pred(z_j).
-\]
-A mark of residue 2 lies to the right of its center, and all remaining
-cases have distance at least five. Thus \(3j+2\ge 3k+5\), so \(k<j\).
+By Lemma~\ref{lem:tt}, \(a\in T\). Saturation gives a unique
+center \(H\) whose recorded letter \(v_H\) is \(a\). It cannot be of
+type \typ{A}. The only center adjacent to \(a\) is zero, which already
+uses \(v=-2\). Thus \(H\) is of type \typ{B}. The mark \(a=-1\) has
+residue two and lies to the right of \(H\), so \(H\le -3\).
 
-If \(v_k\ne a\), it is intermediate and is preceded on the trace by a
-letter of \(D\). It cannot belong to a \(T,T\) pair. By
-Lemma~\ref{lem:tt} the center \(3k\) is \typ{A}. The letter \(v_k\)
-is a neighbor of \(3k<0\) and a skippable mark in the test at zero.
-The only possibility is \(v_k=3k+1=z_k\). Repeat with \(j=k\).
-The trace is finite, so eventually \(v_k=a\). This last center is
-\typ{B}, since the only center adjacent to \(a\) is zero and \(k<0\).
+If \(H\le -6\), its type is \typ{B12}, with
+\(t_H=J(a)=v\) and \(f_H=-3\). By the failure list in
+Lemma~\ref{lem:tt}, the next listed letter after \(t_H\) must be
+\(w_H,v_H\) or \(f_H\). But the actual next letters are \(r\in S\)
+and \(h\in C\). We have \(|r|\ge4\), hence \(r\ne v_H,f_H\).
+If \(r=w_H\), then \(s(a)=r_H=J(r)=w\), and \(a\to w\to0\)
+blocks \(a\goesto c\). Moreover \(h\ne-3\). Indeed \(w\le-5\)
+implies \(r\le-4\) has residue two and \(h\le r-5\), while
+\(w\ge5\) implies \(r\ge4\) has residue one and \(h\ge r+5\).
+The letter \(h\) lies in \(C\), so it cannot be skipped or equal
+\(w_H,v_H\in D\). This excludes all three possible next letters.
 
-Suppose \(k\le-2\). Then \(a\) is distant and the type is \typ{B12},
-with \(t_k=-2=v,\ f_k=-3\). The actual next letters after \(v\)
-are \(r\in S\) and \(h\in C\). The required next listed letter after
-\(t_k\) would be \(w_k,v_k\) or \(f_k\). We have \(r\ne v_k=a\).
-If \(r=w_k\), then \(r_k=w\), whence \(a\to w\to 0\) interrupts
-\(a\goesto c\). Also \(h\ne-3\). Indeed \(w\le-5\) gives \(r\le-4\)
-sending to a center further left, while \(w\ge5\) gives \(r\ge4\)
-sending to one further right, by the mark residues. The unskippable
-\(h\) therefore excludes all three possibilities.
-
-We must have \(k=-1,\ j=0\). Now \(u_k=0\) and \(t_k=v\). The
-actual \typ{B} edge \(u_k\to t_k\) yields
-\(w\to b\to v\to r\), completing the proof.
+Consequently \(H=-3\). Its distant mark \(w_H\) is either at least
+\(2\) or at most \(-8\). In the former case \(r_H\ge1\) has residue
+one. In the latter \(r_H\le-7\) has residue two. In either case
+\(s(a)=r_H\) is unmarked in the test at zero. Since \(a\goesto c\),
+this forces \(r_H=c=1\). Hence \(w_H=2\) and \(u_H=0\).
+As \(t_H=J(a)=v\), the actual \typ{B} edge \(u_H\to t_H\) gives
+\(w\to b\to v\to r\), as required.
 \end{proof}
 
-\subsection{Mixed pairs}\label{sec:mixed}
+\subsection{The endpoints of every center}\label{sec:endpoints}
 \begin{prp}\label{lem:all}
 Almost surely each residue of every \(Q\)-line has a successful test,
 possibly with one external phase restriction.
 \end{prp}
 \begin{proof}
-On the conditioned line the mean numbers of \(S,T\) positions per
-block are each one, by the separate transports of the two records.
-Lemma~\ref{lem:ss} bounds the first number by one on each pair. Hence
-every pair is mixed almost surely, and Lemma~\ref{lem:tt} eliminates
-both \typ{B} types.
+By Lemma~\ref{lem:ss}, \(J(S)\subseteq T\). Thus \(s(T)\subseteq T\)
+and any trace from \(T\) stays in \(T\). In \typ{B12}, the next
+listed letter after \(t\in T\) is \(w,v\) or \(f\). The first and
+last lie outside \(T\), while \(t\goesto v\) has already been
+excluded. In \typ{B3}, the surviving words in \eqref{eq:b3} require
+\(a\in T\) to trace to \(c\) or \(w\). As \(w\in S\), this forces
+\(c\in T\).
 
-Every \(T\) position is now used exactly once as \(v=a\) in \typ{A}.
-A position in \(D\) neighbors just one center, so the other endpoint
-\(c\) at each center belongs to \(S\). Also \(r=J(w)\in T\) and
-\(s(T)=J(S)=T\). From \(r\) we cannot trace to \(u,c,w\).
-From \(c\in S\) we cannot trace to \(a\) or \(w\). Each of the eleven
-\typ{A} failures requires at least one of those five transitions.
-This contradicts the assumed absence of success. Translation, the
-three possible residues and countably many root shifts give the claim.
+In \typ{A} we have \(a=v\in T\) and \(r=J(w)\in T\). If \(c\in S\),
+then \(r\) cannot trace to \(u,c,w\), and \(c\) cannot trace to
+\(a,w\). Each of the eleven failed words needs one of those five
+transitions. Hence \(c\in T\) here as well. Both neighbors of
+every center belong to \(T\). They exhaust \(D\), contradicting
+the existence of a recorded \(w\in S\) at each center. Taking all
+three residues and countably many root shifts proves the claim.
 \end{proof}
 
 \section{Consequences of phase incompatibility}\label{sec:phase}
@@ -867,25 +919,23 @@ Allowing the endpoint \(b+1\), we conclude
                   0<v-1\le b.
 \end{equation}
 
-Send each internal edge to its opposite-direction companion
-\(v\to1\), reflecting the construction for a left-pointing edge.
-The map is injective. From the direction of the image we recover which
-neighbor of its target was the original source, and its successor is
-unique. Transport one unit from the source to the source of the image.
-Equation~\eqref{eq:mtp} shows that every internal edge is hit almost
-surely, since the incoming count is bounded by the outgoing indicator.
-Transporting the bounded weight \(L/(1+L)\) of the image length \(L\)
-then equates its mean with the original mean. Strict increase and
-\eqref{eq:companion} force equality of lengths. Thus \(b+1\to1\).
+Apply the companion bound in both orientations of \(P\) and \(Q\).
+All four bounds hold on the same limit graph by \eqref{eq:tight}
+and a finite intersection of probability-one events. For an edge with
+endpoints \(i<j\), there is a companion with left endpoint \(i+1\)
+and one with right endpoint \(j-1\), each of length at most \(j-i\).
+For \(i\to j\) the first follows by translation. Apply the bound to
+the reversed \(P\) with reflected coordinates for the second. For
+\(j\to i\) reverse the roles.
 
-Apply the same conclusion to the reversed order \(P\), permissible
-by \eqref{eq:tight}. This yields \(b-1\to-1\) in the original order.
-Iteration gives all unit translates of the original edge with alternating
-directions. For odd \(b\), a vertex has two outgoing edges. For even
-\(b\), every vertex of this line has both its predecessor and successor
-there. In that event the success guaranteed by
-Proposition~\ref{lem:all} needs no external condition, contradicting
-Lemma~\ref{lem:unique}.
+If a line contains an internal edge, take one of least positive
+length \(d\) on that line. Both companions have length \(d\) and
+hence are its two unit translates. Induction gives an edge with
+endpoints \(x,x+d\) for every \(x\). At \(x\) the two distinct
+incident edges to \(x-d\) and \(x+d\) must be one incoming and one
+outgoing edge. Every predecessor and successor on the line is therefore
+internal. The success from Proposition~\ref{lem:all} needs no external
+phase restriction, contradicting Lemma~\ref{lem:unique}.
 \end{proof}
 
 \section{The last obstruction and the two orders}\label{sec:last}
@@ -902,8 +952,10 @@ residues \(q_1,q_2,q_3\). The ordering on \(B\) may differ from that
 on \(A\).
 
 \begin{lem}\label{lem:detour}
-Almost surely \(H=A\), and every such sufficiently separated triple
-satisfies
+Almost surely \(H=A\). Fix a bound on individual test radii for which
+all residues recur in both directions on \(A\) and \(B\). For every
+triple as above within this bound, sufficiently separated in the
+two-colored graph in terms of the bound, we have
 \begin{equation}\label{eq:block}
              \pi_B(q_1-1)=p=\pi_B(q_3+1).
 \end{equation}
@@ -926,19 +978,30 @@ Alternatively start \(B\) in phase \(q_3\). Place the short gap between
 at the three points are \(q_3,q_3,q_3-1\). The last long gap has
 center residue \(q_3+1\), giving the other equality.
 
-For clarity, first use stationarity as in Lemma~\ref{lem:unique} on
-both lines to choose recurrent sets of the required residues with
-bounded individual test radii. Their bounds may be fixed on an event
-of positive probability if the claimed obstruction fails with positive
-probability. Separate the three centers and their predecessors by more
-than the resulting fixed margins. Injectivity of the predecessor map
-excludes only finitely many choices at each step. In the intervening
-gap on \(B\), choose the short gap in the required phase away from
-the finitely many protected balls. Their sizes are uniformly bounded
-at this stage. The additional long gap can be taken arbitrarily far
-out on the specified side, avoiding these balls and all predecessors
-in the finite changed span of \(A\). Bound the full configuration
-only after these choices. Each successful alternative would now satisfy
+Here are the choices of distances. Every point now admits a \typ{0}
+test of some finite radius. Apply the stationarity argument of
+Lemma~\ref{lem:unique} at each integer radius on both lines. For each
+residue there is a finite radius for which the eligible set is
+nonempty, hence unbounded in both directions. Take a common upper
+bound over the six sets. This bound can be fixed on a positive
+probability event if the proposed obstruction fails with positive
+probability.
+
+Let \(M\) bound the number of vertices forbidden by the protected
+neighborhood of one center, including the separation margin, and let
+\(u\) bound the clearance needed at a predecessor for the local phase.
+Choose the centers in order, outside the previously forbidden balls,
+with predecessor distances on \(B\) greater than
+\(2u+3(3M+1)\). Injectivity excludes only finitely many new choices
+at each step. This separation also follows from sufficiently large
+two-colored distance, since each predecessor is one edge from its
+center. Between consecutive predecessors, after the two margins,
+at least \(3M+1\) positions of the required residue remain available
+for the short gap. The three balls exclude at most \(3M\) of them.
+Choose the additional long gap arbitrarily far on the prescribed side.
+Exclude the finitely many positions whose predecessors fall in the
+changed span on \(A\) enlarged by the required clearance. Bound the
+whole configuration only now. Each successful alternative would satisfy
 Proposition~\ref{lem:transfer}.
 \end{proof}
 
@@ -951,19 +1014,20 @@ The three predecessor residues in increasing order thus read
 The residue maps satisfy \(\pi_B\circ\pi_A=\mathrm{id}\).
 \end{lem}
 \begin{proof}
-Choose four centers on \(A\) of residues \(p-1,p,p+1,p-1\) in that
-order, with separations sufficient for either consecutive triple.
-Write the two triples of predecessor residues in \(B\)-order as
-\((q,q-1,q+1)\) and \((q',q'-1,q'+1)\). Then
+Choose four centers on \(A\) in order of residues \(p-1,p,p+1,p-1\),
+using the same radius bound and separation for both triples. Each
+triple can be tested separately. The first uses starting phase \(p\)
+and the second uses \(p+1\).
+When the window slides, both the minimum and the maximum of its
+three predecessor positions must change. An unchanged extreme would
+force the same value of \(\pi_B\) to equal both \(p\) and \(p+1\)
+by \eqref{eq:block}. Thus the departing point is one extreme and
+the arriving point the opposite extreme. Both points have residue
+\(x=\pi_A(p-1)\), so
 \[
-                    \pi_B(q-1)=p,\qquad \pi_B(q'-1)=p+1 .
+       \{\pi_B(x-1),\pi_B(x+1)\}=\{p,p+1\}.
 \]
-Thus \(q'\ne q\). The two common positions have the same relative
-order. For \(q'=q-1\), deleting the first \(A\)-center removes the
-leading \(q\) in the first triple, and the unused value of \(\pi_B\)
-gives \(\pi_B(q)=p-1\). For \(q'=q+1\) it removes the trailing
-\(q+1\) and \(\pi_B(q+1)=p-1\). The removed residue is
-\(\pi_A(p-1)\) in either case. Vary \(p\) to finish.
+Bijectivity leaves \(\pi_B(x)=p-1\). Varying \(p\) gives the claim.
 \end{proof}
 
 \begin{proof}[Conclusion of the proposed proof]
@@ -978,42 +1042,51 @@ Interchange \(P,Q\) on the same sequence and use the color-swapped
 rooted limit. By Lemma~\ref{lem:detour} with the colors exchanged,
 each \(Q\)-line alternates between just two \(P\)-lines. Both
 almost-sure conclusions hold simultaneously, a contradiction.
-This excludes \eqref{eq:tight}. Combining with \cite[Theorem 1]{qsw}
-would give \(\limsup f(n)/n<4/3\), and any positive \(\delta\) smaller
-than the gap would suffice for all sufficiently large \(n\).
+Thus no sequence can satisfy \eqref{eq:tight}. The negation of the
+proposed claim would produce just such a sequence, as shown in
+Section~\ref{sec:start}.
 \end{proof}
 
+\clearpage
 \section{Reproducibility and scope of verification}\label{sec:scope}
 The accompanying repository separates three levels of evidence.
 \begin{enumerate}
 \item \textbf{Finite enumeration.}
 The forward program generates 1,019,451 maximal matching states over
-415,201 families. The inverse program generates 1,950,056 states when
-all partial matchings are included. Both classify precisely the same
-134 exceptions. The comparison checks the individual words as well as
-the counts. A separate finite calculation tries all
-\(3\cdot6^2\cdot24=2,592\) phase and ordering choices for
-Lemma~\ref{lem:inverse}.
+415,201 families. The inverse program generates 1,950,056 states
+including every partial matching. A third implementation executes
+signed reversals and tracks the neighboring stretches. It replays
+all 1,949,804 states of the passing families, including 1,923,466
+replays with a companion expanded to a quartet. All three agree on
+the same 134 failures, word for word. A separate check reconstructs
+the table entries for 18,302 local coordinate assignments under the
+stated absorption and saturation rules. Among the 2,592 choices of
+phases and orders in Lemma~\ref{lem:inverse}, 36 block both triples.
 \item \textbf{Partial formalization.}
 The SMT-LIB files give arithmetic and finite logical implications
 for the gain estimate, the restrictions in \typ{B3}, the phase
-obstruction, the companion bound, the four-center argument, the invariance of residues along a walk and the
-final counting contradiction. Each file first tests consistency of its
+obstruction, the companion bound, the four-center argument, the invariance of
+residues along a walk and the final counting contradiction. Each file first tests consistency of its
 hypotheses and then asks for a counterexample. The solver is trusted
 for the resulting answers. The translation of the mathematical
 hypotheses into formulas is a separate review obligation.
+An optional Lean development checks conditional arguments for signed
+expansion, phase selection, packing, saturation, the failure words
+and the final contradiction for the two orders. It assumes the geometric
+interpretation of the words and the applicability of the plan estimates.
 \item \textbf{Mathematical review.}
 In particular the extension of the two plans in Section~\ref{sec:plans},
 the completeness of the reduction to the table, the protection and
 cleanup in Proposition~\ref{lem:transfer}, and the stationary arguments
 in Sections~\ref{sec:count}--\ref{sec:last} require human verification.
-The programs do not certify the claim of Section~\ref{sec:start} or the results
-of \qsw. The claim concerns all permutations for sufficiently large
+The programs do not certify the claim of Section~\ref{sec:start}
+or the results of \qsw. The claim concerns all permutations for sufficiently large
 orders and gives no explicit improved coefficient.
 \end{enumerate}
-Run \file{make check} from the repository root to replay the checks.
-The repository includes the individual failed families, the encodings
-and the exact checks performed on them.
+From the repository root run \file{make check-pancake} to replay the
+finite and SMT checks. The optional command is
+\file{python3 pancake-sorting/formal/lean/check.py} with Lean 4.19.0.
+The verification guide lists the mathematical inputs to each check.
 
 \begin{thebibliography}{9}
 \raggedright

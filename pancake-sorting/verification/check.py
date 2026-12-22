@@ -1,13 +1,15 @@
-"""Cross-check the two finite programs, the exception data and their uses."""
+"""Cross-check the three finite programs, the exception data and their uses."""
 
 from collections import Counter
 import csv
+from io import StringIO
 from itertools import permutations, product
 from math import comb, factorial
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 
@@ -81,7 +83,7 @@ def check_contacts(units, paths, plan):
     got = Counter()
     assert sorted("".join(plan).lower()) == sorted(letters)
     for row in plan:
-        assert 1 <= len(row) <= 6
+        assert 1 <= len(row) <= 5
         for x, y in zip(row, row[1:]):
             got[tuple(sorted((actual[x], actual[turn(y)])))] += 1
     assert got == target
@@ -131,18 +133,97 @@ def check_consequences(name, failed):
 
 def four_centers():
     triples = list(permutations(range(3)))
-    count = both = 0
+    count = both = one_side = one_window = 0
     for alpha, beta, p, order in product(triples, triples, range(3), permutations(range(4))):
         def blocked(skip, phase):
             residues = [alpha[(p + i - 1) % 3] for i in order if i != skip]
-            return beta[(residues[0] - 1) % 3] == phase == beta[(residues[-1] + 1) % 3]
+            return (beta[(residues[0] - 1) % 3] == phase,
+                    beta[(residues[-1] + 1) % 3] == phase)
 
         count += 1
-        if blocked(3, p) and blocked(0, (p + 1) % 3):
+        first = blocked(3, p)
+        second = blocked(0, (p + 1) % 3)
+        inverse = beta[alpha[(p - 1) % 3]] == (p - 1) % 3
+        if all(first) and all(second):
             both += 1
-            assert beta[alpha[(p - 1) % 3]] == (p - 1) % 3
-    assert count == 2592 and both > 0
+            assert inverse
+        # Negative controls: either omission admits false inverse conclusions.
+        if not inverse and first[0] and second[0]:
+            one_side += 1
+        if not inverse and all(first):
+            one_window += 1
+    assert (count, both, one_side, one_window) == (2592, 36, 72, 288)
     print(f"Four centers: {count} choices, {both} with both triples blocked.")
+    print(f"False conclusions with one side: {one_side}, one window: {one_window}.")
+
+
+def state_counts(m):
+    """Count families, maximal states and all states without visiting a plan."""
+    families = maximal = states = 0
+    for r in range(1, m + 1):
+        # Unsigned Lah number, then choose j disjoint unordered pairs of lists.
+        lists = factorial(m) * comb(m - 1, r - 1) // factorial(r)
+        matchings = [factorial(r) // (2**j * factorial(j) * factorial(r - 2*j))
+                     for j in range(r // 2 + 1)]
+        families += lists
+        maximal += lists * matchings[-1]
+        states += lists * sum(matchings)
+    return families, maximal, states
+
+
+def check_table(cases, counts):
+    """Compare the displayed table, including its totals, with the computation."""
+    source = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    table = source.split(r"\label{tab:tests}", 1)[1].split(r"\end{tabular}", 1)[0]
+    _, body, footer = table.split(r"\midrule")
+
+    def fields(line):
+        line = line.strip()
+        assert line.endswith(r"\\")
+        return [re.sub(r"\\texttt\{([^}]*)\}", r"\1", col.strip()).replace(",", "")
+                for col in line[:-2].split("&")]
+
+    rows = [fields(line) for line in body.splitlines() if line.strip()]
+    assert len(rows) == len(cases) == len(counts)
+    for row, case, (name, plans, families, _, failures) in zip(rows, cases, counts):
+        assert row == [name, case["units"], case["paths"], str(plans),
+                       str(families), str(failures)], (name, row)
+    sums = [sum(row[i] for row in counts) for i in (1, 2, 4)]
+    assert fields(footer.split(r"\bottomrule")[0]) == ["Total", "", "", *map(str, sums)]
+    print("All 17 manuscript rows and the totals agree with the enumeration.")
+
+
+def check_signed(program, cases, counts):
+    output = subprocess.check_output([program], input=(HERE / "cases.tsv").read_bytes())
+    stats, header, words = output.partition(b"case\tfamily\n")
+    assert header and header + words == (HERE / "exceptions.tsv").read_bytes(), \
+        "Signed replay did not reproduce the exact exception archive"
+    rows = list(csv.DictReader(StringIO(stats.decode("ascii")), delimiter="\t"))
+    total = rows.pop()
+    assert total["case"] == "total" and len(rows) == len(counts)
+    for row, case, expected in zip(rows, cases, counts):
+        fields = ("plans", "families", "states", "failures")
+        assert (row["case"], *(int(row[k]) for k in fields)) == expected, row
+        confirmed = int(row["confirmed_states"])
+        assert confirmed + int(row["states_in_failed_families"]) == int(row["states"])
+        companion = any(len(path) == 2 for path in case["paths"].split())
+        assert int(row["quartet_replays"]) == (confirmed if companion else 0)
+        profile = ("empty_fail", "linked_fail", "adaptive_only")
+        assert int(row["failures"]) == sum(int(row[k]) for k in profile)
+        assert 1 <= int(row["max_row"]) <= 5
+        expanded = int(row["max_expanded_row"])
+        assert expanded in (range(1, 8) if companion else (0,))
+
+    expected_totals = dict(plans=5046, families=415201, states=1950056, failures=134,
+                           confirmed_states=1949804, quartet_replays=1923466,
+                           states_in_failed_families=252, max_row=5, max_expanded_row=7,
+                           empty_fail=121, linked_fail=11, adaptive_only=2)
+    for key, value in expected_totals.items():
+        combine = max if key.startswith("max_") else sum
+        assert int(total[key]) == combine(int(row[key]) for row in rows) == value, key
+    print("Signed replay: 1,949,804 confirmed states, 1,923,466 quartet replays.")
+    print("Failures: 121 infeasible with no links, 11 blocked by nonempty matchings.")
+    print("Two B3 failures admit matching-dependent plans only (best fixed coverage 3/4).")
 
 
 def compile_cpp(directory, stem):
@@ -158,11 +239,14 @@ def run(program, payload):
 
 
 def main():
+    for script in ("boundary.py", "catalogue.py"):
+        subprocess.run([sys.executable, "-B", HERE / script], check=True)
     four_centers()
     cases = records("cases.tsv")
     assert len(cases) == len({c["case"] for c in cases}) == 17
     expected = records("exceptions.tsv")
     actual = []
+    counts = []
     totals = [0] * 4
     with tempfile.TemporaryDirectory() as directory:
         forward = compile_cpp(directory, "forward")
@@ -185,10 +269,8 @@ def main():
             label, nplans, nfamilies, nstates, nfailed, *others = line.split()
             assert name == label and len(candidates) == int(nplans)
             assert families == int(nfamilies)
-            # Unsigned Lah numbers count partitions into nonempty ordered lists.
-            m = len(units)
-            assert families == sum(comb(m-1, k-1)*factorial(m)//factorial(k)
-                                   for k in range(1, m+1))
+            assert (families, maximal, int(nstates)) == state_counts(len(units)), name
+            counts.append((name, len(candidates), families, int(nstates), nbad))
             assert nbad == int(c["failures"]) == int(nfailed) == len(set(failed)) == len(failed)
             assert sorted(failed) == sorted(others)
             check_consequences(name, failed)
@@ -196,10 +278,12 @@ def main():
             row = [families, maximal, int(nstates), nbad]
             totals = [a + b for a, b in zip(totals, row)]
             print(f"{name:>4} {len(candidates):8} " + " ".join(f"{x:10}" for x in row))
-    assert totals == [415201, 1019451, 1950056, 134]
-    assert actual == expected
+        assert totals == [415201, 1019451, 1950056, 134]
+        assert actual == expected
+        check_table(cases, counts)
+        check_signed(compile_cpp(directory, "signed"), cases, counts)
     print("Totals        " + " ".join(f"{x:10}" for x in totals))
-    print("Both classifiers agree with the archive and all exception checks passed.")
+    print("All three classifiers agree with the archive and all exception checks passed.")
 
 
 if __name__ == "__main__":

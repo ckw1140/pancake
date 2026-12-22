@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 QUERIES = (
     "01_gain", "02_b3", "03_retreat", "04_phases",
     "05_companion", "06_inverse", "07_incidence", "08_walk",
+    "09_b3_center",
 )
 
 
