@@ -9,10 +9,11 @@ This collection began with a question about sorting pancakes. It now brings toge
 | Study | Central question | Manuscript |
 | --- | --- | --- |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
+| [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
 | [Pancake sorting](paper/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](paper/pancake-bound.pdf) · [TeX](paper/main.tex) |
 
-These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The other two studies give their own hypotheses and arguments. Neither assumes the proposed bound.
+These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The companion notes, cover study and addendum give their own hypotheses and arguments, independently of that bound.
 
 ## How the ideas connect
 
@@ -21,6 +22,8 @@ These manuscripts are research drafts. The proposed pancake bound remains open t
 3. **Cover extrema, §§2–3.** A cell in a Latin square supplies two resources, its column and its symbol. A switch between transversals must change at least three rows. Section 3 uses that restriction to count the transversals that survive.
 
 For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
+
+The [addendum](cover-extrema/addendum/README.md) fixes the square to be an addition table and requires one retained cell per row to lie on the diagonal. For addition modulo 109, it sharpens the earlier upper bound of **8,192** to an exact maximum of **4,096**. It also refines the count of independent switches for edge colorings.
 
 ## Reproduce the computations
 
@@ -31,6 +34,7 @@ Run these commands from the repository root. The Python scripts use the standard
 | Pancake sorting | `make check-pancake` | [Verification guide](VERIFICATION.md) · [134 exceptional families](verification/exceptions.tsv) | `make paper` |
 | Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |
 | Cover extrema | `make check-cover` | [Five tests](cover-extrema/README.md#reproduce) · [Expected output](cover-extrema/checked.txt) | `make cover` |
+| Cover addendum | `make check-cover-update` | [Construction checks](cover-extrema/addendum/check.py) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |
 | **All studies** | **`make check`** | [Workflow](.github/workflows/check.yml) | **`make docs`** |
 
 The lemma and cover checks need only Python and GNU Make. Each run compares the results with the archived output.

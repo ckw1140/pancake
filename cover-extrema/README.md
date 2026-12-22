@@ -1,10 +1,21 @@
 # Weighted exact covers and Latin transversals
 
-[Research index](../README.md) · [Read the 10-page note](cover-extrema.pdf) · [TeX source](note.tex) · [Reproduced output](checked.txt)
+[Research index](../README.md) · [Read the 10-page note](cover-extrema.pdf) · [TeX source](note.tex) · [Reproduced output](checked.txt) · [4-page addendum](addendum/cover-update.pdf)
 
 **Research draft · 23 December 2026 · Extremal combinatorics**
 
 How many transversals can survive if only two cells per row of a Latin square remain available? A transversal uses every row, column and symbol once. Allow both the square and the lists to vary. Theorem 3.1 gives a maximum of $2^{\lfloor n/3\rfloor}$ for $n\ge 3$ except at $n=6$, where it gives **two**. Order two gives zero. A particular square can have fewer.
+
+## Addendum to Sections 4 and 7
+
+The [literature update](addendum/README.md) separates prior results from two refinements. The original manuscript and its Section 3 result above are unchanged.
+
+| Original problem | Refinement in the addendum |
+| --- | --- |
+| §4 · Addition tables with the diagonal retained | Page 2 applies Nedev’s bound for balanced sets. Modulo 109, the earlier upper bound of 8,192 transversals becomes an exact maximum of 4,096. |
+| §7 · Independent edge colors with a probability cap | Page 3 bounds switches by counting the colors they affect. It gives exact probabilities for all four admissible degrees on six vertices. |
+
+Page 3 also compares the one-spare formula in §6 with a bound based on row norms for a $6\times 7$ matrix.
 
 ## From exact covers to transversals
 
@@ -44,7 +55,9 @@ The graph question in [Dai, Divoux and Kelly, p. 4](https://doi.org/10.37236/143
 
 ## Reproduce
 
-From the repository root, `make check-cover` runs all five scripts and compares their combined output with [checked.txt](checked.txt). Run `make cover` to rebuild the PDF. The scripts use standard Python 3.8 or later with assertions enabled.
+From the repository root, `make check-cover` runs the five original scripts and compares their combined output with [checked.txt](checked.txt). Run `make cover` to rebuild the original PDF. The scripts use standard Python 3.8 or later with assertions enabled.
+
+For the [addendum](addendum/README.md#reproduce), use `make check-cover-update` and `make cover-update`. Its [expected output](addendum/results.txt) is archived separately.
 
 | Script | Cases checked |
 | --- | --- |

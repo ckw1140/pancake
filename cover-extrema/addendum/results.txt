@@ -1,0 +1,17 @@
+p=13  k=5  g=6  a=4  b=9  old exponent=2  attained exponent=2
+  p=13 all row masks tested. Four successes, exact rational scores agree.
+p=29  k=6  g=7  a=16  b=23  old exponent=4  attained exponent=4
+  checked all 16 block subsets and their row-zero variants
+p=109  k=8  g=9  a=16  b=63  old exponent=13  attained exponent=12
+  checked all 4096 block subsets and their row-zero variants
+p=127  k=8  g=9  a=37  b=19  old exponent=15  attained exponent=14
+  checked all 16384 block subsets and their row-zero variants
+p=397  k=10  g=11  a=31  b=16  old exponent=39  attained exponent=36
+p=1613  k=12  g=13  a=126  b=870  old exponent=134  attained exponent=124
+p=2003  k=12  g=13  a=22  b=1013  old exponent=166  attained exponent=154
+v=6  D=2  all 64 list assignments  successes=2
+v=6  D=3  all 512 list assignments  successes=2
+v=6  D=4  all 4096 list assignments  successes=4
+v=6  D=5  all 32768 list assignments  successes=4
+6 by 7: candidates [7, 10, 12, 8] Sra direct bound 27.04012127313037
+All checks passed.

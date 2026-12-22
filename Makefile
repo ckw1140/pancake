@@ -2,9 +2,10 @@ PYTHON ?= python3
 XELATEX ?= xelatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build
 
-.PHONY: check check-pancake finite formal check-notes check-cover docs paper notes cover clean
+.PHONY: check check-pancake finite formal check-notes check-cover check-cover-update
+.PHONY: docs paper notes cover cover-update clean
 
-check: check-pancake check-notes check-cover
+check: check-pancake check-notes check-cover check-cover-update
 
 check-pancake: formal finite
 
@@ -23,13 +24,25 @@ check-cover:
 	diff -u cover-extrema/checked.txt build/cover-extrema-check.txt
 	cat build/cover-extrema-check.txt
 
-docs: paper notes cover
+check-cover-update:
+	mkdir -p build
+	$(PYTHON) -B cover-extrema/addendum/check.py > build/cover-update-check.txt
+	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
+	cat build/cover-update-check.txt
+
+docs: paper notes cover cover-update
 
 cover:
 	mkdir -p build
 	$(XELATEX) $(TEXFLAGS) -jobname=cover-extrema cover-extrema/note.tex
 	$(XELATEX) $(TEXFLAGS) -jobname=cover-extrema cover-extrema/note.tex
 	cp build/cover-extrema.pdf cover-extrema/cover-extrema.pdf
+
+cover-update:
+	mkdir -p build
+	$(XELATEX) $(TEXFLAGS) -jobname=cover-update cover-extrema/addendum/addendum.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=cover-update cover-extrema/addendum/addendum.tex
+	cp build/cover-update.pdf cover-extrema/addendum/cover-update.pdf
 
 notes:
 	mkdir -p build

@@ -4,7 +4,7 @@
 
 This guide covers the proposed asymptotic theorem for **pancake sorting**. Run `make check-pancake` from the repository root for the finite enumeration and SMT queries described below.
 
-The collection-wide command `make check` also runs the [companion checks](transferable-lemmas/README.md#reproduce) and the [cover extrema checks](cover-extrema/README.md#reproduce). They test separate statements and can be run independently with `make check-notes` and `make check-cover`.
+The collection-wide command `make check` also runs the [companion checks](transferable-lemmas/README.md#reproduce), [cover extrema checks](cover-extrema/README.md#reproduce) and [addendum checks](cover-extrema/addendum/README.md#reproduce). They test separate statements and can be run independently with `make check-notes`, `make check-cover` and `make check-cover-update`, respectively.
 
 ## 1. Finite enumeration
 
