@@ -13,7 +13,7 @@ This directory develops [Weighted exact covers and Latin transversals, §§5–6
 Fix $n\ge 2$ row sums $1+r_i$ with $0\le r_i\le 1$. For an $n\times(n+t)$ matrix with entries in $[0,1]$, the rectangular permanent sums the products obtained by assigning **distinct columns** to the rows.
 
 $$
-\operatorname{per}_{\mathrm{inj}}(A)
+\mathrm{per}_{\mathrm{inj}}(A)
 =\sum_{\sigma:[n]\hookrightarrow[n+t]} \prod_{i=1}^n A_{i,\sigma(i)}.
 $$
 
