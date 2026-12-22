@@ -1,78 +1,60 @@
-# A proposed strict improvement on the four-thirds bound for pancake sorting
+# Mathematical research notes
 
-[Read the manuscript (PDF)](paper/pancake-bound.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](VERIFICATION.md) · [Failed families](verification/exceptions.tsv)
+[한국어 안내](README.ko.md) · [Computational checks](#reproduce-the-computations) · [GitHub Actions](https://github.com/ckw1140/pancake/actions/workflows/check.yml)
 
-**Status — Research draft, 22 December 2026.** The proposed proof is unrefereed. The finite computations and eight SMT-LIB implications are reproducible. The central theorem has no end-to-end machine-checked proof in this repository.
+This collection began with a question about sorting pancakes. It now brings together research drafts, reusable lemmas and the computations behind them. Each study has its own reading guide, manuscript and source files.
 
-## Companion notes
+## Research index
 
-[From local obstructions to exact structure (PDF)](transferable-lemmas/transferable-lemmas.pdf) · [Notes and tests](transferable-lemmas/README.md) · [Optional shorter proof of Lemma 7.2](transferable-lemmas/replace-7-2.tex)
+| Study | Central question | Manuscript |
+| --- | --- | --- |
+| [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
+| [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
+| [Pancake sorting](paper/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](paper/pancake-bound.pdf) · [TeX](paper/main.tex) |
 
-The notes extract reusable arguments for exact covers, multidimensional permanents, periodic orders and local improvements. They state their own hypotheses and do not rely on the proposed pancake diameter bound. The shorter proof is included separately so the original paper and its references remain intact.
+These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The other two studies give their own hypotheses and arguments. Neither assumes the proposed bound.
 
-## The question
+## How the ideas connect
 
-Let $f(n)$ be the maximum, over all permutations of $n$ distinct letters, of the minimum number of prefix reversals needed to sort them. This is the unsigned pancake problem. The manuscript investigates the claim
+1. **Pancake sorting, §7.** Three local changes each exclude at most one of three phases. To rule out every choice, the exclusions must concern one line and cover three distinct phases.
+2. **Transferable lemmas, §§1–4.** The notes ask how often independent choices can meet a constraint when fixing all but one choice leaves at most one completion. For exact covers, a stronger description emerges. With two options per agent, some groups of agents can switch together, independently of the other groups.
+3. **Cover extrema, §§2–3.** A cell in a Latin square supplies two resources, its column and its symbol. A switch between transversals must change at least three rows. Section 3 uses that restriction to count the transversals that survive.
 
-$$
-\exists\,\delta>0\quad\exists\,n_0\quad\forall n\ge n_0,\qquad
-f(n)\leq (4/3-\delta)n.
-$$
+For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
 
-The estimate is asymptotic. The proof gives no value of $\delta$ or $n_0$ and does not provide a practical sorting routine.
+## Reproduce the computations
 
-## Main idea
+Run these commands from the repository root. The Python scripts use the standard library. Use Python 3.10 or later and keep assertions enabled.
 
-The two-plan method of [Qin, Sun and Wang, version 1](https://arxiv.org/abs/2612.29200v1) retains two edges per three letters on average. A gap of length four between marks adds one third of an edge relative to that baseline. Three well-placed longer gaps restore the starting phase and gain one edge.
+| Study | Run checks | Inspect the evidence | Rebuild PDF |
+| --- | --- | --- | --- |
+| Pancake sorting | `make check-pancake` | [Verification guide](VERIFICATION.md) · [134 exceptional families](verification/exceptions.tsv) | `make paper` |
+| Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |
+| Cover extrema | `make check-cover` | [Five tests](cover-extrema/README.md#reproduce) · [Expected output](cover-extrema/checked.txt) | `make cover` |
+| **All studies** | **`make check`** | [Workflow](.github/workflows/check.yml) | **`make docs`** |
 
-The proposed argument passes to a stationary limit of a hypothetical sequence of near-extremal permutations. It first addresses the local compatibility of the modified plans. It then argues that blocking all positive-density improvements would force each line of one order to intersect at least three lines of the opposite order. Exchanging the two orders would bound the same number by two.
+The lemma and cover checks need only Python and GNU Make. Each run compares the results with the archived output.
 
-## Reproduce the checks
+The pancake study also needs a C++17 compiler for `make finite` and Z3 for `make formal`. Set `CXX` to choose a compiler. The solver runner accepts `z3` on `PATH` or a system `libz3` discoverable through `ctypes`. On macOS with Homebrew, run `brew install z3` and check `z3 -version`.
 
-Use Python 3.10 or later, a C++17 compiler, GNU Make and Z3. The Python scripts use only the standard library. The SMT runner accepts either the `z3` executable on `PATH` or a system `libz3` discoverable through `ctypes`.
+The tests check finite instances and selected implications. Each manuscript explains the reasoning needed beyond those checks.
 
-On macOS with Homebrew, run `brew install z3` to install the solver. Run `z3 -version` to confirm that the executable is on `PATH`.
+### Build the manuscripts
 
-```sh
-make check
-```
-
-For individual checks run `make finite`, `make formal` or `make check-notes`. The last target compares the companion results with the [archived output](transferable-lemmas/sample-output.txt). Set `CXX` to choose a different C++17 compiler. Keep Python assertions enabled. The C++ executables are built in a temporary directory.
-
-| Check | Expected result |
-|---|---:|
-| Local templates | 17 |
-| Families of ordered lists | 415,201 |
-| Maximal right-end matching states | 1,019,451 |
-| All right-end matching states, including maximal | 1,950,056 |
-| Identical failed families in both implementations | 134 |
-| Four-center order and phase choices | 2,592 |
-| Choices satisfying both blocking conditions | 36 |
-| SMT-LIB files returning `sat` followed by `unsat` | 8 |
-
-The 134 failed families are inputs to further mathematical reasoning. The programs enumerate local templates. The full claim about permutations of arbitrary size still requires independent mathematical review.
-
-## Build the manuscript and companion notes
-
-Both PDFs are included. To rebuild them, use XeLaTeX with the standard Latin Modern fonts, AMS packages, TikZ, fontspec, titlesec, fancyhdr, booktabs and hyperref. A typical Debian or Ubuntu installation uses the following packages.
+The PDFs are included. To rebuild them with XeLaTeX and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
 
 ```sh
+sudo apt-get update
 sudo apt-get install make python3 g++ z3 \
   texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
+make check
 make docs
 ```
 
-Run `make paper` to rebuild the main manuscript or `make notes` to rebuild the companion. The output files are `paper/pancake-bound.pdf` and `transferable-lemmas/transferable-lemmas.pdf`. Run `make clean` to remove the intermediate `build/` directory. The workflow in [check.yml](.github/workflows/check.yml) runs verification and typesetting as separate jobs.
+The build replaces the PDFs alongside their sources. `make clean` removes the temporary `build/` directory. CI also checks the final TeX logs for unresolved references, missing characters and overfull boxes.
 
-## Review priorities
+## Adding a study
 
-1. Check the signed-path and operation hypotheses of Lemma 3 in the cited preprint after the spacing changes, especially the quartet expansion.
-2. Check that the catalog in Sections 5–6 covers every permitted family. The B3 argument must exclude `rw` before drawing a conclusion about the successor of `a`.
-3. Check the scale ordering and cleanup in Proposition 4.1. The protected radius must be fixed independently of the interval size.
-4. Check the stationary choices of external phases, the transport argument and the exchange of colors in Sections 7–8.
+Give the study a directory named for its topic. In its README, state the question, the hypotheses, the result and its review status. Link to the original idea, the manuscript, the source and any reproducible evidence. For a computational study, keep expected results separate from generated output. Add the study to both indexes and connect its checks and build to the [Makefile](Makefile) and [workflow](.github/workflows/check.yml).
 
-The [verification guide](VERIFICATION.md) distinguishes the encoded statements from the mathematical assumptions they use. Independent attempts to find counterexamples to these steps are welcome.
-
-## Provenance
-
-The paper and code were prepared with AI assistance. The author field has been left blank. This distribution asserts no institutional affiliation, peer review or priority. The background results are attributed in the paper. No license has been selected.
+The original pancake manuscript and the companion notes were prepared with AI assistance. The manuscripts cite prior work and make no claim of priority. No repository license has been selected.

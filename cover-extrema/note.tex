@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{array,fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Weighted exact covers and Latin transversals},
+ pdfsubject={Sharp bounds for transversals, injections and edge colorings}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Weighted exact covers and Latin transversals}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH NOTE\quad 23 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Extremal combinatorics}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex}{1ex}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prp}[lem]{Proposition}
+\newtheorem{thm}[lem]{Theorem}
+\newtheorem{cor}[lem]{Corollary}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\per}{per}
+\newcommand{\tagline}[1]{\noindent{\sffamily\small\color{teal}#1}\par\medskip}
+\newcommand{\pg}[2]{\clearpage\section{#1}\tagline{#2}}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.08}
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.065}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+
+\begin{document}
+\newcommand{\F}{\mathbb F}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH NOTE
+\hfill 23 DECEMBER 2026}\par
+\vspace{3pt}
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Weighted exact covers and Latin transversals\par}
+\medskip
+\noindent{\sffamily\large\color{teal}
+Independent choices, rectangular permanents and edge colorings\par}
+\medskip
+\noindent\textbf{Abstract.}
+How many transversals can survive if we retain just two cells per row of a
+Latin square? Maximizing over all squares of order \(n\ge3\) gives
+\(2^{\lfloor n/3\rfloor}\), with the single exception \(n=6\), where the
+answer is two. We determine the corresponding optimum for independent
+choices with different probability caps. We also treat a prescribed
+diagonal in addition tables, extend the underlying cover argument to
+unused resources, and apply it to proper edge colorings.
+All results concern finite sets. The examples and scripts are reproducible.
+
+\section{The starting point and its antecedents}
+Let \(n\ge2\) agents independently draw bundles of prescribed positive sizes
+\(k_i\) from a ground set of size \(\sum_i k_i\). The cap \(m_i\) applies
+to each entire bundle. Write
+\[
+  \tfrac12\le m_1\le\cdots\le m_n\le1,\qquad
+  r_i=(1-m_i)/m_i,\qquad M=\prod_i m_i .
+\]
+Over unrestricted menus, the maximum probability of a partition is
+\begin{equation}\label{eq:pair}
+   M\prod_{j=1}^{\lfloor n/2\rfloor}(1+r_{2j-1}r_{2j}).
+\end{equation}
+This is the starting formula of Sections 3--4 of the companion notes
+\emph{From local obstructions to exact structure}.
+Section~2 gives a self-contained argument and a more useful version for
+restricted menus.
+
+\caseof{Ordinary matrices}
+For a square matrix with entries in \([0,1]\) and row sums \(1+r_i\),
+the corresponding maximum permanent is \eqref{eq:pair} divided by \(M\).
+This follows quickly from prior work. Row extremization as in Hwang
+\cite{hwang} leaves weights \(1,r_i\). For a positive permanent, permute
+a positive diagonal into position and put the support in block triangular
+form using strongly connected components. The permanent factors. Each
+nontrivial diagonal block is fully indecomposable, and each of its rows
+contains both weights. The bound of Hwang, Kr\"auter and Michael
+\cite[Eq.~(3)]{hkm} gives at most \(1+\prod_{i\in C} r_i\) for that block
+\(C\). Singletons contribute at most one. The pairing step below finishes
+the bound. Chen and Cao \cite[Cor.~3.8]{cc} also obtain a paired product
+for the different objective \(\per(I-A)\).
+
+\caseof{Scope}
+The search found no identical statement with heterogeneous caps on
+arbitrary fixed-size bundles or on a single family of tensor slices.
+Related results already give short routes to parts of the formula.
+In particular the 2-SAT result discussed in Section~9 yields the binary
+count and leads to a short weighted argument. This note makes no priority
+claim. The main results here specify constraints, prove upper bounds
+and give matching constructions.
+
+\pg{How the minimum number of changes enters}
+{Keep the switchable sets until the constraints of the application have been used.}
+Menus may be restricted to any specified collection of at least two
+distinct bundles per agent. With all other laws fixed, the success
+probability is linear in one law. Moving its mass to the two best options
+with weights \(m_i,1-m_i\) cannot decrease the objective. Applying this
+once to each row gives an optimum of that form.
+
+\begin{lem}[Independent switches]\label{lem:switch}
+Given two distinct options per row and a reference partition, the
+successful sets of changed rows are exactly the unions of some fixed
+pairwise disjoint sets \(C_1,\ldots,C_b\), each of size at least two.
+In particular the number of partitions is \(2^b\).
+\end{lem}
+\begin{proof}
+Write \(A_i\) for the reference bundle and \(B_i\) for its alternative.
+For each row, match the elements of \(A_i\setminus B_i\) bijectively
+to those of \(B_i\setminus A_i\) by directed arcs marked \(i\).
+Each resource has outdegree at most one. A switch selects all arcs with
+the corresponding marks. To preserve all occupancies the selected
+arcs must have equal indegree and outdegree at every vertex. They must
+therefore form a union of directed cycles. Such cycles are disjoint.
+
+Identify arcs if they share a mark or lie on the same directed cycle,
+taking transitive closure. Any class containing a noncyclic arc is
+forced off. All other classes can be chosen independently. Their mark
+sets are the \(C_j\). No cycle has just one mark because a row's removed
+and added sets are disjoint.
+\end{proof}
+
+\begin{cor}[Minimum change bound]\label{cor:min}
+If each switch requires at least \(g\) rows and there are at most \(b_0\)
+switchable sets, put \(a=\min(b_0,\lfloor n/g\rfloor)\). Then
+\begin{equation}\label{eq:g}
+   \Prob(\text{success})\le
+   M\prod_{j=1}^{a}\left(1+\prod_{i=(j-1)g+1}^{jg}r_i\right).
+\end{equation}
+For general laws, these hypotheses must hold for the reduced menus.
+\end{cor}
+\begin{proof}
+If there is no partition the assertion is immediate. Divide by \(M\).
+Each fixed row contributes at most one. On \(C\), the two normalized
+weights \(u,v\) lie in \([0,1]\) and satisfy \(uv=\prod_{i\in C}r_i\).
+Thus \(u+v\le1+uv\). Retain \(g\) factors per set, add further groups
+up to \(a\), and use the largest \(ag\) ratios. These operations only
+increase the bound weakly. Order groups by decreasing product. If an
+earlier group contains \(x<y\) in a later one, write their products as
+\(Ax\ge By\). Then \(A\ge B\), and exchanging \(x,y\) gains
+\((A-B)(y-x)\). For positive ratios choose a maximizing grouping with
+lexicographically largest ordered products. Any inversion would
+increase that vector or the objective. Zero ratios follow by continuity.
+\end{proof}
+Taking \(g=2\) gives \eqref{eq:pair}. For equality exchange one designated
+resource within each adjacent pair. An odd leftover row may instead
+take a resource from the first pair, leaving its own resource uncovered
+if it changes. Assign weight \(m_i\) to the original choice in each row.
+
+\pg{Two cells per row of a Latin square}
+{The square itself is part of the optimization. A fixed square can have fewer transversals.}
+A Latin square uses every symbol once per row and column. A transversal
+selects one cell in each row, using each column and each symbol once.
+Let \(P_n\) be the largest transversal probability over squares of order
+\(n\) and independent cell choices with per-row caps \(m_i\).
+
+\begin{thm}\label{thm:latin}
+We have \(P_2=0\). For \(n\ge3\), \(P_n\) equals the right side of \eqref{eq:g} with
+\[
+ (g,a)=
+ \begin{cases}
+ (4,1)&n=5,\\
+ (3,1)&n=6,\\
+ (3,\lfloor n/3\rfloor)&\text{otherwise}.
+ \end{cases}
+\]
+With two allowed cells per row, the maximum count is \(2^a\).
+\end{thm}
+\begin{proof}
+A cell supplies two resources, its column and its symbol. Two transversals
+cannot differ in only two rows. Swapping the columns would have to
+preserve the two symbols, repeating a symbol in a row or a column
+\cite{cw}. Order two admits no transversal because either
+diagonal of the unique square up to relabeling has constant symbol.
+
+Suppose a switch uses three rows. The corresponding three columns and
+three symbols are the same before and after. The \(3\times3\) intersection
+therefore contains at least six cells with symbols from this set \(S\).
+Outside both the three rows and the three columns, there are at least
+\(3n-18+6\) cells with symbols in \(S\), by inclusion-exclusion. At
+\(n=5\) this leaves at most one cell for the two unchanged entries.
+At \(n=6\) it leaves at most three cells for a second independent
+three-row switch, which needs six. This proves the exceptional bounds.
+
+For \(n\ge9\) use a Latin square with disjoint subsquares of orders
+\(3,\ldots,3,1,\ldots,1\), with \(a=\lfloor n/3\rfloor\) threes and
+\(n-3a\) ones. Disjointness includes the symbol sets. Existence follows
+from the classical realization theorems collected in
+\cite[Thms.~1.1--1.3]{kl}. Each order-three subsquare admits two disjoint
+transversals. Use consecutive triples of rows in cap order. For each
+singleton, give its alternative a column in the first triple, so its own
+column would be lost. The preferred transversal carries mass \(m_i\)
+in row \(i\).
+
+For \(n=5\) use addition modulo five. The column choices \(x\) and \(2x\)
+give transversals agreeing only at zero. Put the largest cap at zero
+and give that row alternative column one. For the remaining small orders
+the following squares have a transversal on the diagonal. Number from
+zero and cyclically advance the columns inside each consecutive triple
+of the first \(3a\) rows. Any remaining row gets alternative column zero.
+\end{proof}
+\vspace{-4pt}
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Order & Rows of a witnessing Latin square\\ \midrule
+3 & \texttt{021 210 102}\\
+4 & \texttt{0231 3102 1320 2013}\\
+6 & \texttt{025134 410523 132450 504312 253041 341205}\\
+7 & \texttt{0241365 5106243 1325604 4613520 2560431 6034152 3452016}\\
+8 & \texttt{02713456 41052673 14267035 60135724 57624310 76341502 35470261 23506147}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pg{Keeping the diagonal of an addition table}
+{An exact weighted problem on a fixed square, including infinitely many orders.}
+Let \(V=\F_p^d\), \(p\) an odd prime, \(d\ge1\), \(q=p^d\).
+Use the Latin square \(L(x,y)=x+y\). Independently in each row \(x\),
+choose column \(x\) with prescribed probability \(m\in[1/2,1]\).
+Distribute the remaining mass arbitrarily among the other columns.
+Write \(k=1+\lceil\log_2 p\rceil\).
+
+\begin{thm}\label{thm:diag}
+The probability of a transversal is at most
+\[
+ m^q\left(1+\big((1-m)/m\big)^k\right)^{\lfloor q/k\rfloor}.
+\]
+If \(p\ge5\) and \((-2)^k=1\) in \(\F_p\), the exact maximum is
+\[
+ \boxed{\displaystyle m\big(m^k+(1-m)^k\big)^{(q-1)/k}.}
+\]
+In this case, retaining the diagonal and one other cell in each row
+gives at most \(2^{(q-1)/k}\) transversals, and this count is attainable.
+For \(p=3\) the first bound is sharp, giving
+\((m^3+(1-m)^3)^{q/3}\) and a count of \(2^{q/3}\).
+\end{thm}
+
+\begin{proof}
+Linearity concentrates the residual mass in one column \(f(x)\ne x\).
+Use the diagonal as reference. On each switchable set \(C\),
+both \(f\) and \(h(x)=(x+f(x))/2\) permute \(C\), since columns and
+symbols must be preserved. For \(j=h(x)\) draw arcs from \(j\) to
+\(x\) and \(f(x)\). The endpoints differ and neither is \(j\).
+Indegrees and outdegrees equal two. Each weak component is strongly
+connected, since a source component in the condensation has no edges
+leaving it by balance.
+
+Here is the determinant argument for the distance bound, in the spirit
+of \cite[Cor.~6.2]{cdd} for \(d=1\). Take one component of size \(s\)
+and write the integer matrix with rows \(2e_j-e_x-e_{f(x)}\).
+Remove the row and column of a root \(z\). The determinant \(D\)
+is between 1 and \(2^{s-1}\). Indeed, expand each remaining row as
+\((e_j-e_x)+(e_j-e_{f(x)})\), omitting the root coordinate.
+Choosing one arc per nonroot gives determinant zero in the presence
+of a cycle and one for a tree directed to the root, by triangular
+ordering. A tree exists by shortest paths to the root.
+A coordinate of \(j-z\) varying on the component supplies a nonzero
+null vector modulo \(p\), since \(2j=x+f(x)\). Thus \(p\mid D\)
+and \(|C|\ge s\ge k\). Apply Corollary~\ref{cor:min}.
+
+When \(p=3\), fix \(v\ne0\) and take \(f(x)=x+v\).
+Then \(h(x)=x-v\), and the \(q/3\) cosets of \(\langle v\rangle\)
+switch independently. For \(p\ge5\) under the multiplier hypothesis,
+let \(f(x)=-2x\) for \(x\ne0\), taking any nonzero fallback at zero.
+On nonzero vectors \(h\) multiplies by \(-1/2\), the inverse multiplier.
+Every orbit of \(-2\) is switchable and has size at most \(k\) under
+the stated hypothesis. The lower bound forces size exactly \(k\).
+Row zero must stay to cover column zero. This realizes the formula.
+\end{proof}
+
+\caseof{Examples}
+The pairs \((p,k)=(5,4),(11,5),(43,7),(683,11)\) qualify.
+In general \(p=(2^\ell+1)/3\) prime with odd \(\ell\ge5\) gives \(k=\ell\).
+Indeed \(2^{\ell-2}<p<2^{\ell-1}\) and \(2^\ell\equiv-1\pmod p\).
+At order \(11^2\) the count is \(2^{24}=16{,}777{,}216\).
+Already \(p=11\) and arbitrary \(d\) give infinitely many orders.
+The group here uses coordinatewise addition, so for \(d>1\) this
+conclusion concerns the elementary abelian table.
+
+\caseof{A witness at order eleven}
+The two nonzero orbits are \((1,9,4,3,5)\) and \((2,7,8,6,10)\)
+in multiplication order. Switch either orbit, both or neither.
+The lower bound on switch size is five, so a third independent switch
+cannot fit.
+
+\pg{Allowing unused resources}
+{For fixed row data, the maximum depends on the total number of spare labels across all axes.}
+Increase the ground set size to \(\sum_i k_i+t\), \(t\ge1\).
+Success now requires pairwise disjoint bundles. Normalize the probability
+by \(M\). A pair of rows \(i,j\) contributes \(1+r_i r_j\). A set \(B\)
+assigned one spare resource contributes \(1+\sum_{i\in B}r_i\).
+Call the latter a star, allowing \(B=\varnothing\).
+
+\begin{thm}[Pairs and stars]\label{thm:rect}
+The maximum normalized probability over unrestricted menus is
+\begin{equation}\label{eq:rect}
+ \max_{P,B_1,\ldots,B_t}
+ \prod_{\{i,j\}\in P}(1+r_i r_j)
+ \prod_{\ell=1}^t\left(1+\sum_{i\in B_\ell}r_i\right),
+\end{equation}
+where the pairs of \(P\) and the \(t\) stars partition the rows.
+\end{thm}
+\begin{proof}
+Start with disjoint bundles, one designated resource per row and \(t\)
+spares. In a pair allow exchange of the designated resources. In star
+\(B_\ell\) each row may replace its designated resource by spare \(\ell\).
+At most one row per star may do this. These choices attain every term.
+
+For the upper bound reduce to two choices. Use any successful reference
+and the marked arcs from Lemma~\ref{lem:switch}. A selected arc entering
+a resource occupied in the reference forces its outgoing arc to be
+selected, since the original owner must release it. At most one selected
+arc can enter any resource. Thus selected arcs form cycles or simple
+paths ending at initially unused resources. There is at most one such
+path per spare. In the full graph, outdegree is at most one, so a path
+cannot feed into a selected cycle. Every arc off the cycles and outside
+the trees directed to spares is forced off.
+
+Each directed cycle switches as a whole. Merge cycles sharing marks,
+then put all marks occurring on these cycles into their respective
+groups. Even if a mark also occurs in a tree, dropping that extra
+constraint gives an upper bound. Each group contributes at most
+\(1+\prod_{i\in C}r_i\), as before. Keep just two marks as a pair
+in each group. The factor can only increase. Fixed marks contribute
+at most one.
+
+For each remaining nonfixed mark retain one occurrence in a tree
+directed to a spare. Contract every unretained edge in each such tree.
+The projection of a selected path is a path to the root, possibly empty.
+Together with the cycle choices the retained edges determine all nonfixed row choices. Thus the projection is injective on successful assignments. Dropping the
+dependencies on the discarded edges can only enlarge the allowed set.
+
+On a contracted tree, each edge chooses its tail if unchanged or its
+head if changed. Valid choices use distinct vertices. To bound the
+weighted sum, fix which endpoint has weight one and first let every \(r_i\) be 0 or 1. If \(h\) edges have
+two positive choices, the others force distinct vertices or give no
+solution. At most \(h+1\) vertices can be the unique unused vertex.
+Fixing it determines all choices by directing edges away from it
+toward their chosen endpoints. This gives \(1+\sum r_i\) as an upper
+bound. Both sides are affine in each ratio separately, so interpolation
+proves the bound on the full cube. Assign any omitted rows to a star,
+which only increases the estimate. This proves \eqref{eq:rect}.
+\end{proof}
+
+\pg{Rectangular tensors and the cost of optimization}
+{One spare label admits a sorted formula. Variable numbers of spares encode partitioning.}
+Let \(A\) have shape \(n\times(n+t_1)\times\cdots\times(n+t_d)\)
+with \(d\ge1\), \(t_j\ge0\), entries in \([0,1]\), and first-index slice
+sums \(1+r_i\). Define
+\[
+ \per_{\rm inj}(A)=
+ \sum_{\sigma_j:[n]\hookrightarrow[n+t_j],\ 1\le j\le d}
+      \prod_{i=1}^n A_{i,\sigma_1(i),\ldots,\sigma_d(i)} .
+\]
+No other slice sums are imposed. With all \(t_j=0\) this is the
+diagonal permanent \cite{tar}, whose maximum is \eqref{eq:pair}
+divided by \(M\). With \(t=\sum_j t_j\ge1\) the maximum is
+\eqref{eq:rect}. Indeed, normalization multiplies slice \(i\) by
+\(m_i=1/(1+r_i)\). A tuple uses one resource per tagged coordinate.
+For equality start with tuple \((i,\ldots,i)\) in row \(i\). Pairs
+swap just the first coordinate. Match the \(t\) stars to the spare
+labels and let their alternatives change only the coordinate carrying
+that label. Thus distributing spares among axes does not affect the optimum.
+
+\begin{cor}[One spare]\label{cor:one}
+With \(t=1\) the exact maximum of \(\per_{\rm inj}(A)\) is
+\[
+ \boxed{\displaystyle
+  \max_{0\le h\le\lfloor n/2\rfloor}
+  \prod_{j=1}^{h}(1+r_{2j-1}r_{2j})
+  \left(1+\sum_{i=2h+1}^n r_i\right).}
+\]
+It takes \(O(n\log n)\) comparisons and arithmetic operations.
+\end{cor}
+\begin{proof}
+For any \(t\ge1\) choose an optimizer with as few pairs as possible.
+For a pair of ratios \(a,b\) and any star of factor \(S\), merging
+the pair into the star would replace \(S(1+ab)\) by \(S+a+b\).
+Thus \(Sab>a+b\). In particular \(a,b>0\). If that star contains
+\(c>a\), exchanging \(a,c\) gains
+\((c-a)((S-c)b-1)>0\), since \(Sb>1+b/a\) and \(c\le1\le1/a\).
+Hence all paired rows form a prefix up to ties. Within it apply
+the rearrangement in Corollary~\ref{cor:min}. For one star a single
+pass after sorting evaluates all prefix products and suffix sums.
+\end{proof}
+
+\caseof{A complexity consequence}
+For \(n=3t\) and \(r_i=a_i/B\) with integers \(B/4<a_i<B/2\) and
+\(\sum_i a_i=tB\), deciding if the maximum reaches \(2^t\) is strongly
+NP-complete, already for matrices. Indeed, a lightest star has
+\(S\le2\), so \(Sab<a+b\) for every pair. An optimum has only stars.
+Their factors have mean two. Their product reaches \(2^t\) precisely
+when every star sums to one in ratios, hence contains exactly three
+items. This is 3-PARTITION \cite{gj}, with a partition as certificate.
+The decision concerns the best matrix with the stated row data.
+
+\caseof{Example}
+For \(n=6\), one spare and all \(r_i=1\), the four candidate values
+are \(7,10,12,8\). Two pairs and a two-row star give the maximum
+\(12\), compared with \(8\) when no spare is available.
+
+\pg{Independent colors on regular graphs}
+{A constraint on cycles gives a sharp probability bound.}
+For a simple \(D\)-regular graph on \(v\) vertices let every edge
+independently draw a color from \([D]\), with each atom at most
+\(m\in[1/2,1]\). Let \(Q(v,D,m)\) maximize the probability of a proper
+coloring over all such graphs and laws. Disconnected graphs are allowed.
+Put \(r=(1-m)/m\), \(E=Dv/2\), \(b=\lfloor v\lfloor D/2\rfloor/4\rfloor\).
+
+\begin{thm}\label{thm:graph}
+For even \(v\ge4\) and \(2\le D<v\),
+\[
+ Q(v,D,m)\le m^E(1+r^4)^b .
+\]
+Equality holds whenever \(4\mid v\). For \(D=3\) equality also holds
+for every \(v\equiv2\pmod4\) with \(v\ge10\). The remaining cubic case
+has \(Q(6,3,m)=m^9(1+r^6)\).
+\end{thm}
+\begin{proof}
+An edge \(uv\) taking color \(c\) uses \((u,c),(v,c)\). Proper
+colorings are partitions. In any single switch, a changed color's
+old and new perfect matchings have symmetric difference consisting of
+even cycles of length at least four. Choose one such cycle for each
+independent switch. These cycles are edge-disjoint, so each vertex
+lies in at most \(\lfloor D/2\rfloor\) of them. This gives both the
+minimum size four and the upper bound \(b\) on their number.
+Apply Corollary~\ref{cor:min}.
+
+If \(4\mid v\), split the vertices into \(v/2\) pairs. On the pairs take
+\(\lfloor D/2\rfloor\) disjoint perfect matchings of the complete graph
+by the round-robin construction. Replace each matching edge by a
+\(K_{2,2}\) between its two pairs. Use colors \(2j-1,2j\) for matching \(j\),
+alternately on each four-cycle. Give each cycle edge its current
+color with probability \(m\) and the other with probability \(1-m\).
+For odd \(D\) add the within-pair edges in color \(D\). For these and all
+subsequent extra edges, assign mass \(m\) to the indicated color and
+\(1-m\) to any fixed other color. Switching cycles independently while leaving
+the extra edges fixed attains the bound.
+
+For cubic \(v=4h+2\ge10\), take \(h\) disjoint four-cycles plus vertices
+\(x,y\). Use two alternating colors per cycle, omitting color 1 on the
+first, 2 on the second and 3 elsewhere. On every cycle name two opposite
+vertices \(a_j,c_j\) and join the other two by a diagonal in the omitted
+color. On cycles \(j=1,2\) add \(xa_j,yc_j\) in color \(j\).
+Use a matching in color 3 on the remaining
+endpoints, namely \(xa_3,c_3a_4,\ldots,c_hy\), or just \(xy\) if \(h=2\).
+Use the same randomization on the cycles and let all extra edges
+prefer their indicated colors. This realizes \(h\) independent switches.
+
+For the cubic case at \(v=6\), any changed color loses at least two edges. A switch of
+size at most five must therefore change exactly two colors. It exchanges
+them along a four-cycle, since two-color exchanges have even size.
+The two remaining vertices would have to be joined in both colors,
+contradicting simplicity. At most one switch is possible and it needs
+six edges. A bichromatic six-cycle in \(K_{3,3}\), with the remaining
+matching in color three, gives equality.
+\end{proof}
+
+\pg{A finite question on ordinary colorings}
+{Every edge may use any of the \(q\) labeled colors.}
+Dai, Divoux and Kelly \cite[p.~4]{ddk} ask which \(v\)-vertex \(D\)-regular
+graphs maximize the number of proper \(q\)-edge-colorings for \(q\ge D\).
+They ask in particular whether disjoint copies of \(K_{D,D}\) achieve
+that maximum when \(2D\mid v\). The finite question allows all regular
+graphs. The following comparison answers the latter question negatively.
+It is consistent with their large-degree asymptotic theorem.
+
+\begin{center}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Graph at \(v=12\), \(D=q=3\) & Per component & Total & With best two-color lists\\
+\midrule
+Three copies of \(K_4\) & 6 & \textbf{216} & \textbf{8}\\
+Two copies of \(K_{3,3}\) & 12 & 144 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three perfect matchings of \(K_4\) can be labeled in \(3!\) ways.
+In \(K_{3,3}\) the first color is one of six matchings, leaving a
+six-cycle with two alternating choices. The final column uses
+Theorem~\ref{thm:graph} at \(m=1/2\) separately on each component.
+Taking \(t\) disjoint copies of both examples gives
+\(216^t>144^t\) at \(v=12t\) for every positive integer \(t\).
+
+\begin{prp}[Cubic case, a consequence of Bessy and Havet]\label{prp:cubic}
+Over all simple cubic graphs of even order \(v\ge4\) the maximum
+number of labeled proper three-edge-colorings is
+\[
+ U(4h)=6^h,\qquad U(4h+2)=12\cdot 6^{h-1}.
+\]
+\end{prp}
+\begin{proof}
+Use the bound \(c_3(G)\le (9/4)2^{v/2}\) for a connected simple cubic
+graph \cite[Lem.~8]{bh}. At \(v=8,10\) this is \(36,72\), respectively.
+Adding four vertices multiplies that bound by four and \(U\) by six.
+Order four forces \(K_4\). At order six, taking complements leaves
+a six-cycle or two triangles, so the graph is a triangular prism or
+\(K_{3,3}\). The prism has six colorings, since coloring one triangle
+forces all remaining edges. Thus \(U\) bounds each connected component.
+The function is supermultiplicative under addition of even orders
+at least four, since \(12^2\le6^3\). Multiply the component counts.
+Copies of \(K_4\), with one \(K_{3,3}\) when \(v\equiv2\bmod4\),
+attain the bound.
+\end{proof}
+
+\caseof{What the cover lemma supplies}
+Theorem~\ref{thm:graph} optimizes independent laws at \(m\ge1/2\).
+The uniform three-color law has atoms \(1/3\), outside that range.
+The unrestricted comparison and Proposition~\ref{prp:cubic} use separate
+arguments. The connected extremal problem, the restriction to bipartite
+graphs and the full range of \(D,q\) are separate questions.
+
+\pg{Prior work and reproducibility}
+{The distinctions below matter when citing these results.}
+\caseof{The binary case}
+When each agent has two bundles, forbidding every pair of overlapping
+choices gives a 2-CNF formula. Every successful assignment is isolated
+under a one-bit change because the other bundles force the missing set.
+By Pitman's Corollary~9 \cite{pit}, fixing the orientations of the
+complementary pairs of nontrivial strongly connected components of
+the implication graph leaves at most one isolated solution. Each pair
+uses at least two variables. This already yields \(2^{\lfloor n/2\rfloor}\).
+
+The same observation gives another proof of the weighted bound
+\eqref{eq:pair} for isolated solutions of any 2-CNF. First maximize their probability
+over the bit laws by the endpoint reduction of Section~2. After dividing by
+\(M\), variables outside the nontrivial components contribute at most
+one per orientation. Within each component pair the two patterns are
+complementary. Their normalized mass sum is at most \(1+\prod_{i\in C}r_i\).
+Sum over all orientations and pair as in Section~2. Some orientations
+may be infeasible. Equality uses pairwise equalities and, for odd
+\(n\), a unit clause. The full independent switching structure requires
+more than this upper bound.
+
+\caseof{Two notions of permanent}
+Taranenko \cite[Conj.~1 and Thm.~4]{tar} studies diagonal permanents
+for binary arrays and a dense asymptotic regime. Linial and Luria
+\cite[Thm.~1.6]{ll} count higher-dimensional permutations subject to
+line constraints. The latter gives, for example, the sharp
+\(2^{(n/2)^d}\) bound for Latin hypercubes with two listed symbols
+per cell at even order. Section~3 selects one cell per row of an
+already completed square. Cavenagh and Wanless \cite[Lem.~1]{cw}
+already construct independent triple choices for cyclic orders
+\(n\equiv3\bmod6\). Section~4 uses the diagonal distance bound of
+\cite{cdd} and proves the vector-space version it needs.
+
+\caseof{Finite checks}
+Run the five Python scripts without optimization. They use no external
+packages. The proofs above do not depend on the tests.
+\begin{center}\small
+\begin{tabular}{@{}P{.34\linewidth}P{.60\linewidth}@{}}
+\toprule
+File & Coverage\\ \midrule
+\file{check\_latin.py} & All 9,470 reduced squares of orders 2--6, plus witnesses through order 8 with exact rational weights.\\
+\file{check\_diagonal.py} & All 37,851 transversals of cyclic order 11 and all 15 of order 5. Orbit checks include orders 121 and 683.\\
+\file{check\_rectangular.py} & 1,291 matrix cases and 1,260 bundle cases on a five-point ratio grid, enumerating two-option layouts up to resource relabeling.\\
+\file{check\_tensor.py} & Two-option layouts for six tensor shapes, including two distributions of two spare labels. All 130 grid cases use coordinatewise injectivity directly.\\
+\file{check\_coloring.py} & All feasible ordered two-color lists on three small cubic graphs and 22 explicit weighted constructions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\bibitem{hwang}
+S.-G. Hwang.
+\href{https://doi.org/10.1016/0024-3795(90)90055-H}{Maximum permanents on certain classes of nonnegative matrices}.
+\emph{Linear Algebra and its Applications} 132 (1990). See Lemma 1 and Theorem 1.
+
+\bibitem{hkm}
+S.-G. Hwang, A. R. Kr\"auter and T. S. Michael.
+\href{https://doi.org/10.1016/S0024-3795(98)10040-X}{An upper bound for the permanent of a nonnegative matrix}.
+\emph{Linear Algebra and its Applications} 281 (1998), 259--263.
+
+\bibitem{cc}
+Z. Chen and L. Cao.
+\href{https://arxiv.org/abs/1801.00225}{On the maximum of the permanent of \((I-A)\)}.
+\emph{Linear Algebra and its Applications} 555 (2018), 412--431.
+
+\bibitem{cw}
+N. J. Cavenagh and I. M. Wanless.
+\href{https://doi.org/10.1016/j.dam.2009.09.006}{On the number of transversals in Cayley tables of cyclic groups}.
+\emph{Discrete Applied Mathematics} 158 (2010), 136--146.
+
+\bibitem{kl}
+T. Kemp and J. G. Lefevre.
+\href{https://arxiv.org/abs/2510.00364}{Latin squares with three disjoint subsquares of the same order}.
+arXiv:2510.00364 (2025). Theorems 1.1--1.3 summarize earlier results of Heinrich,
+D\'enes and P\'asztor, and Kuhl et al.
+
+\bibitem{cdd}
+N. J. Cavenagh, D. M. Donovan and F. Demirkale.
+\href{https://doi.org/10.37236/6338}{Orthogonal trades in complete sets of MOLS}.
+\emph{Electronic Journal of Combinatorics} 24(3) (2017), P3.15.
+
+\bibitem{tar}
+A. A. Taranenko.
+\href{https://arxiv.org/abs/1412.1933}{Upper bounds on the permanent of multidimensional \((0,1)\)-matrices}.
+arXiv:1412.1933 (2014).
+
+\bibitem{gj}
+E. D. Demaine, D. Eppstein, A. Hesterberg, H. Ito, A. Lubiw, R. Uehara and Y. Uno.
+\href{https://erikdemaine.org/papers/Thickness_WALCOM2015/paper.pdf}{Folding a paper strip to minimize thickness}.
+WALCOM (2015), p.~7 of the linked version for the standard 3-PARTITION problem.
+
+\bibitem{ddk}
+T. Dai, A. Divoux and T. Kelly.
+\href{https://doi.org/10.37236/14339}{Entropy bounds for perfect matchings in bipartite hypergraphs}.
+\emph{Electronic Journal of Combinatorics} 33(2) (2026), P2.20. See p.~4.
+
+\bibitem{bh}
+S. Bessy and F. Havet.
+\href{https://fileserver-az.core.ac.uk/download/49980801.pdf}{Enumerating the edge-colourings and total colourings of a regular graph}.
+INRIA Research Report 7652 (2011). Lemma 8 in this version.
+
+\bibitem{pit}
+D. Pitman.
+\href{https://dmtcs.episciences.org/articles/534/download}{Random 2-SAT solution components and a fitness landscape}.
+\emph{Discrete Mathematics and Theoretical Computer Science} 13(2) (2011), 45--62.
+
+\bibitem{ll}
+N. Linial and Z. Luria.
+\href{https://arxiv.org/abs/1106.0649}{An upper bound on the number of high-dimensional permutations}.
+arXiv:1106.0649 (2011).
+\end{thebibliography}
+\endgroup
+\bigskip
+\noindent{\color{teal}\rule{\linewidth}{.8pt}}\par
+\noindent{\small\color{muted}Literature review as of 23 December 2026.
+References identify the ingredients used and the scope of the comparisons.
+This research note has not undergone peer review.}
+\end{document}

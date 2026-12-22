@@ -1,8 +1,10 @@
 # Verification guide
 
-The manuscript contains a proposed asymptotic theorem. This guide specifies which subclaims are checked and what remains outside the programs.
+[Research index](README.md) · [Pancake sorting](paper/README.md) · [Manuscript](paper/pancake-bound.pdf)
 
-The separate [companion checks](transferable-lemmas/README.md) also run under `make check`. They test the examples in the companion notes and can be run alone with `make check-notes`.
+This guide covers the proposed asymptotic theorem for **pancake sorting**. Run `make check-pancake` from the repository root for the finite enumeration and SMT queries described below.
+
+The collection-wide command `make check` also runs the [companion checks](transferable-lemmas/README.md#reproduce) and the [cover extrema checks](cover-extrema/README.md#reproduce). They test separate statements and can be run independently with `make check-notes` and `make check-cover`.
 
 ## 1. Finite enumeration
 

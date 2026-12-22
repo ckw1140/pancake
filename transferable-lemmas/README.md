@@ -1,8 +1,12 @@
 # From local obstructions to exact structure
 
-[Read the notes](transferable-lemmas.pdf) · [LaTeX](lemmas.tex) · [Finite tests](check.py) · [Expected output](sample-output.txt)
+[Research index](../README.md) · [Read the notes](transferable-lemmas.pdf) · [LaTeX](lemmas.tex) · [Finite tests](check.py) · [Expected output](sample-output.txt)
 
-This directory is a standalone companion to the draft on unsigned pancake sorting. It can be added to a Git repository as a subdirectory. The results are stated with their own hypotheses. They do not depend on the truth of the proposed pancake diameter bound. They have not been peer reviewed. No assertion of priority or of a new record is intended.
+**Companion notes · 22 December 2026 · Combinatorics and probability**
+
+These notes extract arguments from the [unsigned pancake sorting draft](../paper/README.md). Each result has its own hypotheses and is independent of the proposed pancake diameter bound. The notes have not been peer reviewed and make no claim of priority.
+
+For the path to [Weighted exact covers and Latin transversals](../cover-extrema/README.md), read Sections 1–2 on unique completion, then Sections 3–4 on exact covers and permanents. The later study uses the switching argument from Section 3 to account for the minimum number of rows that must change.
 
 ## What to reuse
 
@@ -21,7 +25,7 @@ This directory is a standalone companion to the draft on unsigned pancake sortin
 
 ## Reproduce
 
-Use Python 3.10+ with assertions enabled. No third-party Python package is needed.
+From the repository root, run `make check-notes` to compare the results with [sample-output.txt](sample-output.txt) and `make notes` to rebuild the PDF. To run the script directly from this directory, use Python 3.10+ with assertions enabled. No third-party Python package is needed.
 
 ```sh
 python3 check.py
