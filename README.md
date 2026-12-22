@@ -57,7 +57,8 @@ The 134 failed families are inputs to further mathematical reasoning. The progra
 Both PDFs are included. To rebuild them, use XeLaTeX with the standard Latin Modern fonts, AMS packages, TikZ, fontspec, titlesec, fancyhdr, booktabs and hyperref. A typical Debian or Ubuntu installation uses the following packages.
 
 ```sh
-sudo apt-get install make python3 g++ z3 texlive-xetex texlive-latex-extra texlive-pictures lmodern
+sudo apt-get install make python3 g++ z3 \
+  texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
 make docs
 ```
 
