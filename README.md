@@ -11,7 +11,7 @@ This collection began with a question about sorting pancakes. It now brings toge
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
-| [Pancake sorting](paper/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](paper/pancake-bound.pdf) · [TeX](paper/main.tex) |
+| [Pancake sorting](pancake-sorting/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
 These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The companion notes, cover study and addendum give their own hypotheses and arguments, independently of that bound.
 
@@ -31,7 +31,7 @@ Run these commands from the repository root. The Python scripts use the standard
 
 | Study | Run checks | Inspect the evidence | Rebuild PDF |
 | --- | --- | --- | --- |
-| Pancake sorting | `make check-pancake` | [Verification guide](VERIFICATION.md) · [134 exceptional families](verification/exceptions.tsv) | `make paper` |
+| Pancake sorting | `make check-pancake` | [Verification guide](pancake-sorting/VERIFICATION.md) · [134 exceptional families](pancake-sorting/verification/exceptions.tsv) | `make paper` |
 | Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |
 | Cover extrema | `make check-cover` | [Five tests](cover-extrema/README.md#reproduce) · [Expected output](cover-extrema/checked.txt) | `make cover` |
 | Cover addendum | `make check-cover-update` | [Construction checks](cover-extrema/addendum/check.py) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |

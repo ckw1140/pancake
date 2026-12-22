@@ -1,6 +1,6 @@
 # A proposed strict improvement on the four-thirds bound for pancake sorting
 
-[Research index](../README.md) · [Read the manuscript (PDF)](pancake-bound.pdf) · [LaTeX source](main.tex) · [Verification guide](../VERIFICATION.md) · [Failed families](../verification/exceptions.tsv)
+[Research index](../README.md) · [Read the manuscript (PDF)](paper/pancake-bound.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](VERIFICATION.md) · [Failed families](verification/exceptions.tsv)
 
 **Status — Research draft, 22 December 2026.** The proposed proof is unrefereed. The finite computations and eight SMT-LIB implications are reproducible. The central theorem has no end-to-end machine-checked proof in this repository.
 
@@ -38,7 +38,7 @@ make check-pancake
 make paper
 ```
 
-Run `make formal` for the [eight SMT queries](../formal/) or `make finite` for the [two C++ enumerations](../verification/) and their Python cross-checks. The [verification guide](../VERIFICATION.md) explains what each program assumes.
+Run `make formal` for the [eight SMT queries](formal/) or `make finite` for the [two C++ enumerations](verification/) and their Python cross-checks. The [verification guide](VERIFICATION.md) explains what each program assumes.
 
 | Check | Expected result |
 |---|---:|
@@ -60,7 +60,7 @@ The 134 failed families are inputs to further mathematical reasoning. The progra
 3. Check the scale ordering and cleanup in Proposition 4.1. The protected radius must be fixed independently of the interval size.
 4. Check the stationary choices of external phases, the transport argument and the exchange of colors in Sections 7–8.
 
-The [verification guide](../VERIFICATION.md) distinguishes the encoded statements from the mathematical assumptions they use. Independent attempts to find counterexamples to these steps are welcome.
+The [verification guide](VERIFICATION.md) distinguishes the encoded statements from the mathematical assumptions they use. Independent attempts to find counterexamples to these steps are welcome.
 
 ## Provenance
 

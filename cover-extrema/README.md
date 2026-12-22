@@ -19,7 +19,7 @@ Page 3 also compares the one-spare formula in §6 with a bound based on row norm
 
 ## From exact covers to transversals
 
-Sections 3–4 of [From local obstructions to exact structure](../transferable-lemmas/README.md) give a probability bound for exact covers. Here each cell covers a column and a symbol. Lemma 2.1 identifies the disjoint groups of rows that can switch independently from a reference cover. Corollary 2.2 keeps track of how many rows each switch must change. Neither argument assumes the [pancake sorting conjecture](../paper/README.md).
+Sections 3–4 of [From local obstructions to exact structure](../transferable-lemmas/README.md) give a probability bound for exact covers. Here each cell covers a column and a symbol. Lemma 2.1 identifies the disjoint groups of rows that can switch independently from a reference cover. Corollary 2.2 keeps track of how many rows each switch must change. Neither argument assumes the [pancake sorting conjecture](../pancake-sorting/README.md).
 
 Consider the order-three example from [the Latin square test](check_latin.py). The **bold** entries are the two allowed cells in each row.
 

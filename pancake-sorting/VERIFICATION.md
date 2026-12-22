@@ -1,10 +1,10 @@
 # Verification guide
 
-[Research index](README.md) · [Pancake sorting](paper/README.md) · [Manuscript](paper/pancake-bound.pdf)
+[Research index](../README.md) · [Pancake sorting](README.md) · [Manuscript](paper/pancake-bound.pdf)
 
 This guide covers the proposed asymptotic theorem for **pancake sorting**. Run `make check-pancake` from the repository root for the finite enumeration and SMT queries described below.
 
-The collection-wide command `make check` also runs the [companion checks](transferable-lemmas/README.md#reproduce), [cover extrema checks](cover-extrema/README.md#reproduce) and [addendum checks](cover-extrema/addendum/README.md#reproduce). They test separate statements and can be run independently with `make check-notes`, `make check-cover` and `make check-cover-update`, respectively.
+The collection-wide command `make check` also runs the [companion checks](../transferable-lemmas/README.md#reproduce), [cover extrema checks](../cover-extrema/README.md#reproduce) and [addendum checks](../cover-extrema/addendum/README.md#reproduce). They test separate statements and can be run independently with `make check-notes`, `make check-cover` and `make check-cover-update`, respectively.
 
 ## 1. Finite enumeration
 
@@ -64,7 +64,7 @@ The checker compares the B3 words and the encoded successors of `r` and `a` with
 
 ## 2. Partial formalization
 
-Run `make formal`, or load any file directly with a solver, for example `z3 -smt2 formal/06_inverse.smt2`. Each query is self-contained. Free constants denote potential witnesses. The first `check-sat` asks whether the premises can be met. The second asks whether those premises can coexist with the negation of the stated implication. The expected answers are `sat` and `unsat` in that order. The runner rejects missing files, solver errors, unknown results and unexpected output.
+Run `make formal`, or load any file directly with a solver, for example `z3 -smt2 pancake-sorting/formal/06_inverse.smt2`. Each query is self-contained. Free constants denote potential witnesses. The first `check-sat` asks whether the premises can be met. The second asks whether those premises can coexist with the negation of the stated implication. The expected answers are `sat` and `unsat` in that order. The runner rejects missing files, solver errors, unknown results and unexpected output.
 
 | File | Implication checked | Assumption supplied by the mathematical argument |
 |---|---|---|

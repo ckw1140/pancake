@@ -1,6 +1,7 @@
 PYTHON ?= python3
 XELATEX ?= xelatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build
+PANCAKE_DIR := pancake-sorting
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update
 .PHONY: docs paper notes cover cover-update clean
@@ -51,7 +52,7 @@ notes:
 	cp build/transferable-lemmas.pdf transferable-lemmas/transferable-lemmas.pdf
 
 formal:
-	$(PYTHON) formal/check.py
+	$(PYTHON) $(PANCAKE_DIR)/formal/check.py
 
 # Some Apple Command Line Tools installations omit the SDK's libc++ headers
 # from the default search path. Leave custom compilers and include paths alone.
@@ -62,14 +63,14 @@ endif
 endif
 
 finite:
-	$(PYTHON) verification/check.py
+	$(PYTHON) $(PANCAKE_DIR)/verification/check.py
 
 paper:
 	mkdir -p build
-	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound paper/main.tex
-	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound paper/main.tex
-	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound paper/main.tex
-	cp build/pancake-bound.pdf paper/pancake-bound.pdf
+	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound $(PANCAKE_DIR)/paper/main.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound $(PANCAKE_DIR)/paper/main.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=pancake-bound $(PANCAKE_DIR)/paper/main.tex
+	cp build/pancake-bound.pdf $(PANCAKE_DIR)/paper/pancake-bound.pdf
 
 clean:
 	rm -rf build

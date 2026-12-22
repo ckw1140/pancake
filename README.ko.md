@@ -11,7 +11,7 @@
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [국소적 장애에서 얻은 보조정리](transferable-lemmas/README.md) | 가능한 국소적 변경이 모두 막히면 전체 구조에 어떤 제약이 생길까? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
-| [팬케이크 정렬](paper/README.md) | 앞에서부터 몇 장씩 뒤집어 정렬할 때, 최악의 경우에 대한 점근적 상한의 계수 $4/3$을 일정한 양만큼 낮출 수 있을까? | [PDF](paper/pancake-bound.pdf) · [TeX](paper/main.tex) |
+| [팬케이크 정렬](pancake-sorting/README.md) | 앞에서부터 몇 장씩 뒤집어 정렬할 때, 최악의 경우에 대한 점근적 상한의 계수 $4/3$을 일정한 양만큼 낮출 수 있을까? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
 세 편의 원고와 부록은 모두 연구 초안입니다. 팬케이크 정렬의 상한에 관한 증명은 독립적인 검토가 남아 있습니다. 보조정리와 후속 연구는 각각 가정을 따로 명시하며, 팬케이크 정렬의 상한이 성립한다고 가정하지 않습니다.
 
@@ -44,7 +44,7 @@
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |
-| 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](VERIFICATION.md) |
+| 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |
 | 보조정리 | `make check-notes` | `make notes` | [기대 출력](transferable-lemmas/sample-output.txt) |
 | 가중 정확 덮개 | `make check-cover` | `make cover` | [기대 출력](cover-extrema/checked.txt) |
 | 가중 정확 덮개 부록 | `make check-cover-update` | `make cover-update` | [기대 출력](cover-extrema/addendum/results.txt) |

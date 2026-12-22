@@ -4,7 +4,7 @@
 
 **Companion notes · 22 December 2026 · Combinatorics and probability**
 
-These notes extract arguments from the [unsigned pancake sorting draft](../paper/README.md). Each result has its own hypotheses and is independent of the proposed pancake diameter bound. The notes have not been peer reviewed and make no claim of priority.
+These notes extract arguments from the [unsigned pancake sorting draft](../pancake-sorting/README.md). Each result has its own hypotheses and is independent of the proposed pancake diameter bound. The notes have not been peer reviewed and make no claim of priority.
 
 For the path to [Weighted exact covers and Latin transversals](../cover-extrema/README.md), read Sections 1–2 on unique completion, then Sections 3–4 on exact covers and permanents. The later study uses the switching argument from Section 3 to account for the minimum number of rows that must change.
 
