@@ -1,0 +1,21 @@
+; a,b,c count gaps of length 2,3,4. Charge boundary effects to loss.
+; Using reals for costs also covers nonintegral upper bounds.
+(set-logic QF_LRA)
+(declare-const a Real)
+(declare-const b Real)
+(declare-const c Real)
+(declare-const edges Real)
+(declare-const loss Real)
+(declare-const error Real)
+(declare-const d Real)
+(define-fun n () Real (+ (* 2 a) (* 3 b) (* 4 c)))
+(define-fun g () Real (- c a))
+(assert (and (>= a 0) (>= b 0) (>= c 0) (>= edges 0) (>= d 0)))
+(assert (and (>= loss 0) (>= error 0) (> g 0) (<= (* 6 (+ loss error)) g)))
+(assert (>= edges (- (+ a (* 2 b) (* 3 c)) loss)))
+(assert (<= d (+ (- (* 2 n) edges) error)))
+(check-sat)
+; A positive excess g overcomes errors <= g/6.
+(assert (not (and (<= (* 6 d) (- (* 8 n) g)) (< (* 3 d) (* 4 n)))))
+(check-sat)
+(exit)

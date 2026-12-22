@@ -1,0 +1,1033 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,tikz,titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={A proposed strict improvement on the four-thirds bound for pancake sorting},
+ pdfsubject={Prefix reversals, local limits and finite case analysis}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Prefix reversals and local limits}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\quad 22 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Pancake sorting\quad / \quad Proposed proof}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex}{1ex}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prp}[lem]{Proposition}
+\newtheorem{claim}{Proposed theorem}
+\newcommand{\qsw}{\textnormal{\textsc{QSW}}}
+\newcommand{\typ}[1]{\textsf{#1}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\goesto}{\rightsquigarrow}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\authorline}{} % Insert author details here if desired.
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.08}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}COMBINATORICS\quad / \quad RESEARCH DRAFT
+\hfill 22 DECEMBER 2026}\par
+\vspace{3pt}
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}
+A proposed strict improvement on the\\
+four-thirds bound for pancake sorting\par}
+\ifx\authorline\empty\else\smallskip\noindent\authorline\par\fi
+\medskip
+\noindent\textbf{\sffamily\color{teal}Abstract.}
+We study the diameter of the unsigned pancake graph. We propose a
+nonquantitative improvement of the coefficient \(4/3\) in the upper bound
+of Qin, Sun and Wang. Our construction varies the spacing of marks in the
+target order. Three suitably placed gaps of length four recover the initial
+phase and save one reversal in the two-plan estimate. We argue that a
+sequence with asymptotic cost \(4n/3\) would have a stationary local limit
+in which such a modification is impossible. Finite tests reduce this
+obstruction to a relation between lines of the two orders. That relation
+forces one line to meet at least three lines of the opposite order and at
+most two. The finite enumeration and selected arithmetic implications
+are supplied as executable checks. The full argument remains open to review.
+
+\section{Statement and strategy}\label{sec:start}
+For orders \(P,Q\) of the same \(n\) distinct letters, let \(d(P,Q)\) be
+the least number of reversals of initial segments taking \(P\) to \(Q\).
+Position one is at the left. Relabeling the letters reduces \(Q\) to the
+identity, so \(f(n)=\max_{P,Q}d(P,Q)\) is the usual pancake number
+\cite{gp}. We consider the following claim.
+
+\begin{claim}\label{main}
+There are constants \(\delta>0\) and \(n_0\) such that for every \(n\ge n_0\)
+and every \(P,Q\) on \(n\) letters,
+\[
+                 d(P,Q)\le \left(\frac43-\delta\right)n .
+\]
+\end{claim}
+
+Theorem 1 of Qin, Sun and Wang \cite{qsw}, hereafter \qsw, gives
+\(\limsup f(n)/n\le 4/3\). If the claim fails, there is a sequence with
+\(n\to\infty\) and
+\begin{equation}\label{eq:tight}
+                       d(P_n,Q_n)/n\longrightarrow 4/3.
+\end{equation}
+Interchanging the two orders preserves distance. Reversing either order
+changes it by at most one. We will use all these symmetries on the same
+sequence. Write \(s\) and \(\pred\) for successor and predecessor in \(P\).
+
+\subsection*{Proof outline}
+Sections~\ref{sec:plans} and~\ref{sec:finite} give the plan construction
+and the finite tests used to implement a change of spacing.
+Section~\ref{sec:transfer} explains why a positive probability of
+compatible local changes would contradict \eqref{eq:tight}. The rest
+of the argument addresses compatibility in two steps. First,
+Sections~\ref{sec:count} and~\ref{sec:residual} rule out a residue
+class with no usable change anywhere. Second, Sections~\ref{sec:phase}
+and~\ref{sec:last} show that the surviving conditions on other lines
+cannot prevent all changes simultaneously.
+
+\medskip
+\noindent{\small\sffamily\color{muted}\textbf{Scope.}
+This manuscript gives a candidate proof. It uses the results of \qsw\
+as inputs. It provides no numerical value of \(\delta\) or \(n_0\).
+Section~\ref{sec:scope} records precisely what the programs check.\par}
+
+\clearpage
+\section{From marks to executable plans}\label{sec:plans}
+\subsection{The estimate used from QSW}
+We restate the hypotheses needed from \cite[Lemma 3]{qsw}. Divide each
+order into \(\lambda\) intervals. Let \(F\) and \(E\) be disjoint sets of
+undirected adjacencies internal to the intervals of \(P\) and \(Q\),
+respectively. Suppose \(F\cup E\) is a union of paths, with isolated
+letters counted. Its number of components is \(h=n-|F|-|E|\).
+
+On the \(P\) side contract \(F\), visit every remaining internal cut once
+and make exactly the contacts \(E\). Interchange \(E,F\) on the \(Q\)
+side. The two plans must give the same signed paths up to reversal. A
+plan is divided into operations, each an ordered sequence of rows. Each
+row specifies cuts to visit and their directions. At a visit the specified
+output slot must lie on the left. Reversing up to the cut brings this
+output to the top, so successive visits join the preceding output to the
+next input. The row may use any signed order of the current pieces as a
+witness to feasibility. That witness may depend on the current state.
+
+Operations must have bounded size and work in every order with their
+rows and directions fixed. A fixed graph of bounded maximum degree must
+cover every pair of pending operations sharing a piece at an operation
+boundary. Under these hypotheses the estimate is
+\begin{equation}\label{eq:plans}
+   d(P,Q)\le n+h+O(\lambda)+o(n)
+       =2n-|F|-|E|+O(\lambda)+o(n).
+\end{equation}
+The first implicit constant is absolute. The last error is uniform once
+the size and degree bounds have been fixed.
+
+\subsection{Changing the spacing}
+Put marks along \(Q\). Between consecutive marks at distance
+\(\ell\in\{2,3,4\}\), keep in \(E\) the path of \(\ell-1\) intervening
+letters. Initially each mark \(x\) sends the arrow \(x\to s(x)\) in
+\(F\). A mark still sending an arrow will be called a \emph{sender}.
+Counting the left mark and excluding the right mark gives \(\ell-1\)
+edges, an excess of \((\ell-3)/3\) over \(2\ell/3\).
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.65cm]
+\foreach \i in {0,...,18}{
+  \draw[muted!45] (\i,0)--(\i,-.13);
+  \fill[muted!65] (\i,0) circle (1.6pt);
+}
+\draw[muted!45,thin] (0,0)--(18,0);
+\foreach \i in {0,3,7,11,15,18}{
+  \fill[teal] (\i,0) circle (3.6pt);
+  \node[below=3pt,font=\scriptsize\sffamily] at (\i,0) {\i};
+}
+\foreach \i in {3,7,11}{
+  \draw[teal,thick] (\i,.27) -- (\i,.48) -- ++(4,0) -- ++(0,-.21);
+  \node[above,font=\small\bfseries\sffamily,text=teal] at (\i+2,.49) {4};
+}
+\foreach \i in {1.5,16.5} \node[above,font=\small\sffamily,text=muted] at (\i,.49) {3};
+\end{tikzpicture}\par
+{\small\color{muted}Figure 1. The marked residues change from \(0\) to \(1\), \(2\), then \(0\).
+Ordinary gaps may separate the three changes.}
+\end{center}
+
+An arrow cannot end at an interior letter of an \(E\)-path. If a mark
+causes this problem, we may \emph{absorb} it by dropping its arrow
+and attaching it to one adjacent path with a single \(Q\)-edge. Check
+the newly interior letter in turn. The unused cut on the other side of
+the absorbed mark remains. For an ordinary pair \(d,e\) with flanking
+marks \(z,h\) pointing across it to opposite ends, exchange both arrows
+for the two incident \(Q\)-edges as in \cite[eq.~(1)]{qsw}. Fix the
+special absorptions in Section~\ref{sec:count} first. Ordinary exchanges
+then use disjoint senders, since overlap would require two different
+successors. All exchanges preserve the edge count. An arrow chain
+follows \(P\) until it stops. It can meet a nonsingleton \(E\)-path only
+at an endpoint, and at most one chain can enter each endpoint. This
+gives the required path forest.
+
+\subsection{The target plan}\label{sec:target}
+Contract \(E\) in \(Q\). A sender is a singleton between two cuts, and
+no two senders are adjacent. A cut outside these pairs is a \emph{root}.
+Each sender uses one inner slot to send and the other for any incoming
+request. A request for a path endpoint uses its exposed outer slot. A
+nonsending singleton can use either exposed slot. Requests are distinct
+because successors in \(P\) are distinct. These are the vertex and root
+hypotheses of \cite[Sections 4.1--4.2]{qsw}. Their tree and cycle
+arguments use only this contracted structure and the absence of cycles
+of successor requests in \(P\).
+
+Here is the extra detail needed to apply their waiting-pair argument.
+Index each pair of sender cuts and each remaining single root in physical
+order. An arrow points to the index of its requested slot. Indegree is
+at most three and outdegree at most one. Consider two senders on the
+same interval mutually requesting the outer slots on the sides facing
+one another. There must be a cut strictly between the facing cuts.
+Otherwise they request opposite ends of a single intervening item.
+A singleton cannot receive both requests. A pair has already been
+exchanged, and a bare triple is handled by case \typ{F} below. An
+extended path has a root on each side where a mark was absorbed.
+
+Identify the two indices of each such pair and replace its arrows by
+one arrow to the first intervening index, using the indices before
+identification. The pairs are disjoint and each intervening index is
+chosen at most once. The resulting graph still has bounded degree and
+outdegree at most one. As in \cite[Section 4.3]{qsw}, cut \(O(n/K)\)
+arrows to obtain components of size \(O(K)\). In a component of size
+at least \(K\) break its cycle if present, then repeatedly detach a
+deepest subtree of size at least \(K\). Its children have smaller
+subtrees, giving the upper size bound.
+
+For a deleted replacement arrow drop one of the two original requests,
+keeping the indices grouped. Other deleted arrows lose their own
+request. A former sender leaves two roots in its original group. A
+request for it can still use a slot in that group. Each surviving
+waiting pair has an intervening cut in its group. Thus
+\cite[Lemmas 5--7]{qsw} give one operation per group. The trace from
+the first removed outer slot either stops or follows contacts backwards
+along \(P\)-predecessors to a free end. Hence completed operations only
+delete links in other projections, as in \cite[Lemma 8]{qsw}.
+
+\subsection{The input plan}\label{sec:input}
+Contract \(F\) in \(P\) and name an item by its last letter \(i\). Write
+\(i\) also for the cut after it, with slots \(L_i,R_i\) in physical
+order. An endpoint \(i\) of an \(E\)-path uses \(L_i\). An interior
+letter \(j\) uses \(L_j\) and \(R_{\pred(j)}\), since \(\pred(j)\) is
+not a sender. The finite test assigns the two slots to the two neighbors.
+
+A \emph{projection} onto selected cuts traces from their slots through
+all omitted cuts and existing contacts until it reaches another selected
+slot or a free end. The links so obtained form a partial matching.
+A \emph{stretch} is a consecutive part of an original list of cuts.
+For ordinary pairs, exchanged quartets and single cuts, use
+\cite[Lemma 4]{qsw}. At operation boundaries each band of pending cuts
+is one stretch or two stretches joined at their right ends. Left ends
+of stretches are free.
+
+For one special operation, group the named cuts into maximal consecutive
+lists within the original intervals. For each gap separating two
+successive lists in one interval, include the ordinary operation owning
+one intervening cut as a preliminary step. Include each such operation
+only once. We choose the special tests with disjoint neighborhoods
+containing these operations, as detailed in Section~\ref{sec:transfer}.
+After the preliminary steps, a list starts with a free left end and
+the only additional links between lists can pair their right ends.
+Indeed, an earlier operation can split a stretch, or join preceding
+portions at the right, but cannot join across a gap at the left end of
+the following portion. A list at the start of an interval already has a
+free left end.
+
+The test in Section~\ref{sec:finite} supplies fixed rows for \emph{all}
+such right-end matchings. After those rows, tracing across the interior
+letters of an \(E\)-path connects just its endpoint left slots.
+Each right slot used at an interior letter was followed immediately
+by the cut of that letter in the operation. The right end of every
+list is released. Only portions immediately before removed lists can
+gain links, always at their right ends. This restores the stretch
+invariant and proves the induction over operations.
+
+\caseof{Conflicts and signs}
+Record every interval met by each operation. On the target side a
+shared interval suffices to cover all conflicts by the backward trace
+argument. On the input side also join operations meeting intervals linked
+by endpoints of an \(E\)-path. The stretch invariant covers every shared
+piece. Each interval has at most \(K\) cuts and meets only boundedly
+many operations for fixed \(K\). This bounds both conflict degrees.
+Where both colors meet, they use opposite ends of the letter. Where
+only one assigns ends, the contracting side adopts that assignment.
+Fix a correspondence for isolated letters. This gives the sign
+compatibility in \eqref{eq:plans}.
+
+\begin{lem}\label{lem:common}
+Under \eqref{eq:tight}, only \(o(n)\) undirected adjacencies can be
+common to \(P\) and \(Q\).
+\end{lem}
+\begin{proof}
+Choose one of the two orientations of \(P\) and one of the three
+ordinary phases of \(Q\). Averaging retains at least a sixth of the
+common adjacencies, up to end effects, as pairs \(xy\) in that order
+in \(P\) and starting triples \(xyz\) of \(Q\). They are disjoint.
+Contract each \(xy\) on both sides to a single oriented item. On the
+input side \(x\to y\) would have been contracted anyway. On the target
+side the pair is now \((xy),z\) and the cut before \(xy\) is a root.
+There was no crossing exchange involving the arrow \(x\to y\).
+An incoming arrow to the item is at the \(x\) end and the contact to
+\(z\) at the \(y\) end. Thus the item's initial orientation agrees on
+the two sides. Whole-item reversals lift to prefix reversals, using
+the signed-piece convention of \cite[Sections 2 and 5.3]{qsw}.
+
+For \(m\) contractions the number of items and the retained edge count
+each fall by \(m\). With ordinary marks this gives
+\(d(P,Q)\le 4n/3-m+O(n/K+1)+o(n)\), using the interval cleanup of
+Section~\ref{sec:transfer}. A positive limiting density contradicts
+\eqref{eq:tight} by first fixing \(K\) large.
+\end{proof}
+
+\section{A finite test for a special operation}\label{sec:finite}
+Table~\ref{tab:tests} is the complete input to the enumeration. Letters
+are local to one row of the table. Each word in the units column occurs
+consecutively in \(P\) and cannot be split. Arrange these units into
+an unordered family of nonempty ordered lists, allowing concatenation.
+For example, the four units of \typ{B3} permit
+\(\mathtt{uac\mid vr\mid wb}\). The paths column specifies all required
+undirected contacts in \(Q\).
+
+\begin{table}[htbp]
+\centering\small
+\caption{The local enumeration. A failure means that this test found no
+single plan for all matchings of the given lists.}\label{tab:tests}
+\medskip
+\begin{tabular}{@{}l l l r r r@{}}
+\toprule
+Case & \(P\)-units & \(Q\)-paths & Plans & Families & Failures\\
+\midrule
+F & \texttt{xc ya db e} & \texttt{xabcy de} &48&73&8\\
+0 & \texttt{wb a c d} & \texttt{abc wd} &16&73&0\\
+1a & \texttt{wb va c d} & \texttt{wabc vd} &32&73&0\\
+1b & \texttt{wb ca} & \texttt{wabc} &6&3&0\\
+1c & \texttt{wba c} & \texttt{wabc} &6&3&0\\
+1d & \texttt{wb vr a c u d} & \texttt{abc wru vd} &192&4,051&0\\
+1e & \texttt{wbr a c u} & \texttt{abc wru} &32&73&0\\
+A & \texttt{wb ar c u} & \texttt{abc wru} &24&73&11\\
+2a & \texttt{wb vr dt a c u f e} & \texttt{abc wru vtf de} &3,072&394,353&0\\
+2b & \texttt{wbt vr a c u f} & \texttt{abc wru vtf} &384&4,051&0\\
+B12 & \texttt{wb vr ut a c f} & \texttt{abc wru vtf} &288&4,051&101\\
+2c & \texttt{wb va dt c f e} & \texttt{wabc vtf de} &384&4,051&0\\
+2d & \texttt{wbt va c f} & \texttt{wabc vtf} &56&73&0\\
+2e & \texttt{wb va dc e} & \texttt{wabcv de} &64&73&0\\
+2f & \texttt{wbc va} & \texttt{wabcv} &10&3&0\\
+2g & \texttt{wb vr da c u e} & \texttt{vabc wru de} &384&4,051&0\\
+B3 & \texttt{wb vr ua c} & \texttt{vabc wru} &48&73&14\\
+\midrule
+Total &&&&415,201&134\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\caseof{Plan generation}
+At each interior letter try both assignments of its slots. Alternate
+between the two slots of a cut and the prescribed contacts.
+Discard assignments with a closed component. Each open component gives
+a visit row. Try all orders of rows and both traversals of every row.
+A lowercase cut outputs \(L\), an uppercase or barred cut outputs \(R\).
+For each candidate verify the multiset of physical contacts against
+the prescribed paths. Every row here has at most six visits.
+
+\caseof{Quantifiers and execution}
+For each family we require one plan such that for every matching of its
+right ends, every row in sequence admits a witnessing presentation.
+Project onto the cuts of the next row, arrange the resulting pieces in
+all orders and orientations, and test the visits. At a visit remove the
+specified cut and reverse and turn over the preceding part. On success
+splice the contacts of the row into the matching and release the two
+unused ends. The witness may change from row to row.
+
+Dropping links only splits the pieces available to the next row
+\cite[Remark 2]{qsw}. With fixed earlier contacts, any trace after such
+a deletion follows the original trace or stops sooner. Thus it suffices
+to try maximal matchings. A second implementation independently tries
+all partial matchings as well. It generates feasible presentations by
+inverting the visits, and traces through all earlier contacts directly.
+The two programs classify the same 134 families as failures.
+
+\caseof{An ordinary pair expanded to a quartet}
+A companion pair \(de\) in a test may itself have been exchanged.
+Suppose \(d,e\) expand in the input lists to \(zd,he\) and the target
+path becomes \(zedh\). Replace consecutive visits \(d\bar e\) by
+\(d\bar h z\bar e\), reversing the roles for the other traversal.
+Immediately after visiting \(d\), the relevant word evolves as
+\[
+ \bar z\, A\,\bar e\,\bar h\, B
+    \ \longmapsto\ e\,\overline A\,z\,B
+    \ \longmapsto\ A\,\bar e\,B .
+\]
+The bar on a word reverses order and turns over every cut.
+Before this substitution both expanded units are intact. Afterwards
+the compressed presentation and the matching on the remaining slots
+are restored, with the expanded contacts in place. We can therefore
+test the compressed pair and skip its two added marks when forming the
+compressed lists. This also applies to a companion pair on the main line.
+
+The remaining argument treats every failed family as a possible
+obstruction. It requires no assertion that these families are
+intrinsically infeasible.
+
+\section{Passing between finite orders and lines}\label{sec:transfer}
+\subsection{The rooted limit}
+Root the directed two-colored graph \(P_n\cup Q_n\) at a uniform
+letter. Its undirected degree is at most four. By a diagonal subsequence
+the probabilities of all finite rooted balls converge. The consistent
+ball laws define a random rooted connected graph. Each color through
+each vertex is almost surely a doubly infinite directed line. Indeed
+a bounded neighborhood meets an endpoint with probability tending to
+zero, and a monochromatic cycle of any fixed length is impossible.
+Two points are on the same line of a given color exactly when a finite
+path of that color joins them. There can be several lines of either color
+in one connected limit graph.
+
+Moving the root one step in either direction along either color
+preserves its law, by counting roots in the finite paths. We also use
+the mass-transport identity \cite{al} for nonnegative measurable rules
+\(m\) on doubly rooted graphs,
+\begin{equation}\label{eq:mtp}
+  \mathbb E\sum_y m(G,o,y)=\mathbb E\sum_x m(G,x,o).
+\end{equation}
+For bounded-distance pairs and finite ball events this follows by
+interchanging the two finite sums before taking the limit. Uniqueness
+of measures on the generating events extends the equality for bounded
+distances, and monotone convergence removes the distance bound. A
+null event at the root is absent throughout the component almost surely,
+by the countably many finite words in the four root shifts. In
+particular Lemma~\ref{lem:common} rules out every common adjacency.
+
+When needed, choose one residue class modulo three uniformly and
+independently on each \(Q\)-line. One construction enumerates vertices
+by words from the root, uses the first vertex on each new line as an
+origin and then forgets the origins. Changing origins translates the
+individual uniform phases, so the decorated law is stationary as well.
+
+\subsection{What constitutes a successful test}\label{sec:test}
+On a principal \(Q\)-line put one gap of length four centered at \(b\).
+Its marks are at \(b\pm(2+3i)\) for \(i\ge0\). A test may require
+one letter \(d\) on another \(Q\)-line to be unmarked. This excludes
+a single phase there. In that event \(d\) has an ordinary partner.
+We require success for both allowed phases, taking the corresponding
+partner and any ordinary exchange into account separately. A test
+using only the principal line carries no phase restriction.
+
+For the named cuts consider every list family consistent with their
+units and their directed order on each \(P\)-line. Cuts on distinct
+\(P\)-lines are separated. For a finite intervening \(P\)-path, require
+separation whenever a definitely retained intervening cut is present.
+In particular an unmarked letter on the principal line survives. An
+absorbed mark is protected when named. The two marks suppressed in a
+compressed quartet may be skipped. Allow additional breaks wherever
+unknown phases or other ordinary operations could require them.
+Success means that every family allowed in this way passes the table
+test, with a possibly different plan for each family.
+
+Write \(i\goesto j\) when a putative failed list places \(j\) immediately
+after \(i\). This implies a finite directed \(P\)-path with no forced
+intervening cut. The notation records a necessary condition only.
+In particular, if \(i\) and every skippable mark on the principal line
+have successors on that line, such a trace cannot leave it. We shall
+often use this before knowing the phases on the other lines.
+
+\begin{prp}[Transfer of a finite improvement]\label{lem:transfer}
+Suppose with positive probability there is a finite arrangement of
+successful tests and gaps of length two. Suppose its phases agree with
+the original phases outside finite intervals on each involved line,
+all external phase conditions hold locally, and the number of length-four
+gaps exceeds the number of length-two gaps. Assume the individual tests
+are separated far enough to protect their finite data and preliminary
+operations. Then \eqref{eq:tight} is impossible.
+\end{prp}
+\begin{proof}
+We give the order of the cutoffs explicitly.
+
+\caseof{Finite data first}
+Bound the number of changes, all finite \(P\)-paths used in the tests,
+all finite \(Q\)-distances witnessing line membership, and the full
+intervals of changed phase. Include both partner choices, the marks of
+any exchanged pair and a fixed neighborhood of the intervening cuts
+large enough to contain their ordinary operations. This is possible
+because ordinary pairs and quartets use only a bounded number of
+successor and neighbor steps. Include the paths to the test centers in
+the two-colored graph as well. By countable union we can fix one
+finite radius \(R\) and finite data of positive probability \(\rho\).
+When several tests are selected below, we first bound individual
+radii, then separate the individual tests, then bound the entire
+arrangement. A phase interval within one arrangement may cover a
+condition of another test if it supplies the required local phase.
+
+\caseof{The interval scale second}
+Fix \(K\) arbitrarily large compared with this data. Replace each
+required infinite distance in a single color by distance greater than
+\(K\) in that color. The resulting conditions depend on a finite ball
+for this fixed \(K\). Their limiting probability is at least \(\rho\),
+independently of \(K\), since the original event implies them. Divide
+both finite orders into intervals of length at most \(K\) with
+\(\lambda=\lceil n/K\rceil\). Points at distance greater than \(K\)
+cannot lie in the same interval. Excluding roots within a fixed
+two-colored radius of the interval ends costs \(O_R(n/K+1)\) roots.
+
+\caseof{Phase selection and packing}
+Choose an independent uniform phase on each target interval. Only
+boundedly many intervals have prescribed phases for any one candidate.
+Coincident prescriptions on the same line were fixed consistently in
+the finite data. Distinct lines used in the prescription are now in
+distinct intervals. Thus the chance of matching is bounded below
+independently of \(K\). By expectation some choice leaves a positive
+density of candidates for all sufficiently large fixed \(K\).
+Greedily retain disjoint protected neighborhoods, using the degree
+bound four. This loses only a factor depending on \(R\). We pack the
+actual data of radius \(R\), never the balls used to decide the
+distance tests at scale \(K\). All changes return to the starting
+phase outside their protected spans. Hence the choices can be made
+simultaneously.
+
+\caseof{Cleanup}
+At each interval endpoint remove the entire \(E\)-component there and
+all arrows incident with that component, at cost \(O(n/K+1)\), as in
+\cite[Section 3]{qsw}. The selected neighborhoods avoid these boundary
+changes. Next perform the target splitting of Section~\ref{sec:target}.
+If a deleted arrow affects a protected short path or an operation
+needed in a test, discard the special contacts of the affected test
+and all requests incident with its special paths. Leave the phases as
+chosen. No sender is added. Newly exposed internal cuts are unrequested
+roots and former senders leave their two cuts grouped as before.
+Any surviving facing pair retains its intervening witness, or has
+additional intervening cuts. This costs \(O_R(n/K+1)\) edges because
+the protected data include the adjacent operations and are disjoint.
+The intact special operations still have their preliminary cuts.
+All remaining unused cuts can be visited singly.
+
+Each retained arrangement contributes at least \(1/3\) before losses.
+For some \(\eta>0\) independent of \(K\) we obtain
+\[
+  |E|+|F|\ \ge\ 2n/3+\eta n-O_R(n/K+1).
+\]
+Take \(K\) sufficiently large first, and then \(n\) sufficiently large
+in \eqref{eq:plans}. This contradicts \eqref{eq:tight}.
+\end{proof}
+
+\section{Counting the obstructions on one line}\label{sec:count}
+Fix a \(Q\)-line with integer coordinates and one residue class, written
+\(C=3\Z\) by choice of origin. Put \(D=\Z\setminus C\) and let \(J\)
+interchange \(3i+1\) and \(3i+2\) for each \(i\). For a test at \(b\in C\)
+the central path is \(abc\) with endpoints \(b-1,b+1\), whose names
+we may interchange. Marks lie in residue 1 to the left of \(b\) and
+residue 2 to its right. For a mark \(w\), the neighbor towards \(b\)
+is \(J(w)\). No letter of \(C\) is marked.
+
+Suppose with positive probability this residue has no successful test
+anywhere on the line. Choose the residue through the root, translating
+the root if necessary. The conditioned law is stationary under
+translation by three along the line. All assertions through
+Section~\ref{sec:mixed} concern this event.
+
+\subsection{Two positions per center}
+For \(x=b-2,\ y=b+2,\ a=b-1,\ c=b+1\), call the center \typ{F} if
+\(s(x)=c\) and \(s(y)=a\). Absorb both marks to form \(xabcy\)
+and record \(x,y\) in \(U\).
+
+At any other center let \(w=\pred(b)\). If it is external, require it
+to be unmarked. If unmarked, it has an ordinary partner and case
+\typ{0} succeeds. The two central endpoints are excluded by
+Lemma~\ref{lem:common}. Thus \(w\) is a mark on this line. Record it
+in \(S\). Absorb \(w\) towards \(b\) and write
+\[
+                r=J(w),\qquad u=2r-w\in C,\qquad v=\pred(r).
+\]
+The new interior letter is \(r\). If \(|w-b|=2\), then \(u=b\) and
+we name \(r=a\). Otherwise the added path is \(wru\).
+If \(v\) is external, require it unmarked. An external unmarked \(v\)
+or a \(v\) in \(C\) gives one of \typ{1a}, \typ{1c}, \typ{1d},
+\typ{1e}, except when it is already excluded by common adjacency.
+Here \(v=u\) is adjacent to \(r\), and \(v=b\) in the disjoint case
+is \typ{1e}. Consequently \(v\in D\). Record \(v\) in \(T\).
+
+\begin{lem}[Saturation]\label{lem:saturate}
+Almost surely on the conditioned event,
+\begin{align*}
+ D&=U\mathbin{\dot\cup} S\mathbin{\dot\cup} T,\\
+ s(U)&=J(U),\qquad s(S)=C\setminus\{\text{centers of type F}\},
+       \qquad s(T)=J(S).
+\end{align*}
+\end{lem}
+\begin{proof}
+A position in \(U\) determines its facing center uniquely.
+Its successor is in \(J(U)\), whereas a position in \(S\) sends to
+\(C\). The two sets are disjoint. Since \(J\) and \(s\) are injective,
+the requests for \(J(S)\) defining \(T\) have distinct sources disjoint
+from \(U\cup S\). Each center has therefore recorded two distinct
+positions without collision. Group the line into blocks
+\((3i,3i+1,3i+2)\). Each sends two units of mass to the blocks of its
+records and receives at most two. Stationarity under the block shift
+equates expected receipts and emissions by summing over displacements.
+The expected deficit is zero. Countably many shifts give saturation
+everywhere.
+\end{proof}
+
+In particular \(s(D)\) stays on the line. The predecessor of any
+position in \(J(T)\) or of any \typ{F} center is in \(C\) or external.
+We use this conclusion only after saturation.
+
+\subsection{Mapping the remaining tests to the table}\label{sec:catalogue}
+At a nonfacing center an unmarked \(v\) with an ordinary partner gives
+\typ{1a} or \typ{1d}. If \(v\) is a central endpoint and \(w\) is
+adjacent to the central path, we get \typ{1b}. If \(w\) is distant,
+name \(v=a\), obtaining case \typ{A}.
+
+For marked \(v\), absorb it towards \(b\). Write
+\[
+           t=J(v),\qquad f=2t-v,\qquad d=\pred(t).
+\]
+Since \(v\in T\), the letter \(d\) is in \(C\) or external. Require it
+unmarked in the external case. A separate ordinary partner of \(d\)
+is named \(e\). Call a mark near if it is at distance two from \(b\).
+The following list specifies the identifications in Table~\ref{tab:tests}.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item If neither is near, the generic case is \typ{2a}. For \(d=b\)
+use \typ{2b}, and for \(d=u\) retain \typ{B12}. The choice \(d=f\)
+is a common adjacency.
+\item If only \(w\) is near, put \(r=a,\ u=b\). The cases are
+\typ{2c} and \typ{2d}, the latter when \(d=b\).
+\item If both are near, put \(r=a,\ t=c\). The cases are \typ{2e}
+and \typ{2f}, the latter when \(d=b\).
+\item If only \(v\) is near, put \(t=a,\ f=b\). The cases are
+\typ{2g} and \typ{B3}, the latter when \(d=u\). Here \(d=b\) would
+be a common adjacency.
+\end{itemize}
+In these identifications the two absorptions use different cuts.
+Even consecutive marks absorbed towards the center leave a root
+between the resulting paths. The only remaining nonfacing cases are
+\typ{A} and the two cases called \typ{B}, namely \typ{B12} and
+\typ{B3}. In all three, \(|w-b|\ge5\). In both \typ{B} cases there
+is an actual arrow \(u\to t\) in \(P\).
+
+\subsection{Eliminating a facing center}
+\begin{lem}\label{lem:noF}
+There is no center of type \typ{F} on the conditioned line.
+\end{lem}
+\begin{proof}
+Retain the coordinates of the facing case and put \(d=\pred(b)\).
+By saturation \(d\) is in \(C\) or external. Let \(e\) be its ordinary
+partner, choosing a failing allowed phase if necessary. Up to reflection
+the eight failures of \typ{F} require the consecutive subword
+\(\mathtt{xcya}\) or the list \(\mathtt{xcdbeya}\), with consecutive
+letters interpreted by \(\goesto\).
+
+First, \(c\goesto y\) is impossible. If \(c\in U\) its successor
+is \(b+4\), unmarked in this test. If \(c\in S\) its successor lies in
+\(C\). If \(c\in T\), then \(y=J(c)\) has predecessor in \(C\) or
+outside. A trace starting at \(c\) cannot leave the line through
+skippable marks, by Lemma~\ref{lem:saturate}.
+
+Consider \(\mathtt{xcdbeya}\). If \(c\in T\), the center using it as
+\(v\) cannot be \typ{A}, for its only neighboring center is \(b\).
+It must be \typ{B}, so \(\pred(y)\) is that center's \(u\in C\).
+This blocks \(e\goesto y\), even for external \(e\).
+If \(c\in U\), the successor \(b+4\) blocks \(c\goesto d\). Thus
+\(c\in S\) and \(s(c)=d\). Since \(c=b+1\) must be a distant mark
+for the test at \(d\), we have \(d\ge b+6\).
+
+Use subscripts for that test. We have \(w_d=c,\ r_d=y,\ u_d=b+3\).
+The successors of \(d\) and \(r_d\) are respectively \(b\) and \(a\),
+both unmarked in the test at \(d\). Neither is a named cut there.
+Indeed \(b\) differs from \(d,u_d\) and can equal \(f_d\) only if
+\(v_d=b\pm2\), both in \(U\). The letter \(a\) is not adjacent to
+\(d\), and \(J(a)=x\in U\) excludes \(a=t_d\). Thus both \(d,r_d\)
+end lists. In an \typ{A} failure with terminal \(r_d\), the center
+cannot be terminal. In a \typ{B12} failure \(r_d\) is never terminal.
+
+For \typ{B3}, \(v_d=d\pm2\) sends to \(y\). The marks to the right
+of \(b\) have residue 2, so the partner of \(d\in C\) in the original
+test is \(e=d+1\). If \(v_d=d+2\), then \(t_d=e\) and the predecessor
+\(u_d=b+3\) blocks \(b\goesto e\). If \(v_d=d-2\), the unmarked
+letter \(v_d\) of residue 1 lies immediately before \(y\) in \(P\)
+and blocks \(e\goesto y\). This exhausts the possibilities.
+\end{proof}
+
+\section{Incompatibility of the residual cases}\label{sec:residual}
+We now have \(D=S\mathbin{\dot\cup}T\), \(s(S)=C\) and \(s(T)=J(S)\).
+If a trace starts in \(D\) and ends in \(D\), its last step has source
+in \(T\). In particular \(r\goesto w\) is impossible. For \(r\in S\)
+the next letter is in \(C\), and for \(r\in T\) the predecessor of
+\(w=J(r)\) is in \(C\) or external. The same argument excludes
+\(t\goesto v\).
+
+\begin{lem}\label{lem:tt}
+In both \typ{B} cases, \(v,t\in T\).
+\end{lem}
+\begin{proof}
+We know \(v\in T\). Among the 101 failures of \typ{B12}, the letters
+immediately following \(r,t\), in that order, form one of
+\[
+                    (w,f),\ (f,v),\ (f,w),\ (a,f),\ (c,f).
+\]
+The preceding exclusions remove the first two. If \(t\in S\), it
+cannot trace to \(w\), and a trace to \(f\) would give the actual
+common adjacency \(t\to f\). Hence \(t\in T\).
+
+In \typ{B3} we have \(t=a\). \emph{First} discard the failures
+containing \(\mathtt{rw}\). Of the 14 failed families exactly four
+remain,
+\begin{equation}\label{eq:b3}
+ \mathtt{uac\mid vr\mid wb},\qquad \mathtt{uac\mid wbvr},\qquad
+ \mathtt{uawbvrc},\qquad \mathtt{wbvruac}.
+\end{equation}
+In each, \(a\) is followed by \(c\) or \(w\), both in \(D\).
+A member of \(S\) would immediately enter \(C\). This proves the
+assertion. The order of filtering matters, since the discarded family
+\(\mathtt{cua\mid vrwb}\), for instance, ends a list at \(a\).
+\end{proof}
+
+\begin{lem}\label{lem:ss}
+No pair \(\{w,J(w)\}\) lies entirely in \(S\).
+\end{lem}
+\begin{proof}
+Suppose \(w,r=J(w)\) are both in \(S\). Set \(b=s(w)\), \(h=s(r)\).
+At the two centers \(b,h\) these letters exchange roles. We show that
+the test at \(b\) forces a directed \(P\)-path from \(w\) to \(r\).
+Applying the same implication at \(h\) then gives a cycle.
+
+\caseof{Case A}
+The next letter after \(r\) is in \(C\). It cannot be \(b\), whose
+predecessor is \(w\), or \(u\), a neighbor of \(r\). Hence \(r\)
+ends a list. The only such failures are
+\begin{equation}\label{eq:afail}
+                \mathtt{u\mid wbcar}\qquad\text{and}\qquad
+                \mathtt{wbucar}.
+\end{equation}
+Both give the required path.
+
+\caseof{Case B12}
+As \(r\in S\), it cannot trace to \(a,c\). The remaining pair \((f,w)\)
+in Lemma~\ref{lem:tt} always contains the subword \(\mathtt{vrfutwb}\).
+Thus \(h=f\), \(w_h=r\) and \(r_h=w\). If \(h\) is \typ{A}, apply
+\eqref{eq:afail} there. The intervening letter \(u\in C\) between
+\(f\) and \(w\) cannot be skipped. It differs from \(u_h\), since
+\(u,u_h\) lie on opposite sides of the same pair \(w,r\). If \(h\)
+is \typ{B}, then \(v_h=\pred(w)\) belongs to a \(T,T\) pair by
+Lemma~\ref{lem:tt}, so its predecessor is in \(C\) or external.
+The trace \(t\goesto w\) forces \(v_h=t\), for otherwise \(v_h\)
+would itself be preceded by a letter of \(D\) on that trace.
+But \(t\) is adjacent to \(f=h\), hence cannot be a mark in this
+\typ{B} test. This case is impossible.
+
+\caseof{Case B3}
+In \eqref{eq:b3} the last two words require \(r\goesto c\) or
+\(r\goesto u\), excluded by \(r\in S\) and common adjacency.
+The first two force \(a\goesto c\). Reflect and translate so that
+\[
+                 b=0,\qquad v=-2,\qquad a=-1,\qquad c=1.
+\]
+Follow the finite trace from \(a\) to \(c\) backwards. At a current
+letter \(z_j=3j+1\), initially \(j=0\), its predecessor on the trace
+is in \(T\). Therefore \(J(z_j)=3j+2\in S\). Let its successor be
+\(3k\), and index the data at center \(3k\) by \(k\). We have
+\[
+          w_k=3j+2,\qquad r_k=z_j,\qquad v_k=\pred(z_j).
+\]
+A mark of residue 2 lies to the right of its center, and all remaining
+cases have distance at least five. Thus \(3j+2\ge 3k+5\), so \(k<j\).
+
+If \(v_k\ne a\), it is intermediate and is preceded on the trace by a
+letter of \(D\). It cannot belong to a \(T,T\) pair. By
+Lemma~\ref{lem:tt} the center \(3k\) is \typ{A}. The letter \(v_k\)
+is a neighbor of \(3k<0\) and a skippable mark in the test at zero.
+The only possibility is \(v_k=3k+1=z_k\). Repeat with \(j=k\).
+The trace is finite, so eventually \(v_k=a\). This last center is
+\typ{B}, since the only center adjacent to \(a\) is zero and \(k<0\).
+
+Suppose \(k\le-2\). Then \(a\) is distant and the type is \typ{B12},
+with \(t_k=-2=v,\ f_k=-3\). The actual next letters after \(v\)
+are \(r\in S\) and \(h\in C\). The required next listed letter after
+\(t_k\) would be \(w_k,v_k\) or \(f_k\). We have \(r\ne v_k=a\).
+If \(r=w_k\), then \(r_k=w\), whence \(a\to w\to 0\) interrupts
+\(a\goesto c\). Also \(h\ne-3\). Indeed \(w\le-5\) gives \(r\le-4\)
+sending to a center further left, while \(w\ge5\) gives \(r\ge4\)
+sending to one further right, by the mark residues. The unskippable
+\(h\) therefore excludes all three possibilities.
+
+We must have \(k=-1,\ j=0\). Now \(u_k=0\) and \(t_k=v\). The
+actual \typ{B} edge \(u_k\to t_k\) yields
+\(w\to b\to v\to r\), completing the proof.
+\end{proof}
+
+\subsection{Mixed pairs}\label{sec:mixed}
+\begin{prp}\label{lem:all}
+Almost surely each residue of every \(Q\)-line has a successful test,
+possibly with one external phase restriction.
+\end{prp}
+\begin{proof}
+On the conditioned line the mean numbers of \(S,T\) positions per
+block are each one, by the separate transports of the two records.
+Lemma~\ref{lem:ss} bounds the first number by one on each pair. Hence
+every pair is mixed almost surely, and Lemma~\ref{lem:tt} eliminates
+both \typ{B} types.
+
+Every \(T\) position is now used exactly once as \(v=a\) in \typ{A}.
+A position in \(D\) neighbors just one center, so the other endpoint
+\(c\) at each center belongs to \(S\). Also \(r=J(w)\in T\) and
+\(s(T)=J(S)=T\). From \(r\) we cannot trace to \(u,c,w\).
+From \(c\in S\) we cannot trace to \(a\) or \(w\). Each of the eleven
+\typ{A} failures requires at least one of those five transitions.
+This contradicts the assumed absence of success. Translation, the
+three possible residues and countably many root shifts give the claim.
+\end{proof}
+
+\section{Consequences of phase incompatibility}\label{sec:phase}
+All phases now lie in \(\Z/3\Z\). A phase is the residue of a mark.
+A length-four gap takes phase \(p\) to \(p+1\), with central residue
+\(p-1\). A length-two gap instead subtracts one.
+
+\begin{lem}\label{lem:unique}
+Almost surely for every \(Q\)-line \(A\) there is a distinct \(Q\)-line
+\(B\) and a bijection \(\pi_A\) from the residues of \(A\) to those of
+\(B\). Every successful test on \(A\) at residue \(i\) requires that
+the phase on \(B\) avoid \(\pi_A(i)\).
+\end{lem}
+\begin{proof}
+For initial phase \(p\), three successive length-four gaps require
+centers of residues \(p-1,p,p+1\), and return to phase \(p\).
+If the three tests admit compatible external phases, their total gain
+is one edge. We justify that such tests can be placed in the required
+order and separated.
+
+Use the independent line phases of Section~\ref{sec:transfer}. For each
+residue, mark the positions of successful tests whose conditions are
+met. The law is stationary under the third power of the line shift.
+A stationary set of integer positions is either empty or unbounded in
+both directions almost surely, since the probabilities of a particular
+first or last position are equal for all positions and sum to at most
+one. This argument also applies with any fixed bound on individual
+finite test radii, keeping infinite distances distinguished. If each
+residue has one compatible test with positive probability, some common
+finite bound works with positive probability. We can then choose the
+three positions in order, avoiding finitely many bounded neighborhoods
+at each choice. The principal phase is free because the conditions
+are external. Proposition~\ref{lem:transfer} gives a contradiction.
+
+Conversely, any compatible triple has positive probability of being
+met under the independent phases since it involves only finitely many
+lines. The choices of positions are countable. Thus almost surely every
+triple with one success from each residue is incompatible.
+Three restrictions, each excluding at most one phase on one line, can
+be incompatible only if all three concern the same line and exclude
+all three phases there. By Proposition~\ref{lem:all} each residue has
+a success. Fixing two while varying the third proves uniqueness of the
+line and the excluded phase per residue. In particular, no unrestricted
+success occurs.
+\end{proof}
+
+\subsection{Excluding edges internal to a line}
+\begin{lem}\label{lem:internal}
+Almost surely no \(P\)-edge has both ends on the same \(Q\)-line.
+\end{lem}
+\begin{proof}
+First a facing configuration at \(b\) is impossible. The predecessor of
+\(b+1\) would be \(b-2\), at distance three. A facing test at \(b+1\)
+would require \(b-1\to b+2\), the reverse of an existing edge.
+Consequently the test at \(b+1\) is an unrestricted \typ{0}, contrary
+to Lemma~\ref{lem:unique}. For any internal edge the source must now
+be marked in the test at its target, since otherwise \typ{0} again
+succeeds without restriction. Every such edge therefore has absolute
+length \(2\bmod 3\).
+
+Translate and reflect to write an internal edge as \(0\to b\), with
+\(b>0\) and \(b\equiv2\). Put \(v=\pred(1)\). If \(v\) is external,
+the test at 1 uses \typ{0} with \(v\) unmarked. The test at \(b\)
+absorbs 0 and uses \typ{1a} or \typ{1d} with exactly the same
+restriction. This conflicts with injectivity of \(\pi_A\), since
+\(1,b\) have different residues. Thus \(v\) is internal.
+
+If \(v<1\), then \(v\equiv2\) by the length rule, so \(v\) is
+unmarked in the test at \(b\) and supplies the same unrestricted
+\typ{1a} or \typ{1d}. Hence \(v>1\) and \(v\equiv0\). If \(v>b+1\)
+it is again an ordinary unmarked letter outside the central triple.
+Allowing the endpoint \(b+1\), we conclude
+\begin{equation}\label{eq:companion}
+                  0<v-1\le b.
+\end{equation}
+
+Send each internal edge to its opposite-direction companion
+\(v\to1\), reflecting the construction for a left-pointing edge.
+The map is injective. From the direction of the image we recover which
+neighbor of its target was the original source, and its successor is
+unique. Transport one unit from the source to the source of the image.
+Equation~\eqref{eq:mtp} shows that every internal edge is hit almost
+surely, since the incoming count is bounded by the outgoing indicator.
+Transporting the bounded weight \(L/(1+L)\) of the image length \(L\)
+then equates its mean with the original mean. Strict increase and
+\eqref{eq:companion} force equality of lengths. Thus \(b+1\to1\).
+
+Apply the same conclusion to the reversed order \(P\), permissible
+by \eqref{eq:tight}. This yields \(b-1\to-1\) in the original order.
+Iteration gives all unit translates of the original edge with alternating
+directions. For odd \(b\), a vertex has two outgoing edges. For even
+\(b\), every vertex of this line has both its predecessor and successor
+there. In that event the success guaranteed by
+Proposition~\ref{lem:all} needs no external condition, contradicting
+Lemma~\ref{lem:unique}.
+\end{proof}
+
+\section{The last obstruction and the two orders}\label{sec:last}
+Every point of a \(Q\)-line \(A\) now admits a \typ{0} test by requiring
+its external predecessor to be unmarked. Lemma~\ref{lem:unique} places
+all these predecessors on a single line \(B\), with residue map
+\(\pi_A\). Write \(H\) for the predecessor line of \(B\).
+
+\subsection{A compensating change on the second line}
+Choose three widely separated centers on \(A\) in the order
+\(p-1,p,p+1\) of residues. Read their predecessors in increasing
+coordinate order on \(B\) as \(z_1,z_2,z_3\), with respective distinct
+residues \(q_1,q_2,q_3\). The ordering on \(B\) may differ from that
+on \(A\).
+
+\begin{lem}\label{lem:detour}
+Almost surely \(H=A\), and every such sufficiently separated triple
+satisfies
+\begin{equation}\label{eq:block}
+             \pi_B(q_1-1)=p=\pi_B(q_3+1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Start \(B\) in phase \(q_1\). Place a length-four gap well to the left
+of \(z_1\) and a length-two gap between \(z_1,z_2\). The local phases
+at the three points are \(q_1+1,q_1,q_1\), so all are unmarked.
+The change on \(B\) has zero net cost. The singleton inside the short
+gap can receive at most one request, using either exposed slot.
+The extra long gap, centered in residue \(q_1-1\), requires just one
+unmarked predecessor on \(H\). If \(H\ne A\), choose a suitable
+phase on \(H\), giving the forbidden gain on \(A\). Thus \(H=A\).
+The extra center can be placed so that its predecessor lies outside
+the changed interval on \(A\), where the phase is \(p\). The only
+obstruction is \(\pi_B(q_1-1)=p\).
+
+Alternatively start \(B\) in phase \(q_3\). Place the short gap between
+\(z_2,z_3\) and a long gap far to the right of \(z_3\). The phases
+at the three points are \(q_3,q_3,q_3-1\). The last long gap has
+center residue \(q_3+1\), giving the other equality.
+
+For clarity, first use stationarity as in Lemma~\ref{lem:unique} on
+both lines to choose recurrent sets of the required residues with
+bounded individual test radii. Their bounds may be fixed on an event
+of positive probability if the claimed obstruction fails with positive
+probability. Separate the three centers and their predecessors by more
+than the resulting fixed margins. Injectivity of the predecessor map
+excludes only finitely many choices at each step. In the intervening
+gap on \(B\), choose the short gap in the required phase away from
+the finitely many protected balls. Their sizes are uniformly bounded
+at this stage. The additional long gap can be taken arbitrarily far
+out on the specified side, avoiding these balls and all predecessors
+in the finite changed span of \(A\). Bound the full configuration
+only after these choices. Each successful alternative would now satisfy
+Proposition~\ref{lem:transfer}.
+\end{proof}
+
+\subsection{Four centers force inverse residue maps}
+By injectivity of \(\pi_B\), \eqref{eq:block} implies \(q_3=q_1+1\).
+The three predecessor residues in increasing order thus read
+\((q,q-1,q+1)\).
+
+\begin{lem}\label{lem:inverse}
+The residue maps satisfy \(\pi_B\circ\pi_A=\mathrm{id}\).
+\end{lem}
+\begin{proof}
+Choose four centers on \(A\) of residues \(p-1,p,p+1,p-1\) in that
+order, with separations sufficient for either consecutive triple.
+Write the two triples of predecessor residues in \(B\)-order as
+\((q,q-1,q+1)\) and \((q',q'-1,q'+1)\). Then
+\[
+                    \pi_B(q-1)=p,\qquad \pi_B(q'-1)=p+1 .
+\]
+Thus \(q'\ne q\). The two common positions have the same relative
+order. For \(q'=q-1\), deleting the first \(A\)-center removes the
+leading \(q\) in the first triple, and the unused value of \(\pi_B\)
+gives \(\pi_B(q)=p-1\). For \(q'=q+1\) it removes the trailing
+\(q+1\) and \(\pi_B(q+1)=p-1\). The removed residue is
+\(\pi_A(p-1)\) in either case. Vary \(p\) to finish.
+\end{proof}
+
+\begin{proof}[Conclusion of the proposed proof]
+Following \(P\)-predecessors alternates between \(A\) and \(B\) by
+Lemma~\ref{lem:detour}. The predecessor-line map is an involution on
+all lines, so the same holds for successors. By
+Lemma~\ref{lem:inverse}, two steps back to \(A\) preserve its residue.
+Hence any one \(P\)-line meets \(A\) in at most one residue class.
+All three classes occur, so \(A\) meets at least three \(P\)-lines.
+
+Interchange \(P,Q\) on the same sequence and use the color-swapped
+rooted limit. By Lemma~\ref{lem:detour} with the colors exchanged,
+each \(Q\)-line alternates between just two \(P\)-lines. Both
+almost-sure conclusions hold simultaneously, a contradiction.
+This excludes \eqref{eq:tight}. Combining with \cite[Theorem 1]{qsw}
+would give \(\limsup f(n)/n<4/3\), and any positive \(\delta\) smaller
+than the gap would suffice for all sufficiently large \(n\).
+\end{proof}
+
+\section{Reproducibility and scope of verification}\label{sec:scope}
+The accompanying repository separates three levels of evidence.
+\begin{enumerate}
+\item \textbf{Finite enumeration.}
+The forward program generates 1,019,451 maximal matching states over
+415,201 families. The inverse program generates 1,950,056 states when
+all partial matchings are included. Both classify precisely the same
+134 exceptions. The comparison checks the individual words as well as
+the counts. A separate finite calculation tries all
+\(3\cdot6^2\cdot24=2,592\) phase and ordering choices for
+Lemma~\ref{lem:inverse}.
+\item \textbf{Partial formalization.}
+The SMT-LIB files give arithmetic and finite logical implications
+for the gain estimate, the restrictions in \typ{B3}, the phase
+obstruction, the companion bound, the four-center argument, the invariance of residues along a walk and the
+final counting contradiction. Each file first tests consistency of its
+hypotheses and then asks for a counterexample. The solver is trusted
+for the resulting answers. The translation of the mathematical
+hypotheses into formulas is a separate review obligation.
+\item \textbf{Mathematical review.}
+In particular the extension of the two plans in Section~\ref{sec:plans},
+the completeness of the reduction to the table, the protection and
+cleanup in Proposition~\ref{lem:transfer}, and the stationary arguments
+in Sections~\ref{sec:count}--\ref{sec:last} require human verification.
+The programs do not certify the claim of Section~\ref{sec:start} or the results
+of \qsw. The claim concerns all permutations for sufficiently large
+orders and gives no explicit improved coefficient.
+\end{enumerate}
+Run \file{make check} from the repository root to replay the checks.
+The repository includes the individual failed families, the encodings
+and the exact checks performed on them.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{al} David Aldous and Russell Lyons.
+\emph{Processes on unimodular random networks}.
+Electronic Journal of Probability \textbf{12} (2007), 1454--1508.
+\href{https://arxiv.org/abs/math/0603062}{arXiv:math/0603062}.
+\bibitem{gp} William H. Gates and Christos H. Papadimitriou.
+\emph{Bounds for sorting by prefix reversal}.
+Discrete Mathematics \textbf{27} (1979), 47--57.
+\href{https://doi.org/10.1016/0012-365X(79)90068-2}{doi:10.1016/0012-365X(79)90068-2}.
+\bibitem{qsw} Chaoyang Qin, Xiaoming Sun and Chengu Wang.
+\emph{A four-thirds upper bound for pancake sorting}.
+\mbox{\href{https://arxiv.org/abs/2612.29200v1}{arXiv:2612.29200v1}},
+17 December 2026. All internal references use version 1.
+\end{thebibliography}
+\end{document}

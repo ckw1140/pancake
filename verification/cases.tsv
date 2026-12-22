@@ -1,0 +1,18 @@
+case	units	paths	failures
+F	xc ya db e	xabcy de	8
+0	wb a c d	abc wd	0
+1a	wb va c d	wabc vd	0
+1b	wb ca	wabc	0
+1c	wba c	wabc	0
+1d	wb vr a c u d	abc wru vd	0
+1e	wbr a c u	abc wru	0
+A	wb ar c u	abc wru	11
+2a	wb vr dt a c u f e	abc wru vtf de	0
+2b	wbt vr a c u f	abc wru vtf	0
+B12	wb vr ut a c f	abc wru vtf	101
+2c	wb va dt c f e	wabc vtf de	0
+2d	wbt va c f	wabc vtf	0
+2e	wb va dc e	wabcv de	0
+2f	wbc va	wabcv	0
+2g	wb vr da c u e	vabc wru de	0
+B3	wb vr ua c	vabc wru	14

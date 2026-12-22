@@ -1,0 +1,23 @@
+; One step of the backwards B3 trace, not a formalization of termination.
+(set-logic QF_LIA)
+(declare-const j Int)
+(declare-const k Int)
+(declare-const v Int)
+(define-fun w () Int (+ (* 3 j) 2))
+(define-fun center () Int (* 3 k))
+(define-fun u () Int (- w 2))
+(define-fun stop () Bool (= v (- 1)))
+(assert (and (<= j 0) (>= w (+ center 5))))
+; An intermediate A predecessor is adjacent to its center and skippable
+; in the test at zero. The stopping B12 case was excluded geometrically.
+(assert (=> (not stop)
+    (and (or (= v (+ center 1)) (= v (- center 1)))
+         (or (and (< v 0) (= (mod v 3) 1))
+             (and (> v 0) (= (mod v 3) 2))))))
+(assert (=> stop (>= k (- 1))))
+(check-sat)
+(assert (not (and (< k j)
+    (=> stop (and (= k (- 1)) (= j 0) (= u 0)))
+    (=> (not stop) (= v (+ center 1))))))
+(check-sat)
+(exit)

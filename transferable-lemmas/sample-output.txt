@@ -1,0 +1,16 @@
+Product law (3, 3): 34 supports, 7,650 instances
+Product law (2, 2, 2): 35 supports, 4,375 instances
+Allocation n=4, d=1, caps=[5, 7, 8, 9]/10: 20,736 arrays, maximum 37/100
+Allocation n=5, d=1, caps=[3, 3, 3, 3, 3]/5: 160,000 arrays, maximum 507/3125 (up to renaming)
+Allocation n=3, d=2, caps=[6, 7, 9]/10: 373,248 arrays, maximum 243/500
+Allocation n=2, d=3, caps=[5, 7]/10: 3,136 arrays, maximum 1/2
+Bundles [1, 1, 2], caps=[8, 5, 6]/10: 4,320 arrays, maximum 2/5
+Bundles [1, 2, 2], caps=[8, 7, 9]/10: 162,000 arrays, maximum 279/500
+Windows q=3: 108 pairs with offsets, 18 admissible
+Windows q=4: 2,304 pairs with offsets, 32 admissible
+Windows q=5: 72,000 pairs with offsets, 50 admissible
+Windows q=6: 3,110,400 pairs with offsets, 72 admissible
+Transport n=4: 160,000 maps with ranks, all thresholds
+Periodic edges: 597,870 patterns, 18 satisfy both rules
+Max-Cut constants: retention 175/256, limit 7855/9216, boundary 1711/4608
+All finite checks passed.

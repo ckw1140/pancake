@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{array,fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,tikz,titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={From local obstructions to exact structure},
+ pdfsubject={Reusable lemmas for independent choices, periodic orders and local improvements}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}From local obstructions to exact structure}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}MATHEMATICAL NOTES\quad 22 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Transferable lemmas}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex}{1ex}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prp}[lem]{Proposition}
+\newtheorem{thm}[lem]{Theorem}
+\newtheorem{cor}[lem]{Corollary}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ex}{\mathbb{E}}
+\DeclareMathOperator{\per}{per}
+\newcommand{\tagline}[1]{\noindent{\sffamily\small\color{teal}#1}\par\medskip}
+\newcommand{\pg}[2]{\clearpage\section{#1}\tagline{#2}}
+\newcommand{\typ}[1]{\textsf{#1}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\goesto}{\rightsquigarrow}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\authorline}{} % Insert author details here if desired.
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.08}
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.065}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}COMBINATORICS\quad / \quad COMPANION NOTES
+\hfill 22 DECEMBER 2026}\par
+\vspace{3pt}
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}
+From local obstructions to exact structure\par}
+\smallskip
+\noindent{\large\sffamily\color{teal}Independent choices, periodic orders and local improvements\par}
+\medskip
+\noindent
+A failed local improvement can be more informative than a successful one.
+If its constraints have just enough capacity to block every option,
+failure may determine the entire configuration. We extract this principle
+from a proposed argument on pancake sorting and give separate proofs
+under explicit assumptions. The most concrete application is an exact
+extremum for random exact covers and multidimensional permanents
+under individual probability caps (Sections 3 and 4).
+
+\section{When exclusions exhaust the available choices}
+Suppose several independent auxiliary variables each have \(q\) values.
+Here independence means that any combination of values is allowed.
+For each of \(k\ge2\) tasks choose one of its nonempty set of options.
+An option for task \(i\) forbids at most \(b_i>0\) values of one
+auxiliary variable. A selection is \emph{blocked} if no assignment of
+the variables avoids all its exclusions.
+
+\begin{lem}[Exact exhaustion]\label{lem:exhaust}
+If \(\sum_i b_i<q\), no selection is blocked.
+If \(\sum_i b_i=q\), a selection is blocked exactly when all its
+exclusions concern a single variable and partition its \(q\) values,
+using every allowance in full. If every selection is blocked in this
+second regime, each task has one fixed exclusion, shared by all its options.
+\end{lem}
+\begin{proof}
+Infeasibility requires covering all values of some variable. Equality
+leaves no capacity for overlap, unused allowance or a second variable.
+Fix every task but one. The others determine the variable and the
+missing subset uniquely. Varying the remaining task proves the claim.
+\end{proof}
+
+\caseof{Where this came from}
+In the companion pancake draft, three longer gaps return a periodic
+marking to its original phase. Each gap can exclude one external phase.
+Three tasks and three possible phases give the equality case, forcing a
+permutation of phase labels. This is the combinatorial step of its
+Lemma 7.1. The existence and separation of the three local tests require
+additional arguments in that draft.
+
+\caseof{What generalizes}
+After options with identical restrictions are identified, fixing all but
+one task leaves \emph{at most one} way to complete a blocked tuple.
+The next section needs only this property. With extra allowance the
+conclusion can fail, since \(q\) singleton exclusions may already cover a
+variable and leave a further task arbitrary.
+
+\medskip
+\noindent{\small\sffamily\color{muted}
+These are unrefereed mathematical notes. No priority claim is made.
+None of the proofs below assumes the proposed strict pancake bound.\par}
+
+\pg{A probability threshold for independent choices}
+{From the equality case of Section 1 to a quantitative statement about sparse tensors.}
+Let \(X_i\) be independent variables on finite sets \(\Omega_i\). Let
+\(B\subseteq\prod_{i=1}^k\Omega_i\) have at most one point on every
+coordinate line. Equivalently, two distinct tuples in \(B\) differ in
+at least two coordinates. Write
+\[
+ m_i=\max_a\Prob(X_i=a),\qquad
+ \theta_i=\max(2m_i-1,0),\qquad b=\Prob(X\in B).
+\]
+The indicator of \(B\) is a zero-one tensor. Its contraction with the
+product of the marginal distributions is \(b\).
+
+\begin{thm}[Product measure and unique completion]\label{thm:product}
+We have \(b\le\min_i m_i\) and
+\[
+              b\ \le\ \frac{1+\prod_i\theta_i}{2}.
+\]
+If \(b>1/2\), the unique marginal modes \(a_i\) form a tuple in \(B\).
+Moreover,
+\[
+ \Prob(X=(a_1,\ldots,a_k))\ge\sqrt{2b-1},\qquad
+ \sum_i(1-m_i)\le-\tfrac12\log(2b-1).
+\]
+\end{thm}
+\begin{proof}
+Condition on the coordinates other than \(i\). There is at most one
+successful value, giving \(b\le m_i\). Split the law of \(X_i\) as
+\[
+            \theta_i\delta_{a_i}+(1-\theta_i)\nu_i ,
+\]
+where \(a_i\) is a mode. Whenever the second component has positive
+weight its largest atom is at most \(1/2\). Indeed, for \(m_i>1/2\)
+the mass left at the mode is \(1-m_i\), exactly half the residual mass.
+For \(m_i\le 1/2\) use the original law as the residual.
+
+Expand the product of these mixtures. Every term using a residual
+has conditional success probability at most \(1/2\), by the same
+one-coordinate argument. The only other term has weight
+\(t=\prod_i\theta_i\) and success indicator
+\(\mathbf 1_B(a_1,\ldots,a_k)\). Hence
+\[
+       b\le (1-t)/2+t\,\mathbf 1_B(a_1,\ldots,a_k).
+\]
+If \(b>1/2\), then \(t\ge 2b-1>0\) and the modes belong to \(B\).
+Use \(m_i^2\ge 2m_i-1\) and
+\(\log(2m_i-1)\le-2(1-m_i)\) to obtain both final inequalities.
+\end{proof}
+
+\caseof{Sharpness and limits}
+For independent bits with \(\Prob(X_i=0)=m_i\ge1/2\), even parity
+attains the product bound by expanding \(\Ex(-1)^{\sum_iX_i}\).
+Uniform independent bits show why the threshold is strict.
+Without independence take \(X_1=X_2\) uniform on two values and let
+\(B\) be equality. Then \(b=1\) but both modes are tied.
+
+\caseof{Interpretation}
+If a random selection in Lemma~\ref{lem:exhaust} is blocked with
+probability \(0.95\), a single fixed blocking pattern of restrictions
+has probability at least \(\sqrt{0.9}>0.9486\). Aggregate equivalent
+options before taking modes. This conclusion concerns independent
+draws, not an adversarially correlated choice of tests.
+
+\pg{A sharp allocation bound for exact covers}
+{A fixed bundle size per agent suffices. Different agents may require different sizes.}\label{sec:tensor}
+Let \(n\ge 2\). Agent \(i\) independently selects a subset of size
+\(k_i\ge1\) of a finite resource set \(W\), where
+\(\sum_i k_i=|W|\). Success means that the selected sets partition
+\(W\). Theorem~\ref{thm:product} applies because the missing set is
+forced. Exact coverage gives a sharper result.
+
+\begin{thm}[Sharp bound under individual caps]\label{thm:cap}
+Suppose each particular bundle of agent \(i\) has probability at most
+\(m_i\), where \(1/2\le m_1\le\cdots\le m_n\le1\). Over all choices
+of the independent laws, the maximum success probability is
+\[
+ m_n^{\,n\bmod 2}
+ \prod_{j=1}^{\lfloor n/2\rfloor}
+ [m_{2j-1}m_{2j}+(1-m_{2j-1})(1-m_{2j})].
+\]
+\end{thm}
+\begin{proof}
+With all other laws fixed the objective is linear in one law.
+Put \(m_i\) and \(1-m_i\) on its two best bundles, respectively.
+Repeating leaves a maximizing choice with two distinct alternatives
+per agent, one possibly of zero weight.
+
+\caseof{The switching argument}
+Fix a successful assignment of positive weight, which exists by the
+construction below. Write \(A_i\) for each assigned bundle and \(B_i\)
+for its alternative. Choose any bijection \(A_i\to B_i\). Together
+these give a function \(f:W\to W\) since the \(A_i\) partition \(W\).
+For a set \(S\) of agents put \(U=\bigcup_{i\in S}A_i\).
+Switching \(S\) succeeds exactly when \(f|_U\) is a permutation of
+\(U\). Indeed the unchanged agents still own \(W\setminus U\) and the
+images of all switched resources must cover \(U\) exactly once.
+Equivalently \(U\) is a union of cycles of \(f\).
+
+Group resources by the equivalence relation generated by membership
+in the same original bundle or the same cycle. A class containing any
+noncyclic resource cannot switch. Every other class can switch
+independently as a whole. Such a class contains at least two agents,
+since a switch of a single agent would leave its bundle unchanged.
+
+\caseof{Pairing the agents}
+Divide the probability by \(\prod_i m_i\) and put \(r_i=(1-m_i)/m_i\).
+A fixed class contributes at most one. A switchable class with agent set
+\(C\) contributes two weights \(u,v\in[0,1]\) with
+\(uv=\prod_{i\in C}r_i\), so \(u+v\le 1+\prod_{i\in C}r_i\).
+Retain any pair in each such product. The bound can only increase.
+Pair all remaining agents except a possible singleton.
+Since \(1\ge r_1\ge\cdots\ge r_n\), adjacent pairing maximizes the
+product of \(1+r_i r_j\). For \(a\ge b\ge c\ge d\), pairing \(a,b\)
+and \(c,d\) beats the two alternatives by \((a-d)(b-c)\) and
+\((a-c)(b-d)\). For odd \(n\) add a dummy of ratio zero.
+
+\caseof{Equality}
+Start with any partition of the prescribed sizes. Each adjacent pair
+designates one resource per agent for exchange. Each independently
+keeps its bundle with probability \(m_i\) or takes its exchanged
+version. Both must stay or both exchange. An odd last agent uses an
+alternative replacing one of its resources by a resource from the
+first bundle. Only it can cover its abandoned resource, so it must stay.
+\end{proof}
+
+\caseof{Why bundle sizes matter}
+Give three agents a private resource each and add one shared resource.
+Each independently chooses its private resource alone or together
+with the shared one, each with probability \(1/2\).
+A partition occurs with probability \(3/8\), since exactly one agent
+must take the shared resource. The formula would give \(1/4\) if the
+fixed-size condition were omitted.
+
+\pg{An exact multidimensional permanent}
+{From bundles to several resource types, with dependence allowed within each tuple.}
+Suppose each of the \(n\) independent agents chooses a tuple from
+\([n]^d\), one label for each of \(d\ge1\) resource types.
+Let \(A_{i,\bullet}\) be its probability law, with each entry at most
+\(m_i\) as in Theorem~\ref{thm:cap}. The probability of using each
+label exactly once in each type is the diagonal permanent \cite{tar}
+\[
+ \per(A)=\sum_{\sigma_1,\ldots,\sigma_d\in S_n}
+                 \prod_{i=1}^n A_{i,\sigma_1(i),\ldots,\sigma_d(i)} .
+\]
+Regard a tuple as a bundle of \(d\) typed resources. Theorem~\ref{thm:cap}
+gives an upper bound. Its equality construction can exchange resources
+of the same type, so the bound stays sharp. Equivalently, each pair
+can exchange all its labels at once.
+
+\caseof{Five agents, machines and time slots}
+Five agents choose machines and times, five of each. Cap the probability
+of each machine--time pair per agent at \(0.6\). Requiring all machines
+and all times to be distinct gives the exact optimum
+\[
+          0.6(0.6^2+0.4^2)^2 = 0.16224.
+\]
+One maximizing array uses just the five tuples \((j,j)\). Here are the
+agents' probabilities.
+\[
+\begin{array}{c|ccccc}
+ & (1,1)&(2,2)&(3,3)&(4,4)&(5,5)\\ \hline
+ 1 & .6&.4&0&0&0\\
+ 2 & .4&.6&0&0&0\\
+ 3 & 0&0&.6&.4&0\\
+ 4 & 0&0&.4&.6&0\\
+ 5 & .4&0&0&0&.6
+\end{array}
+\]
+Agent 5 must take \((5,5)\). Each of the other two pairs succeeds with
+probability \(0.52\). Additional resource types do not change this
+optimum, since the chosen label may be repeated in every type.
+
+\begin{cor}[Bounded entries and prescribed slice sums]\label{cor:sums}
+Let \(T\) be an array of the same shape with entries in \([0,1]\) and
+slice sums \(2\ge s_1\ge\cdots\ge s_n\ge1\) in the first direction.
+Then
+\[
+       \max_T\per(T)=
+       \prod_{j=1}^{\lfloor n/2\rfloor}
+       \big[1+(s_{2j-1}-1)(s_{2j}-1)\big].
+\]
+\end{cor}
+\begin{proof}
+Normalize each slice by \(s_i\). Its cap is \(1/s_i\).
+Apply the allocation result and multiply by \(\prod_i s_i\).
+The maximizing array rescales to a feasible one.
+\end{proof}
+
+\caseof{Limits}
+Below \(1/2\) three choices may be necessary. A uniform \(3\times3\)
+matrix has permanent \(6/27\), larger than the \(5/27\) predicted by
+inserting \(m_i=1/3\) outside the theorem's range. Additional marginal
+constraints may also exclude the maximizer. Only the first-direction
+slices are normalized in this result.
+
+\pg{Overlapping windows force affine phase maps}
+{The four-center argument of the pancake draft extends to every odd period.}
+Work in \(\Z/q\Z\), \(q\ge3\). A forward phase change starting at \(p\)
+is centered at \(p+c\). Let \(\alpha,\beta\) be permutations of the
+residues. For each \(p\), choose \(q+1\) distinct integer positions
+\(z_0,\ldots,z_q\) in a second order, with
+\(z_i\equiv\alpha(p+c+i)\). Their order on that line is arbitrary.
+For a window of \(q\) positions, let \(\ell,h\) be the residues of
+the \emph{smallest and largest positions}, respectively. The window
+is blocked at phase \(s\) if
+\begin{equation}\label{eq:block}
+                 \beta(\ell+c)=s=\beta(h-1+c).
+\end{equation}
+For a left detour the extra forward change starts at \(\ell\). For a
+right detour a reverse change has already reduced the phase from \(h\)
+to \(h-1\). These two starting phases explain the offset in the formula.
+
+\begin{thm}[Sliding windows]\label{thm:window}
+Assume that for every \(p\) it is possible to choose the positions
+above with the first window blocked at \(p\) and the second blocked
+at \(p+1\). Then for some \(a\) one of the following two cases holds
+for all \(x\).
+\[
+\begin{array}{c|ccc}
+ &\alpha(x)&\beta(x)&\beta(\alpha(x))\\\hline
+ \text{Reflection} & a-x & a-x & x\\
+ \text{Translation} & x+1-2c-a & x+a & x+1-2c
+\end{array}
+\]
+In particular, if \(2c=1\bmod q\), then
+\(\beta=\alpha^{-1}\).
+\end{thm}
+\begin{proof}
+Both extreme positions must change, by \eqref{eq:block}, since the
+required phase changes. The outgoing position is one extreme, and
+the incoming position is the opposite extreme. Otherwise the untouched
+extreme would remain. Both positions have the same residue
+\(x=\alpha(p+c)\). Thus
+\[
+                 \{\beta(x+c),\beta(x+c-1)\}=\{p,p+1\}.
+\]
+The function \(F(p)=\beta(\alpha(p+c)+c)\) is a permutation with
+\(F(p)\in\{p,p+1\}\). If \(F(p)=p+1\) at one point, injectivity
+forces the same choice at the next point, hence everywhere.
+If \(F(p)=p\) everywhere, then \(\beta(y-1)=\beta(y)+1\) for all
+\(y\). In the other case \(\beta(y-1)=\beta(y)-1\).
+Substitute these two affine forms in \(F\) to obtain the table.
+\end{proof}
+
+\caseof{Example with five phases}
+Take \(q=5,c=3,p=0\) and \(\alpha(x)=\beta(x)=-x\).
+Positions \(2,6,10,14,18,22\) in the second order have residues
+\(2,1,0,4,3,2\). Sliding one place changes the extreme residues from
+\((2,3)\) to \((1,2)\). Both substitutions in \eqref{eq:block} give
+the required phases 0 and 1 respectively.
+
+\caseof{A sharp limit}
+For odd \(q\), taking the midpoint \(c=(q+1)/2\) gives the inverse
+relation, including \(q=3,c=2\). Without the midpoint condition,
+take \(\alpha(x)=x,\ \beta(x)=x+1-2c\) and
+\(z_i=p+c-(q-1)i\). Both windows are blocked but the composition
+is a nonzero translation if \(2c\ne1\).
+The available detours and the blocking equations must be proved afresh
+in each application. The original sorting construction only provides
+a candidate realization for \(q=3\).
+
+\pg{Two orders and an arithmetic obstruction}
+{A test for whether the blocked windows of two directions can coexist.}
+Suppose two permutations \(P,Q\) of a countable set have only
+bi-infinite orbits, called lines. Give each line an integer coordinate
+increasing by one under its permutation. Assume the following hypotheses
+in both directions.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item The predecessor \(P^{-1}\) sends every \(Q\)-line into a distinct
+partner \(Q\)-line. The pairing of lines is an involution. The induced
+map on residues modulo \(q\) is a permutation.
+\item On each pair of \(Q\)-lines the two residue maps satisfy
+Theorem~\ref{thm:window} with offset \(c_Q\). Upon interchanging the
+orders use offset \(c_P\).
+\end{enumerate}
+
+\begin{prp}[Two orders]\label{prp:dual}
+For \(q\ge3\) these hypotheses require
+\[
+ (1-2c_Q)(1-2c_P)\equiv 4\pmod q.
+\]
+Neither offset can be a midpoint. An even \(q\) is impossible as well.
+\end{prp}
+\begin{proof}
+A \(Q\)-line visits exactly two \(P\)-lines alternately, and conversely.
+If \(P^{-2}\) preserves the residue of every point in a \(Q\)-line,
+each \(P\)-line meeting it sees only one residue there. Two such lines
+cannot cover \(q\) residues. Thus only the translation case with
+nonzero shift \(k_Q=1-2c_Q\) is possible, and likewise \(k_P=1-2c_P\).
+
+Fix a point in the intersection of a \(Q\)-line and a \(P\)-line.
+In the two line coordinates, taken modulo \(q\), one application of
+\(P^{-2}\) adds \((k_Q,-2)\), and \(Q^{-2}\) adds \((-2,k_P)\).
+The image under \(Q^{-2}\) lies in the same intersection. It is an
+even number of \(P\)-steps away, possibly negative. Its displacement
+is therefore an integer multiple of \((k_Q,-2)\). The determinant of
+the two vectors vanishes modulo \(q\), as asserted. For even \(q\)
+the left side is odd and cannot equal \(4\) modulo \(q\).
+\end{proof}
+
+\caseof{How to apply it}
+In a model with a cyclic schedule on each of two orders, first show
+that a blocked batch forces one partner by Lemma~\ref{lem:exhaust}.
+Next prove that the two possible compensating moves give
+\eqref{eq:block}, including the direction of each offset.
+Proposition~\ref{prp:dual} then rules out simultaneous blockage when
+the congruence fails. For \(q=5\) and both offsets equal to 3, the
+left side is \(0\), whereas \(4\not\equiv0\pmod5\).
+
+\caseof{A weaker condition often suffices}
+If a return map is an arbitrary permutation \(\tau\) of the \(q\)
+residues, a single returning line stays in one orbit of \(\tau\).
+A line meeting at most \(s\) opposite lines therefore requires
+\(\tau\) to have at most \(s\) orbits. For a translation by \(k\)
+this gives the test \(\gcd(q,k)\le s\). No count of cases in the
+underlying optimization problem enters this final step.
+
+\pg{Conservation of rank with imperfect matching}
+{A quantitative version of the saturation and companion arguments.}
+Let a nonempty finite set of slots have integer ranks \(L\ge1\) and a partial
+map \(T\) from slots to slots. Normalize counts by the number of
+slots. Write \(a\) for the fraction with no outgoing arrow, \(c\)
+for the normalized sum of \((\deg^--1)_+\), and \(u\) for the fraction
+of arrows that strictly raise rank, counted per slot. The same statements
+apply to a stationary allocation with finite positive slot intensity,
+using expected counts per root divided by expected slot count.
+In that case assume the mass-transport identity of \cite{al} for the
+decorated allocation. All rules and ranks must respect the rooting
+symmetries.
+
+\begin{lem}[Threshold balance]\label{lem:transport}
+The fraction of empty targets is \(a+c\). For any positive integer
+\(M\), the normalized number \(D\) of strictly rank-decreasing arrows
+satisfies
+\[
+        D\ \le\ (M-1)(a+c+u)+\Pr_{\rm slot}(L>M).
+\]
+In particular, a total injection that never raises rank is onto and
+preserves rank almost surely, even when the mean rank is infinite.
+\end{lem}
+\begin{proof}
+Total incoming and outgoing counts agree. Comparing both with the
+slot count gives the assertion about empty targets. Let \(D_j,U_j\)
+be the flows down and up across the cut at rank \(j\). Counting inward
+and outward arrows on the low side gives
+\[
+   D_j-U_j=a_{\le j}+c_{\le j}-\mathrm{empty}_{\le j}.
+\]
+Here all terms are normalized by the total number of slots. Internal
+arrows cancel, or have equal expected counts by mass transport.
+Hence \(D_j\le a+c+u\). Each strict decrease from a source of rank
+at most \(M\) crosses one of the first \(M-1\) cuts. Bound the
+remaining sources by the tail probability. Take \(M\to\infty\) in
+the zero-defect case.
+\end{proof}
+
+\caseof{Why the coefficient is necessary}
+Use \(M\) slots with one arrow from each rank \(i>1\) to \(i-1\).
+Then \(a=1/M\), \(c=u=0\), \(D=(M-1)/M\). Closing this chain by
+\(1\to M\) gives equality with \(u=1/M\) instead. There is no
+uniform stability bound in terms of defect rates alone without
+information about the rank tail.
+
+\caseof{A finite scheduling application}
+At a warehouse, jobs are reassigned to distinct slots with integer
+priority levels 1 through 20. At most \(0.2\%\) of jobs are unassigned
+and at most \(0.1\%\) of all jobs rise in rank. With one original job
+per slot we have \(c=0\), so at most \(19(0.002+0.001)=5.7\%\)
+can fall. A one-to-one reassignment with no vacancies or rises must
+preserve the entire rank partition.
+
+\caseof{Connection to the draft}
+The same argument applies to internal edges treated as slots, with
+length as rank and the opposite-direction companion as the image.
+The difficult geometric step is establishing the injection and the
+nonincrease of length. This lemma handles what follows.
+
+\pg{A shortest edge propagates in both directions}
+{A deterministic replacement for the second half of Lemma 7.2 in the pancake draft.}
+A useful alternative to the expected-count proof in Section 7 is
+available when equality in a local rank inequality specifies a move
+uniquely. Choose an object of minimum rank. A mandatory neighbor of
+no greater rank is another minimum, so all forced equal-rank moves
+can be iterated. If their orbit exhausts capacity, it determines the
+whole configuration.
+
+\begin{lem}[Shortest-edge propagation]\label{lem:short}
+Let \(E\) be a family of directed edges on \(\Z\) of positive length,
+with indegree and outdegree at most one at each vertex.
+Suppose every edge on the interval \([i,j]\), \(i<j\), forces two
+edges of opposite orientation to itself, each of length at most \(j-i\).
+One has left endpoint \(i+1\), the other right endpoint \(j-1\).
+
+Then \(E\) is empty or, for an even \(b>0\) and
+\(\sigma\in\{-1,1\}\), consists exactly of the edges
+\[
+                     x\longrightarrow x+\sigma(-1)^x b
+                       \qquad (x\in\Z).
+\]
+\end{lem}
+\begin{proof}
+If \(E\ne\varnothing\), choose any edge of minimum length \(b\).
+Both forced lengths equal \(b\) by minimality. They are translates by
+\(1\) and \(-1\) with orientation reversed. Repeat at every new
+edge. Hence for every \(i\) the interval \([i,i+b]\) carries an edge,
+and its direction alternates with \(i\).
+
+At a vertex \(x\), the intervals starting at \(x-b\) and \(x\) have
+opposite directions for odd \(b\), so at some vertices both edges
+leave. This is forbidden. For even \(b\) they have the same direction
+and supply exactly one incoming and one outgoing edge at each vertex.
+No further edge fits. Conversely the displayed configurations satisfy
+both rules.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=.78cm,>=stealth]
+\draw[muted!50] (-.45,0)--(8.45,0);
+\foreach \i in {0,...,8}{
+\fill[ink] (\i,0) circle(1.55pt);
+\node[below=1pt,font=\sffamily\scriptsize] at (\i,0) {\i};}
+\foreach \i in {0,2,4}{\draw[->,teal,thick] (\i,.08) to[bend left=27] (\i+4,.08);}
+\foreach \i in {1,3}{\draw[->,ink,thick] (\i+4,-.68) to[bend left=22] (\i,-.68);}
+\end{tikzpicture}\par
+{\small\sffamily\color{muted}A portion of the forced configuration for \(b=4\), \(\sigma=1\).}
+\end{center}
+\caseof{How it shortens the original step}
+The two directions of the companion inequality follow by reversing
+the input and reflecting coordinates. They hold on the same limiting
+sample after intersecting finitely many probability-one events.
+A nonempty internal family would therefore fill its entire line, making
+an external restriction unnecessary. Earlier arguments still have to
+supply the inequality and the obstruction to an unrestricted success.
+The saturation argument of the original Section 5 is unaffected.
+
+\caseof{One direction is insufficient}
+Keep only the alternating edges on intervals \([i,i+2]\) for \(i\ge0\).
+The left-endpoint rule still holds while the right-endpoint rule fails
+at \(i=0\). This partial family never reaches the negative half-line.
+
+\pg{From a local improvement to positive density}
+{Separate the radius needed to recognize a move from the region it changes.}
+Consider graphs on \(n\) vertices of bounded degree. For each fixed
+scale \(K\), suppose at least \((\rho-o_K(1))n\) vertices are candidates
+for an improvement, where \(\rho>0\) is independent of \(K\) and
+\(o_K(1)\to0\) as \(n\to\infty\) for fixed \(K\). A random assignment
+of auxiliary data activates each candidate with probability at least
+\(p>0\). Activation events may be dependent.
+
+\begin{lem}[Packing at two scales]\label{lem:packing}
+Suppose active candidates have a conflict graph of maximum degree
+\(D_R\), independent of \(K,n\). Any conflict-free subfamily can be
+executed together, gaining at least \(g>0\) per member over the same
+baseline, up to total cleanup loss \(C_R n/K+o_K(n)\). Then the
+attainable gain per vertex has lower limit at least
+\[
+                 \frac{gp\rho}{D_R+1}-\frac{C_R}{K}
+                 \qquad\text{for each fixed } K .
+\]
+If \(g,p,\rho,D_R,C_R\) are uniform for arbitrarily large \(K\),
+the lower limit is at least \(gp\rho/(D_R+1)\).
+\end{lem}
+\begin{proof}
+Conditional on the active graph choose independent continuous uniform
+priorities. Keep a vertex if it has the smallest priority among itself
+and its active neighbors. The retained moves are conflict-free.
+Writing \(E_i\) for activation and \(D_i\) for active degree, the
+expected number retained equals
+\[
+             \sum_i \Prob(E_i)\Ex\!\left[
+                     \frac{1}{1+D_i}\ \middle|\ E_i\right].
+\]
+Bound \(D_i\) by \(D_R\) and use expectation to select a realization.
+First take \(n\to\infty\), then increase \(K\).
+\end{proof}
+
+\caseof{How the hypotheses can arise}
+Suppose rooted graph neighborhoods converge in distribution. A
+positive-probability event has a witness with finite support, possibly
+also requiring that specific pairs are infinitely far apart in one
+color. Restrict all finite witness data first to a fixed ball of
+radius \(R\) while keeping positive probability. Replace each infinite
+distance condition by distance greater than \(K\). For fixed \(K\)
+this is locally detectable and contains the original event. Its
+probability lower bound is uniform in \(K\).
+
+When only the radius-\(R\) supports must be disjoint and each center
+has one candidate, conflicts are bounded by the size of a radius-\(2R\)
+ball minus one. Random phase choices only need a per-candidate
+probability bound. Independence between candidates is unnecessary.
+The hypothesis that the selected changes really compose must be
+verified in the application.
+
+\caseof{Failure mode}
+If detecting a move at distance \(K\) also forces protection of a
+radius-\(K\) ball, the conflict degree can grow exponentially with
+\(K\). The resulting gain can then be smaller than the \(1/K\) loss.
+The order of quantifiers in this lemma is essential.
+
+\pg{Worked example on a different graph problem}
+{A simple Max-Cut construction using phases, local flips and random priorities.}
+Let \(G\) be a simple cubic graph with \(n\) vertices, girth \(g\)
+and a perfect matching \(M\). Its remaining edges form a union \(Q\)
+of cycles. For an integer \(K\ge3\) with \(g>4K\), the construction
+below gives
+\begin{equation}\label{eq:cut}
+\frac{\operatorname{MaxCut}(G)}{|E(G)|}
+\ \ge\ \frac{7855}{9216}
+   -\frac{1711}{4608}\left(\frac1K+\frac1g\right).
+\end{equation}
+This is a demonstration. Stronger asymptotic bounds for large-girth
+cubic graphs are known, including \(0.88672\) in \cite{kral}.
+
+\caseof{Baseline}
+Split each cycle into paths of \(K\) vertices with at most one shorter
+path. The number \(b\) of blocks is at most \(n/K+n/g\).
+Give each block an independent fair starting bit and alternate colors
+within it. The \(n-b\) internal cycle edges are cut, the \(b\) boundary
+edges have cut probability \(1/2\), and so do the \(n/2\) matching
+edges. The expected cut has size \(5n/4-b/2\).
+
+\caseof{Why independence is local}
+Contract each block to a vertex and keep just the matching edges.
+Any loop, parallel pair, triangle or quadrilateral would lift to a
+cycle in \(G\) of length at most \(4K\), using the within-block paths.
+Thus the contracted graph is simple with girth at least five.
+The matching cut indicators on a forest of blocks are independent fair
+bits. Root each tree, then reveal each new block bit along its incoming
+edge. A fixed parity from positions within the blocks only complements
+the bit.
+
+\caseof{Improvement}
+Group vertices within each block into disjoint consecutive triples,
+leaving at most two vertices per block. A triple is active if its
+three matching edges are uncut, an event of probability \(1/8\).
+Two triples conflict when a matching edge joins them. Flipping any
+independent family of active triples gains three matching edges per
+triple and loses at most two cycle edges per triple.
+
+Condition on one active triple. It has at most three neighboring
+triples, in distinct blocks. Each needs two further uncut edges.
+The three branches and these additional edges form a forest of blocks,
+since identifying two branches would create a cycle of length at most
+four. The number of active neighbors is therefore stochastically
+bounded by \(Y\sim\operatorname{Binomial}(3,1/4)\). The priority rule
+in Lemma~\ref{lem:packing} retains an active triple with conditional
+probability at least
+\[
+          \Ex\frac1{1+Y}=\int_0^1(3/4+t/4)^3\,dt
+                        =\frac{175}{256}.
+\]
+There are at least \((n-2b)/3\) triples. Adding the expected gain
+to the baseline gives \(5n/4-b/2+175(n-2b)/6144\). This calculation
+uses linearity of expectation even though the baseline is random.
+Divide by \(3n/2\) and insert the bound on \(b\) to get
+\eqref{eq:cut}. As \(g\to\infty\), taking \(K=\lfloor(g-1)/4\rfloor\)
+improves the elementary baseline \(5/6\) to \(7855/9216\).
+
+\pg{Guide to reuse and verification}
+{Which part to borrow, and what must be supplied separately.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{.23\linewidth}P{.335\linewidth}P{.36\linewidth}@{}}
+\toprule
+Starting point & Check first & Consequence\\
+\midrule
+Finite exclusions & Sum of allowances equals number of values &
+All failures force a fixed partition (Section 1).\\[5pt]
+Independent choices & Fixing the other coordinates gives at most one completion &
+Probability above one half determines a modal tuple (Section 2).\\[5pt]
+Exact covers and allocations & Each agent has a fixed bundle size and probability cap at least one half &
+Pair adjacent caps for the exact unrestricted optimum (Sections 3--4).\\[5pt]
+Two ordered systems & Both end detours are blocked for overlapping windows &
+Only reflection or translation survives (Sections 5--6).\\[5pt]
+Partial matching & Rank and incoming multiplicities are well defined &
+Count defects across thresholds (Section 7).\\[5pt]
+Ordered edges & Both directions force edges of no greater length &
+A minimum propagates to a full periodic configuration (Section 8).\\[5pt]
+Local search & Bounded conflicts, compatible changes, uniform gain &
+Positive gain per vertex after cleanup (Sections 9--10).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\caseof{What is independently checkable}
+Run \file{python3 check.py} in the companion directory. The script uses
+only integer and rational arithmetic. It checks the product inequality
+on small alphabets, computes optima for small capped exact covers and
+arrays, tests the overlapping-window classification, enumerates partial
+maps and periodic edge patterns, and
+recomputes the constants in \eqref{eq:cut}. These are regression
+tests of finite instances. The general results rely on the proofs
+above. No program here verifies the full pancake-sorting argument.
+
+\caseof{Relationship to earlier work}
+The motivating manuscript builds on the two-plan method of \cite{qsw}.
+The transport identity is standard \cite{al}, and bounded-degree
+optimization via local improvements has a substantial literature, for
+example \cite{no}. The permanent convention and related upper bounds
+are discussed in \cite{tar}. The cap assumptions and sharpness construction
+in Sections 3 and 4 are given explicitly to make comparisons possible.
+These notes were prepared with AI assistance and have not been refereed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{al} D. Aldous and R. Lyons.
+\emph{Processes on unimodular random networks}.
+\href{https://arxiv.org/abs/math/0603062}{arXiv:math/0603062}.
+\bibitem{kral} F. Kardo\v{s}, D. Kr\'al' and J. Volec.
+\emph{Maximum edge-cuts in cubic graphs with large girth and in random cubic graphs}.
+\href{https://arxiv.org/abs/1108.6280}{arXiv:1108.6280}.
+\bibitem{no} H. N. Nguyen and K. Onak.
+\href{https://onak.pl/papers/constant_time_approximation.php}{\emph{Constant-time approximation algorithms via local improvements}}.
+FOCS 2008.
+\bibitem{qsw} C. Qin, X. Sun and C. Wang.
+\emph{A four-thirds upper bound for pancake sorting}.
+\href{https://arxiv.org/abs/2612.29200v1}{arXiv:2612.29200v1}.
+\bibitem{tar} A. A. Taranenko.
+\emph{Upper bounds on the permanent of multidimensional \((0,1)\)-matrices}.
+\href{https://arxiv.org/abs/1412.1933}{arXiv:1412.1933}.
+\end{thebibliography}
+\endgroup
+\end{document}

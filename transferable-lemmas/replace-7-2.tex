@@ -1,0 +1,22 @@
+% In the companion pancake paper, keep the proof through \eqref{eq:companion}.
+% Replace the remaining paragraphs of Lemma 7.2 before \end{proof} by the text below.
+Apply the preceding companion bound to both orientations of \(P\)
+and of \(Q\). This is legitimate on the same limit graph by
+\eqref{eq:tight} and the finite intersection of the corresponding
+probability-one events. For any internal edge with endpoints \(i<j\)
+and length \(d=j-i\), there is an oppositely oriented internal edge
+with left endpoint \(i+1\) and length at most \(d\), and one with
+right endpoint \(j-1\) and length at most \(d\). Indeed, for
+\(i\to j\) the first is \eqref{eq:companion} after translation, and
+the second follows by applying that bound to the reversed \(P\)
+with reflected coordinates. Reverse the roles for \(j\to i\).
+
+If a \(Q\)-line contains an internal edge, choose one of minimum
+positive length on that line. Both companions must have exactly this
+length, so they are its unit translates in the two directions with
+orientation reversed. Each is still a shortest edge. Induction gives
+all translates with alternating orientations. For odd length, some
+vertex has two outgoing edges. For even length, every point on this
+line has both predecessor and successor there. The success from
+Proposition~\ref{lem:all} then needs no external phase restriction,
+contradicting Lemma~\ref{lem:unique}.

@@ -1,0 +1,38 @@
+name: Check paper and finite arguments
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install C++ and Z3
+        run: sudo apt-get update && sudo apt-get install -y g++ z3
+      - name: Run the enumerations, SMT queries and companion checks
+        run: make check
+
+  typeset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-pictures lmodern
+      - name: Rebuild paper and companion notes
+        run: make docs
+      - name: Check final log for missing references
+        run: |
+          if grep -E 'undefined references|undefined citations|Missing character|Overfull' build/pancake-bound.log build/transferable-lemmas.log
+          then
+            exit 1
+          fi
