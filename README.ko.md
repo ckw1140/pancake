@@ -4,16 +4,29 @@
 
 팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 원고와 연구별 상세 안내는 영어로 작성되어 있습니다.
 
+## 주요 연구 성과 · 직사각 행렬의 퍼머넌트
+
+**열을 하나 더 쓸 수 있으면 최댓값이 얼마나 커질까?** 모든 성분이 0 이상 1 이하이고 각 행의 합이 2일 때, 퍼머넌트의 최댓값은 $6\times 6$ 행렬에서 **8**, $6\times 7$ 행렬에서 **12**입니다. 두 행씩 두 쌍을 만들고 나머지 두 행이 여분의 열 하나를 공유하면 $2\times 2\times 3=12$를 얻습니다.
+
+직사각 행렬의 퍼머넌트는 각 행에서 한 칸씩 고르되 같은 열을 두 번 쓰지 않는 모든 경우에 대해, 선택한 성분들의 곱을 더한 값입니다. [행을 쌍과 별 모양으로 묶는 정리](rectangular-permanents/README.md)는 행마다 합을 1 이상 2 이하로 미리 정하면, 그 조건을 만족하는 행렬 전체에서 퍼머넌트의 최댓값을 구해 줍니다.
+
+- **여분의 열이 하나일 때** 행의 합을 정렬한 뒤 쌍의 개수를 바꿔 가며 비교하면 $O(n\log n)$번의 비교와 산술 연산으로 최댓값을 구할 수 있습니다.
+- **텐서로 확장하면** 첫 번째 인덱스를 고정한 각 단면의 합만 지정할 때, 여분의 좌표를 여러 축에 어떻게 배분해도 총개수가 같으면 최댓값이 같습니다.
+- **여분의 열 개수 $t$가 입력에 포함될 때** 최댓값이 $2^t$에 도달하는지 묻는 판정 문제는 원고에서 3-PARTITION으로부터 구성한 행렬의 경우에 이미 강한 NP-완전성을 갖습니다.
+
+[네 쪽 발췌본](rectangular-permanents/rectangular-permanents.pdf)은 [가중 정확 덮개 원고 §5–6](cover-extrema/cover-extrema.pdf)과 증명 원문을 공유합니다. [계산기와 검증 방법](rectangular-permanents/README.md#reproduce)도 함께 제공합니다.
+
 ## 연구 목록
 
 | 연구 | 핵심 질문 | 원고 |
 | --- | --- | --- |
+| [행의 합을 지정한 직사각 행렬의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [발췌본](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [국소적 장애에서 얻은 보조정리](transferable-lemmas/README.md) | 가능한 국소적 변경이 모두 막히면 전체 구조에 어떤 제약이 생길까? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
 | [팬케이크 정렬](pancake-sorting/README.md) | 앞에서부터 몇 장씩 뒤집어 정렬할 때, 최악의 경우에 대한 점근적 상한의 계수 $4/3$을 일정한 양만큼 낮출 수 있을까? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
-세 편의 원고와 부록은 모두 연구 초안입니다. 팬케이크 정렬의 상한에 관한 증명은 독립적인 검토가 남아 있습니다. 보조정리와 후속 연구는 각각 가정을 따로 명시하며, 팬케이크 정렬의 상한이 성립한다고 가정하지 않습니다.
+원고와 발췌본, 부록은 모두 연구 초안입니다. 팬케이크 정렬의 상한에 관한 증명은 독립적인 검토가 남아 있습니다. 보조정리와 후속 연구는 각각 가정을 따로 명시하며, 팬케이크 정렬의 상한이 성립한다고 가정하지 않습니다.
 
 ## 한 문제에서 다음 문제로
 
@@ -29,14 +42,18 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 최대 횡단선 수 | 0 | 2 | 2 | 2 | **2** | 4 | 4 | $2^{\lfloor n/3\rfloor}$ |
 
-6차에서는 세 행씩 두 묶음을 독립적으로 바꿀 수 없어 최댓값이 2에 머뭅니다. [검증 결과](cover-extrema/checked.txt)에는 2차부터 6차까지의 축약 라틴 정사각형 9,470개를 모두 조사한 기록과 8차까지의 구성 예가 있습니다.
+6차에서는 세 행씩 두 묶음을 독립적으로 바꿀 수 없어 최댓값이 2에 머뭅니다. [검증 결과](cover-extrema/checked.txt)에는 2–6차의 축약 라틴 정사각형 9,470개를 모두 조사한 기록과 3–15차의 구성 예가 있습니다. 9–12차는 차수별로 한 방진을 고정하고 각 행에 남길 두 칸을 자유롭게 바꿔 가며 최댓값을 구했습니다. 차례대로 8, 8, 8, 16개였습니다.
+
+**[가중 정확 덮개 원고 5–6절](rectangular-permanents/README.md)**에서는 쓰지 않고 남겨도 되는 자원이 생깁니다. 이제 행들이 순환하며 자원을 교환할 수도 있고, 한 행에서 시작한 교환이 빈 자원에 도달해 끝날 수도 있습니다. 이 두 경우가 직사각 행렬의 퍼머넌트 최댓값을 구하는 공식으로 이어집니다.
 
 ### 가중 정확 덮개 부록에서 달라진 점
 
 [부록](cover-extrema/addendum/cover-update.pdf)은 원고 4절과 7절의 두 문제를 다룹니다. 1쪽에서 선행연구와의 관계를 정리하고, 2–3쪽에서 다음 결과를 도출합니다.
 
 - **대각선을 보존하는 덧셈표**에서 각 행에 대각선 한 칸과 다른 한 칸을 남깁니다. 109를 법으로 하는 덧셈표에 Nedev의 균형 집합 하한을 적용하면 한 번에 바꿔야 하는 행 수의 하한이 8에서 9로 올라갑니다. 기존 횡단선 수의 상한은 8,192개였고, 부록은 **정확한 최댓값이 4,096개**임을 보입니다.
-- **정점이 6개인 정규 그래프**에서 간선별 색 선택 확률에 상한을 두고, 올바르게 색칠될 확률의 최댓값을 차수 2–5에 대해 구합니다. 차수가 4이고 각 간선에 두 색을 같은 확률로 허용하면, 기존 개수 상한 8에서 **정확한 최댓값 4**를 얻습니다.
+- **정점이 6개인 정규 그래프**에서 간선별 색 선택 확률에 상한을 두고, 올바르게 색칠될 확률의 최댓값을 차수 2–5에 대해 구합니다. 각 간선에 두 색을 같은 확률로 허용하면 **4차와 5차 모두** 기존 개수 상한 8에서 **정확한 최댓값 4**를 얻습니다.
+
+[부록의 검증 결과](cover-extrema/addendum/results.txt)에는 127 이하의 모든 홀수 소수에 대한 균형집합의 최소 크기와 예시가 있습니다. 19 이하에서는 공집합을 제외한 모든 부분집합을 직접 조사해 교차 검증했습니다.
 
 ## 검증과 빌드
 
@@ -44,9 +61,10 @@
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |
+| 직사각 행렬의 퍼머넌트 | `make check-rectangular` | `make rectangular` | [계산기](rectangular-permanents/one_spare.py) · [기대 출력](rectangular-permanents/checked.txt) |
 | 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |
 | 보조정리 | `make check-notes` | `make notes` | [기대 출력](transferable-lemmas/sample-output.txt) |
-| 가중 정확 덮개 | `make check-cover` | `make cover` | [기대 출력](cover-extrema/checked.txt) |
+| 가중 정확 덮개 | `make check-cover` | `make cover` | [퍼머넌트 검사를 포함한 6개 검사](cover-extrema/README.md#reproduce) |
 | 가중 정확 덮개 부록 | `make check-cover-update` | `make cover-update` | [기대 출력](cover-extrema/addendum/results.txt) |
 | **전체** | **`make check`** | **`make docs`** | [설치 안내](README.md#reproduce-the-computations) |
 

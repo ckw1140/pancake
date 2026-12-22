@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{array,fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,titlesec,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Rectangular permanents with prescribed row sums},
+ pdfsubject={Pairs, stars and spare labels in matrices and tensors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Rectangular permanents}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH EXTRACT\quad 23 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Extremal combinatorics}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex}{1ex}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prp}[lem]{Proposition}
+\newtheorem{thm}[lem]{Theorem}
+\newtheorem{cor}[lem]{Corollary}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\per}{per}
+\newcommand{\tagline}[1]{\noindent{\sffamily\small\color{teal}#1}\par\medskip}
+\newcommand{\pg}[2]{\clearpage\section{#1}\tagline{#2}}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.08}
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.065}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH EXTRACT
+\hfill 23 DECEMBER 2026}\par
+\vspace{3pt}
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Rectangular permanents\\with prescribed row sums\par}
+\medskip
+\noindent{\sffamily\color{teal}
+An extract from \emph{Weighted exact covers and Latin transversals}, Sections 5--6}\par
+\medskip
+\noindent\textbf{Question.}
+Among matrices with entries in \([0,1]\) and row sums in \([1,2]\)
+fixed in advance, how large can the sum of products over injections be?
+For \(6\times 6\) matrices with every row sum two, the maximum is eight.
+One extra column raises the maximum to twelve. We explain how to compute
+the optimum with one extra column in \(O(n\log n)\) operations and how
+the same problem changes when several tensor axes have spare labels.
+
+\section{From rows to exact covers}
+Let \(n\ge2\). Write the prescribed sums as \(1+r_i\), where
+\(1\ge r_1\ge\cdots\ge r_n\ge0\), and put \(m_i=1/(1+r_i)\),
+\(M=\prod_i m_i\). Multiplying each row by \(m_i\) gives a probability
+law with each entry at most \(m_i\). Under independent draws the
+probability of distinct columns is the injection sum times \(M\).
+
+More generally, row \(i\) draws a bundle of \(k_i\ge1\) distinct
+resources, with each bundle of probability at most \(m_i\). With all
+other laws fixed, the success probability is linear in this law.
+Putting masses \(m_i,1-m_i\) on two distinct best options therefore
+suffices for the maximum. First suppose there are exactly
+\(\sum_i k_i\) resources. Success means a partition.
+
+\begin{lem}[Independent switches]\label{lem:switch}
+With two options per row, every change from a reference partition that
+still gives a partition is a union of disjoint switchable groups of
+rows. Each group has at least two rows and can switch independently.
+\end{lem}
+\begin{proof}
+For each row, match its lost resources bijectively to its gained
+resources by arcs marked with that row. Each vertex has outdegree at
+most one. A successful change selects all arcs of the changed rows
+and balances indegree and outdegree at every vertex. Hence the selected
+arcs form disjoint cycles. Merge arcs with a common mark or on the same
+cycle, transitively. A class containing a noncyclic arc is fixed. Each
+remaining class can switch as a whole. No cycle uses only one mark,
+since a row's lost and gained resources are disjoint.
+\end{proof}
+
+\begin{cor}[Adjacent pairs]\label{cor:min}
+The maximum partition probability over unrestricted menus is
+\begin{equation}\label{eq:pair}
+ M\prod_{j=1}^{\lfloor n/2\rfloor}(1+r_{2j-1}r_{2j}).
+\end{equation}
+\end{cor}
+\begin{proof}
+After division by \(M\), a group \(C\) contributes \(u+v\le1+uv\)
+with \(u,v\in[0,1]\) and \(uv=\prod_{i\in C}r_i\). Keep two ratios
+per group, pair the rest and pad with a zero if needed. Adjacent pairing
+is optimal since for \(a\ge b\ge c\ge d\), pairing \(a,b\) and \(c,d\)
+gains \((a-d)(b-c)\) and \((a-c)(b-d)\) over the alternatives.
+Exchange one resource per pair to attain equality. An odd last row has
+an alternative abandoning a resource only it can cover.
+\end{proof}
+
+\IfFileExists{rectangular-permanents/sections.tex}
+  {\input{rectangular-permanents/sections.tex}}
+  {\input{sections.tex}}
+
+\pg{A maximizing matrix and finite checks}
+{Six rows, seven columns and all row sums equal to two.}
+Choose pairs \(\{1,2\},\{3,4\}\) and assign rows 5 and 6 to the spare
+column. The following matrix realizes this choice.
+\[
+ A=\left(\begin{array}{cc|cc|ccc}
+ 1&1&0&0&0&0&0\\
+ 1&1&0&0&0&0&0\\ \hline
+ 0&0&1&1&0&0&0\\
+ 0&0&1&1&0&0&0\\ \hline
+ 0&0&0&0&1&0&1\\
+ 0&0&0&0&0&1&1
+ \end{array}\right)
+ \qquad
+ \per_{\rm inj}(A)=2\cdot2\cdot3=\boxed{12}.
+\]
+Each of the first two blocks admits the identity or a swap. In the
+last block, column 7 can be unused, taken by row 5 or taken by row 6.
+Sending both rows to column 7 would violate injectivity.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Pairs \(h\) & Rows sharing the spare & Product & Value\\
+\midrule
+0 & 6 & \(1\cdot7\) & 7\\
+1 & 4 & \(2\cdot5\) & 10\\
+2 & 2 & \(4\cdot3\) & \textbf{12}\\
+3 & 0 & \(8\cdot1\) & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\caseof{Reproduction}
+Run \file{make check-rectangular} from the repository root. The tests
+use standard Python and exact arithmetic. The file \file{one\_spare.py}
+implements the sorted scan of Corollary~\ref{cor:one}.
+\file{check\_rectangular.py} compares the formula with direct enumeration
+of two-option layouts up to relabeling on the grid
+\(r_i\in\{0,1/4,1/2,3/4,1\}\). It covers 1,291 matrix cases,
+1,260 bundle cases and five one-row boundary checks.
+\file{check\_tensor.py} tests 130 ratio cases across six shapes by
+checking injectivity in each coordinate. These are finite checks.
+
+\caseof{Scope and provenance}
+Sections 2 and 3 reproduce Sections 5 and 6 of
+\emph{Weighted exact covers and Latin transversals} from a shared source.
+Section 1 collects the needed arguments from that note. See its first
+section for earlier matrix bounds and the accompanying literature update
+for the comparison with row norms. This research draft makes no claim of
+priority or independent peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tar}
+A. A. Taranenko.
+\href{https://arxiv.org/abs/1412.1933}{Upper bounds on the permanent of multidimensional \((0,1)\)-matrices}.
+arXiv:1412.1933 (2014).
+\bibitem{gj}
+E. D. Demaine, D. Eppstein, A. Hesterberg, H. Ito, A. Lubiw, R. Uehara and Y. Uno.
+\href{https://erikdemaine.org/papers/Thickness_WALCOM2015/paper.pdf}{Folding a paper strip to minimize thickness}.
+WALCOM (2015), p.~7 for 3-PARTITION.
+\end{thebibliography}
+\endgroup
+\end{document}

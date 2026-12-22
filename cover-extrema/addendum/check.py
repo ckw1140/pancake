@@ -1,15 +1,78 @@
-"""Reproduce the finite examples of the addendum. Standard Python 3.9+ only."""
+"""Search for minimum balanced sets and check the addendum's constructions."""
 from fractions import Fraction
 from math import factorial, isqrt
-from itertools import product
+from itertools import combinations, product
+
+
+def balanced_bound(p):
+    """Nedev's lower bound, evaluated with integer arithmetic."""
+    g = 3
+    while 3 * 2**(g-3) < p:
+        g += 1
+    return g
+
+
+def balanced(points, p):
+    """Direct definition using all unordered pairs of distinct endpoints."""
+    midpoints = {(a + b) * ((p + 1) // 2) % p for a, b in combinations(points, 2)}
+    return bool(points) and all(x in midpoints for x in points)
+
+
+def smallest_balanced_set(p):
+    """Exhaust smaller sizes without using a lower bound or a subgroup."""
+    def extend(points, slots):
+        # Every balanced superset must supply a pair for this missing center.
+        for x in points:
+            if not any(y != x and (2*x - y) % p in points for y in points):
+                break
+        else:
+            return points
+
+        if slots >= 1:
+            # One endpoint is present. Its reflection must be new.
+            for y in points:
+                if y != x:
+                    found = extend(points + ((2*x - y) % p,), slots - 1)
+                    if found:
+                        return found
+        if slots >= 2:
+            # Neither endpoint is present. Differences d and -d give one pair.
+            for d in range(1, (p + 1) // 2):
+                a, b = (x - d) % p, (x + d) % p
+                if a not in points and b not in points:
+                    found = extend(points + (a, b), slots - 2)
+                    if found:
+                        return found
+
+    # A midpoint triple x-d, x, x+d can be translated and scaled to -1, 0, 1
+    # over a prime field. Both operations preserve all midpoint relations.
+    for size in range(3, p + 1):
+        found = extend((0, 1, p - 1), size - 3)
+        if found:
+            assert len(set(found)) == size and balanced(found, p)
+            return sorted(found)
+    raise AssertionError("The full field must be balanced")
+
+
+def check_balanced_sets():
+    for p in range(3, 128, 2):
+        if any(p % t == 0 for t in range(2, isqrt(p) + 1)):
+            continue
+        witness = smallest_balanced_set(p)
+        size, g = len(witness), balanced_bound(p)
+        assert size >= g, (p, witness, g)
+        if p <= 19:
+            # Cross-check the symmetry reduction on every nonempty subset.
+            direct = min(k for k in range(1, p + 1)
+                         for subset in combinations(range(p), k) if balanced(subset, p))
+            assert direct == size, (p, direct, size)
+        print(f"p={p}  lower bound={g}  minimum={size}  witness={witness}")
 
 
 def check_multiplier(p, a):
     assert p >= 5 and all(p % t for t in range(2, isqrt(p)+1))
     k = 1+(p-1).bit_length()
-    g = 3
-    while 3 * 2**(g-3) < p:
-        g += 1
+    g = balanced_bound(p)
     b = ((1+a)*pow(2, -1, p)) % p
     H = {i for i in range(1, p) if pow(i, g, p) == 1}
     assert len(H) == g and a in H and b in H and a != 1
@@ -72,16 +135,23 @@ def check_edges(D):
             used[v] |= color
         else:
             wins.append(bin(mask).count("1"))
+    old_bound = 2**(6 * (D//2) // 4)
     assert len(wins) == 2**(D//2)
+    if D in (4, 5):
+        assert (old_bound, len(wins)) == (8, 4)
     for m in (Fraction(1,2), Fraction(2,3), Fraction(9,10), Fraction(1)):
         score = sum(m**(3*D-j)*(1-m)**j for j in wins)
         assert score == m**(3*D)*(1+((1-m)/m)**6)**(D//2)
-    print(f"v=6  D={D}  all {2**len(edges)} list assignments  successes={len(wins)}")
+    print(f"v=6  D={D}  all {2**len(edges)} binary choices  "
+          f"old bound={old_bound}  successes={len(wins)}")
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit("Run without -O.")
+    print("Minimum balanced sets for every odd prime through 127")
+    check_balanced_sets()
+    print("Constructions for seven primes")
     for data in [(13,4), (29,16), (109,16), (127,37), (397,31), (1613,126), (2003,22)]:
         check_multiplier(*data)
     for degree in range(2,6):

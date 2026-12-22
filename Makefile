@@ -3,8 +3,8 @@ XELATEX ?= xelatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build
 PANCAKE_DIR := pancake-sorting
 
-.PHONY: check check-pancake finite formal check-notes check-cover check-cover-update
-.PHONY: docs paper notes cover cover-update clean
+.PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
+.PHONY: docs paper notes cover cover-update rectangular clean
 
 check: check-pancake check-notes check-cover check-cover-update
 
@@ -16,14 +16,23 @@ check-notes:
 	diff -u transferable-lemmas/sample-output.txt build/notes-check.txt
 	cat build/notes-check.txt
 
-check-cover:
+check-cover: check-rectangular
 	mkdir -p build
-	@set -e; for test in coloring diagonal latin rectangular tensor; do \
+	@set -e; for test in coloring diagonal latin lists; do \
 		printf '== check_%s.py ==\n' "$$test"; \
 		$(PYTHON) -B "cover-extrema/check_$$test.py"; \
 	done > build/cover-extrema-check.txt
 	diff -u cover-extrema/checked.txt build/cover-extrema-check.txt
 	cat build/cover-extrema-check.txt
+
+check-rectangular:
+	mkdir -p build
+	@set -e; for test in rectangular tensor; do \
+		printf '== check_%s.py ==\n' "$$test"; \
+		$(PYTHON) -B "rectangular-permanents/check_$$test.py"; \
+	done > build/rectangular-check.txt
+	diff -u rectangular-permanents/checked.txt build/rectangular-check.txt
+	cat build/rectangular-check.txt
 
 check-cover-update:
 	mkdir -p build
@@ -31,7 +40,13 @@ check-cover-update:
 	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
 	cat build/cover-update-check.txt
 
-docs: paper notes cover cover-update
+docs: paper notes cover cover-update rectangular
+
+rectangular:
+	mkdir -p build
+	$(XELATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
+	cp build/rectangular-permanents.pdf rectangular-permanents/rectangular-permanents.pdf
 
 cover:
 	mkdir -p build

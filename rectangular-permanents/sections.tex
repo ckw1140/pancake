@@ -1,0 +1,115 @@
+\pg{Allowing unused resources}
+{For fixed row data, the maximum depends on the total number of spare labels across all axes.}
+Increase the ground set size to \(\sum_i k_i+t\), \(t\ge1\).
+Success now requires pairwise disjoint bundles. Normalize the probability
+by \(M\). A pair of rows \(i,j\) contributes \(1+r_i r_j\). A set \(B\)
+assigned one spare resource contributes \(1+\sum_{i\in B}r_i\).
+Call the latter a star, allowing \(B=\varnothing\).
+
+\begin{thm}[Pairs and stars]\label{thm:rect}
+The maximum normalized probability over unrestricted menus is
+\begin{equation}\label{eq:rect}
+ \max_{P,B_1,\ldots,B_t}
+ \prod_{\{i,j\}\in P}(1+r_i r_j)
+ \prod_{\ell=1}^t\left(1+\sum_{i\in B_\ell}r_i\right),
+\end{equation}
+where the pairs of \(P\) and the \(t\) stars partition the rows.
+\end{thm}
+\begin{proof}
+Start with disjoint bundles, one designated resource per row and \(t\)
+spares. In a pair allow exchange of the designated resources. In star
+\(B_\ell\) each row may replace its designated resource by spare \(\ell\).
+At most one row per star may do this. These choices attain every term.
+
+For the upper bound reduce to two choices. Use any successful reference
+and the marked arcs from Lemma~\ref{lem:switch}. A selected arc entering
+a resource occupied in the reference forces its outgoing arc to be
+selected, since the original owner must release it. At most one selected
+arc can enter any resource. Thus selected arcs form cycles or simple
+paths ending at initially unused resources. There is at most one such
+path per spare. In the full graph, outdegree is at most one, so a path
+cannot feed into a selected cycle. Every arc off the cycles and outside
+the trees directed to spares is forced off.
+
+Each directed cycle switches as a whole. Merge cycles sharing marks,
+then put all marks occurring on these cycles into their respective
+groups. Even if a mark also occurs in a tree, dropping that extra
+constraint gives an upper bound. Each group contributes at most
+\(1+\prod_{i\in C}r_i\), as before. Keep just two marks as a pair
+in each group. The factor can only increase. Fixed marks contribute
+at most one.
+
+For each remaining nonfixed mark retain one occurrence in a tree
+directed to a spare. Contract every unretained edge in each such tree.
+The projection of a selected path is a path to the root, possibly empty.
+Together with the cycle choices the retained edges determine all nonfixed row choices. Thus the projection is injective on successful assignments. Dropping the
+dependencies on the discarded edges can only enlarge the allowed set.
+
+On a contracted tree, each edge chooses its tail if unchanged or its
+head if changed. Valid choices use distinct vertices. To bound the
+weighted sum, fix which endpoint has weight one and first let every \(r_i\) be 0 or 1. If \(h\) edges have
+two positive choices, the others force distinct vertices or give no
+solution. At most \(h+1\) vertices can be the unique unused vertex.
+Fixing it determines all choices by directing edges away from it
+toward their chosen endpoints. This gives \(1+\sum r_i\) as an upper
+bound. Both sides are affine in each ratio separately, so interpolation
+proves the bound on the full cube. Assign any omitted rows to a star,
+which only increases the estimate. This proves \eqref{eq:rect}.
+\end{proof}
+
+\pg{Rectangular tensors and the cost of optimization}
+{One spare label admits a sorted formula. Variable numbers of spares encode partitioning.}
+Let \(A\) have shape \(n\times(n+t_1)\times\cdots\times(n+t_d)\)
+with \(d\ge1\), \(t_j\ge0\), entries in \([0,1]\), and first-index slice
+sums \(1+r_i\). Define
+\[
+ \per_{\rm inj}(A)=
+ \sum_{\sigma_j:[n]\hookrightarrow[n+t_j],\ 1\le j\le d}
+      \prod_{i=1}^n A_{i,\sigma_1(i),\ldots,\sigma_d(i)} .
+\]
+No other slice sums are imposed. With all \(t_j=0\) this is the
+diagonal permanent \cite{tar}, whose maximum is \eqref{eq:pair}
+divided by \(M\). With \(t=\sum_j t_j\ge1\) the maximum is
+\eqref{eq:rect}. Indeed, normalization multiplies slice \(i\) by
+\(m_i=1/(1+r_i)\). A tuple uses one resource per tagged coordinate.
+For equality start with tuple \((i,\ldots,i)\) in row \(i\). Pairs
+swap just the first coordinate. Match the \(t\) stars to the spare
+labels and let their alternatives change only the coordinate carrying
+that label. Thus distributing spares among axes does not affect the optimum.
+
+\begin{cor}[One spare]\label{cor:one}
+With \(t=1\) the exact maximum of \(\per_{\rm inj}(A)\) is
+\[
+ \boxed{\displaystyle
+  \max_{0\le h\le\lfloor n/2\rfloor}
+  \prod_{j=1}^{h}(1+r_{2j-1}r_{2j})
+  \left(1+\sum_{i=2h+1}^n r_i\right).}
+\]
+It takes \(O(n\log n)\) comparisons and arithmetic operations.
+\end{cor}
+\begin{proof}
+For any \(t\ge1\) choose an optimizer with as few pairs as possible.
+For a pair of ratios \(a,b\) and any star of factor \(S\), merging
+the pair into the star would replace \(S(1+ab)\) by \(S+a+b\).
+Thus \(Sab>a+b\). In particular \(a,b>0\). If that star contains
+\(c>a\), exchanging \(a,c\) gains
+\((c-a)((S-c)b-1)>0\), since \(Sb>1+b/a\) and \(c\le1\le1/a\).
+Hence all paired rows form a prefix up to ties. Within it apply
+the rearrangement in Corollary~\ref{cor:min}. For one star a single
+pass after sorting evaluates all prefix products and suffix sums.
+\end{proof}
+
+\caseof{A complexity consequence}
+For \(n=3t\) and \(r_i=a_i/B\) with integers \(B/4<a_i<B/2\) and
+\(\sum_i a_i=tB\), deciding if the maximum reaches \(2^t\) is strongly
+NP-complete, already for matrices. Indeed, a lightest star has
+\(S\le2\), so \(Sab<a+b\) for every pair. An optimum has only stars.
+Their factors have mean two. Their product reaches \(2^t\) precisely
+when every star sums to one in ratios, hence contains exactly three
+items. This is 3-PARTITION \cite{gj}, with a partition as certificate.
+The decision concerns the best matrix with the stated row data.
+
+\caseof{Example}
+For \(n=6\), one spare and all \(r_i=1\), the four candidate values
+are \(7,10,12,8\). Two pairs and a two-row star give the maximum
+\(12\), compared with \(8\) when no spare is available.

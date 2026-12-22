@@ -25,6 +25,13 @@ n=5  successful choices=2/32  heterogeneous P=31440/161051
 n=6  successful choices=2/64  heterogeneous P=63360/371293
 n=7  successful choices=4/128  heterogeneous P=100688/759375
 n=8  successful choices=4/256  heterogeneous P=2471040/24137569
+n=9  successful choices=8/512  heterogeneous P=3715200/47045881
+n=10  successful choices=8/1024  heterogeneous P=109643200/1801088541
+n=11  successful choices=8/2048  heterogeneous P=159667200/3404825447
+n=12  successful choices=16/4096  heterogeneous P=5509980288/152587890625
+n=13  successful choices=16/8192  heterogeneous P=211974963200/7625597484987
+n=14  successful choices=16/16384  heterogeneous P=8999634470400/420707233300201
+n=15  successful choices=32/32768  heterogeneous P=13490061408000/819628286980801
 Exhaustive reduced-square check
 n=2  reduced=1  no transversal
 n=3  reduced=1  with transversal=1  pairs=3  max on two-cell lists=2  min distance=3
@@ -32,21 +39,12 @@ n=4  reduced=4  with transversal=1  pairs=28  max on two-cell lists=2  min dista
 n=5  reduced=56  with transversal=56  pairs=780  max on two-cell lists=2  min distance=4
 n=6  reduced=9408  with transversal=7308  pairs=315648  max on two-cell lists=2  min distance=3
 All checks passed.
-== check_rectangular.py ==
-PASS  sizes=(1, 1)  t=0..2  cases=45
-PASS  sizes=(1, 1, 1)  t=0..3  cases=140
-PASS  sizes=(1, 1, 1, 1)  t=0..4  cases=350
-PASS  sizes=(1, 1, 1, 1, 1)  t=0..5  cases=756
-PASS  sizes=(2, 1)  t=0..2  cases=75
-PASS  sizes=(2, 2)  t=0..2  cases=45
-PASS  sizes=(2, 1, 1)  t=0..3  cases=500
-PASS  sizes=(2, 2, 1)  t=0..3  cases=500
-PASS  sizes=(2, 2, 2)  t=0..3  cases=140
-Passed 1291 SDR cases, 1260 bundle cases, and 5 one-row checks.
-== check_tensor.py ==
-PASS  tensor=(2, 2, 2)  total surplus=0  ratios tested=15
-PASS  tensor=(2, 2, 4)  total surplus=2  ratios tested=15
-PASS  tensor=(2, 3, 3)  total surplus=2  ratios tested=15
-PASS  tensor=(2, 2, 2, 3)  total surplus=1  ratios tested=15
-PASS  tensor=(3, 3, 3)  total surplus=0  ratios tested=35
-PASS  tensor=(3, 3, 4)  total surplus=1  ratios tested=35
+== check_lists.py ==
+n=3  transversals=3  best two-cell lists=2
+n=4  transversals=8  best two-cell lists=2
+n=9  transversals=861  best two-cell lists=8
+n=10  transversals=1044  best two-cell lists=8
+n=11  transversals=4149  best two-cell lists=8
+n=12  transversals=18098  best two-cell lists=16
+v=6  D=4  colorings=48  best two-color lists=4
+v=6  D=5  colorings=720  best two-color lists=4

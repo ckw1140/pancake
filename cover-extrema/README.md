@@ -6,14 +6,16 @@
 
 How many transversals can survive if only two cells per row of a Latin square remain available? A transversal uses every row, column and symbol once. Allow both the square and the lists to vary. Theorem 3.1 gives a maximum of $2^{\lfloor n/3\rfloor}$ for $n\ge 3$ except at $n=6$, where it gives **two**. Order two gives zero. A particular square can have fewer.
 
+**[Rectangular permanents, §§5–6](../rectangular-permanents/README.md)** have their own [four-page extract](../rectangular-permanents/rectangular-permanents.pdf), optimizer and tests. With all six row sums equal to two and entries in $[0,1]$, one extra column raises the maximum from **8** to **12**. Both manuscripts use the same [proofs](../rectangular-permanents/sections.tex).
+
 ## Addendum to Sections 4 and 7
 
-The [literature update](addendum/README.md) separates prior results from two refinements. The original manuscript and its Section 3 result above are unchanged.
+The [literature update](addendum/README.md) separates prior results from two refinements. The Section 3 result above is unchanged.
 
 | Original problem | Refinement in the addendum |
 | --- | --- |
 | §4 · Addition tables with the diagonal retained | Page 2 applies Nedev’s bound for balanced sets. Modulo 109, the earlier upper bound of 8,192 transversals becomes an exact maximum of 4,096. |
-| §7 · Independent edge colors with a probability cap | Page 3 bounds switches by counting the colors they affect. It gives exact probabilities for all four admissible degrees on six vertices. |
+| §7 · Independent edge colors with a probability cap | Page 3 gives exact probabilities on six vertices. At degrees 4 and 5, the maximum number of proper colorings with two allowed colors per edge is four. The previous upper bound was eight for each degree. |
 
 Page 3 also compares the one-spare formula in §6 with a bound based on row norms for a $6\times 7$ matrix.
 
@@ -40,7 +42,7 @@ At order six, two disjoint three-row switches cannot coexist. The proof in Secti
 | 1–2 | Prior matrix bounds, the switching proof, minimum change and sorted groups |
 | 3 | Sharp Latin transversal probability for all orders, with explicit small examples |
 | 4 | Prescribed diagonal retention on addition tables of vector spaces |
-| 5–6 | Exact optima with spare resources, rectangular tensors, one-spare fast formula and variable-surplus complexity |
+| [5–6](../rectangular-permanents/README.md) | Exact maxima for rectangular permanents and tensors, the one-spare algorithm and the complexity of varying the number of spares |
 | 7 | Sharp weighted proper edge colorings at every order divisible by four and every admissible cubic order |
 | 8 | Finite comparison for the question of Dai, Divoux and Kelly, plus the cubic count from the Bessy–Havet bound |
 | 9 | Relation to 2-SAT, distinct permanent conventions and scope of checks |
@@ -55,25 +57,46 @@ The graph question in [Dai, Divoux and Kelly, p. 4](https://doi.org/10.37236/143
 
 ## Reproduce
 
-From the repository root, `make check-cover` runs the five original scripts and compares their combined output with [checked.txt](checked.txt). Run `make cover` to rebuild the original PDF. The scripts use standard Python 3.8 or later with assertions enabled.
+From the repository root, `make check-cover` runs all six scripts. Four use the [cover results](checked.txt). The other two run via `make check-rectangular` and use the [matrix and tensor results](../rectangular-permanents/checked.txt). Use Python 3.10 or later with assertions enabled.
+
+Run `make cover` for the main PDF and `make rectangular` for the extract. Keep the two study directories side by side so the main PDF can include the shared source for §§5–6.
 
 For the [addendum](addendum/README.md#reproduce), use `make check-cover-update` and `make cover-update`. Its [expected output](addendum/results.txt) is archived separately.
 
 | Script | Cases checked |
 | --- | --- |
-| [Latin squares](check_latin.py) | All 9,470 reduced squares of orders 2–6 and explicit constructions for orders 3–8 |
+| [Latin squares](check_latin.py) | All 9,470 reduced squares of orders 2–6 and all binary choices for one construction per order 3–15, with uniform and unequal caps |
+| [Two-element lists](check_lists.py) | Optimize the count over all lists on one square per order 9–12 and on six-vertex regular graphs of degrees 4 and 5 |
 | [Addition tables](check_diagonal.py) | All 15 transversals of cyclic order 5 and 37,851 of order 11, plus selected finite-field constructions |
-| [Rectangular covers](check_rectangular.py) | 1,291 systems of distinct representatives, 1,260 bundle instances and five one-row checks |
-| [Tensors](check_tensor.py) | 130 ratio cases across six shapes, testing whether selected coordinates are distinct on each axis |
+| [Rectangular covers](../rectangular-permanents/check_rectangular.py) | 1,291 systems of distinct representatives, 1,260 bundle instances and five one-row checks |
+| [Tensors](../rectangular-permanents/check_tensor.py) | 130 ratio cases across six shapes, testing whether selected coordinates are distinct on each axis |
 | [Edge colorings](check_coloring.py) | Three small cubic graphs and 22 weighted constructions |
 
-To run individual checks from this directory, use the following commands.
+### Independent optimization over lists
+
+For each fixed square, the [list search](check_lists.py) first enumerates every transversal. In each row it groups surviving transversals by column. Keeping a pair of columns retains the union of the two groups. Subsequent rows can only reduce this count, so a branch can stop once it cannot beat the best completed choice. The search starts at zero and uses no predicted bound. At orders 3 and 4 it also checks the answer by directly trying every list system.
+
+| Fixed square | All transversals | Best count with two cells per row |
+| --- | ---: | ---: |
+| Order 9 | 861 | 8 |
+| Order 10 | 1,044 | 8 |
+| Order 11 | 4,149 | 8 |
+| Order 12 | 18,098 | 16 |
+
+These maxima optimize the lists for the four specific squares in [check_latin.py](check_latin.py). The proof in Section 3 covers arbitrary squares. At orders 13–15 the code checks the specified lists and their weights only.
+
+The same search groups proper edge colorings by color at each edge. The [addendum](addendum/README.md#reproduce) explains why two graphs suffice for the degree-4 and degree-5 cases.
+
+### Individual commands
+
+Run these commands from `cover-extrema/`.
 
 ```sh
 python3 -B check_latin.py
+python3 -B check_lists.py
 python3 -B check_diagonal.py
-python3 -B check_rectangular.py
-python3 -B check_tensor.py
+python3 -B ../rectangular-permanents/check_rectangular.py
+python3 -B ../rectangular-permanents/check_tensor.py
 python3 -B check_coloring.py
 ```
 

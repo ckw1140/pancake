@@ -12,9 +12,12 @@ by 4**n to use exact integer arithmetic. The search does not assume any
 tree or cycle structure. Finite tests are not a proof.
 """
 
+from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement, product
 from math import prod
+
+from one_spare import one_spare
 
 
 Q = 4
@@ -91,6 +94,24 @@ def enumerate_layouts(sizes):
     return patterns
 
 
+def check_one_spare(weights, expected):
+    """Enumerate injections on the returned layout, independently of its score."""
+    n = len(weights)
+    optimum, pairs, star = one_spare(Fraction(a, Q) for a in weights)
+    alternate = [None] * n
+    for i, j in pairs:
+        alternate[i], alternate[j] = j, i
+    for i in star:
+        alternate[i] = n
+    assert sorted(star + [i for pair in pairs for i in pair]) == list(range(n))
+    actual = 0
+    for bits in product((0, 1), repeat=n):
+        columns = {alternate[i] if bit else i for i, bit in enumerate(bits)}
+        if len(columns) == n:
+            actual += prod(weights[i] if bit else Q for i, bit in enumerate(bits))
+    assert optimum * Q**n == expected == actual, (weights, expected, actual)
+
+
 def check(sizes):
     n = len(sizes)
     patterns = enumerate_layouts(sizes)
@@ -110,16 +131,23 @@ def check(sizes):
             expected = predicted(weights, t)
             if actual != expected:
                 raise AssertionError((sizes, weights, t, actual, expected))
+            if t == 1:
+                check_one_spare(weights, actual)
             cases += 1
     print(f"PASS  sizes={sizes}  t=0..{n}  cases={cases}")
     return cases
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so assertions are enabled.")
     # In the one-row case two distinct options require t >= 1.
     for a in range(Q + 1):
         if predicted((a,), 1) != Q + a:
             raise AssertionError(("one row", a))
+        check_one_spare((a,), Q + a)
+    check_one_spare((Q,) * 6, 12 * Q**6)
+    print("One spare: 6 x 7 example attains 12 injections.")
     singletons = sum(check((1,) * n) for n in range(2, 6))
     bundles = sum(check(sizes) for sizes in
                   ((2, 1), (2, 2), (2, 1, 1), (2, 2, 1), (2, 2, 2)))

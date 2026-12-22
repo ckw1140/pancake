@@ -2,28 +2,42 @@
 
 [한국어 안내](README.ko.md) · [Computational checks](#reproduce-the-computations) · [GitHub Actions](https://github.com/ckw1140/pancake/actions/workflows/check.yml)
 
-This collection began with a question about sorting pancakes. It now brings together research drafts, reusable lemmas and the computations behind them. Each study has its own reading guide, manuscript and source files.
+This collection follows a question about pancake sorting into extremal combinatorics. Each study includes a reading guide, proofs and reproducible computations.
+
+## Featured result · Rectangular permanents
+
+**What is one extra column worth?** With six rows, entries in $[0,1]$ and every row sum equal to two, the largest permanent rises from **8** for a $6\times 6$ matrix to **12** for a $6\times 7$ matrix. Two pairs of rows and two rows sharing the spare column give $2\cdot 2\cdot 3=12$.
+
+For prescribed row sums in $[1,2]$, the [pairs and stars theorem](rectangular-permanents/README.md) gives the exact maximum over all such matrices. Each term of the permanent assigns distinct columns to the rows.
+
+- **One extra column.** Sorting the row sums and scanning the possible pair counts takes $O(n\log n)$ comparisons and arithmetic operations.
+- **Several tensor axes.** With only the first-index slice sums prescribed, the maximum depends on the total number of spare labels across the axes.
+- **Variable number of extra columns.** For the matrix family in the 3-PARTITION reduction, deciding whether the maximum reaches $2^t$ for $t$ extra columns is strongly NP-complete.
+
+The [four-page extract](rectangular-permanents/rectangular-permanents.pdf) shares its proofs with [the cover study, §§5–6](cover-extrema/cover-extrema.pdf). [Run the optimizer and checks](rectangular-permanents/README.md#reproduce).
 
 ## Research index
 
 | Study | Central question | Manuscript |
 | --- | --- | --- |
+| [Rectangular permanents with prescribed row sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [Extract](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
 | [Pancake sorting](pancake-sorting/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
-These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The companion notes, cover study and addendum give their own hypotheses and arguments, independently of that bound.
+These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The companion notes, cover study, extract and addendum give their own hypotheses and arguments, independently of that bound.
 
 ## How the ideas connect
 
 1. **Pancake sorting, §7.** Three local changes each exclude at most one of three phases. To rule out every choice, the exclusions must concern one line and cover three distinct phases.
 2. **Transferable lemmas, §§1–4.** The notes ask how often independent choices can meet a constraint when fixing all but one choice leaves at most one completion. For exact covers, a stronger description emerges. With two options per agent, some groups of agents can switch together, independently of the other groups.
 3. **Cover extrema, §§2–3.** A cell in a Latin square supplies two resources, its column and its symbol. A switch between transversals must change at least three rows. Section 3 uses that restriction to count the transversals that survive.
+4. **[Rectangular permanents, §§5–6 of the cover study](rectangular-permanents/README.md).** If resources may go unused, switches can also follow paths ending at spare resources. Each spare allows a group of rows to share a new option.
 
 For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
 
-The [addendum](cover-extrema/addendum/README.md) fixes the square to be an addition table and requires one retained cell per row to lie on the diagonal. For addition modulo 109, it sharpens the earlier upper bound of **8,192** to an exact maximum of **4,096**. It also refines the count of independent switches for edge colorings.
+The [addendum](cover-extrema/addendum/README.md) fixes the square to be an addition table and requires one retained cell per row to lie on the diagonal. For addition modulo 109, it sharpens the earlier upper bound of **8,192** to an exact maximum of **4,096**. For six-vertex regular graphs of degrees **4 and 5**, the earlier upper bound of eight proper colorings with two allowed colors per edge drops to an exact maximum of **four**.
 
 ## Reproduce the computations
 
@@ -31,13 +45,14 @@ Run these commands from the repository root. The Python scripts use the standard
 
 | Study | Run checks | Inspect the evidence | Rebuild PDF |
 | --- | --- | --- | --- |
+| Rectangular permanents | `make check-rectangular` | [Optimizer](rectangular-permanents/one_spare.py) · [Expected output](rectangular-permanents/checked.txt) | `make rectangular` |
 | Pancake sorting | `make check-pancake` | [Verification guide](pancake-sorting/VERIFICATION.md) · [134 exceptional families](pancake-sorting/verification/exceptions.tsv) | `make paper` |
 | Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |
-| Cover extrema | `make check-cover` | [Five tests](cover-extrema/README.md#reproduce) · [Expected output](cover-extrema/checked.txt) | `make cover` |
-| Cover addendum | `make check-cover-update` | [Construction checks](cover-extrema/addendum/check.py) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |
+| Cover extrema | `make check-cover` | [All six tests](cover-extrema/README.md#reproduce), including rectangular permanents | `make cover` |
+| Cover addendum | `make check-cover-update` | [Balanced sets and constructions](cover-extrema/addendum/README.md#reproduce) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |
 | **All studies** | **`make check`** | [Workflow](.github/workflows/check.yml) | **`make docs`** |
 
-The lemma and cover checks need only Python and GNU Make. Each run compares the results with the archived output.
+Only the pancake checks require tools beyond Python and GNU Make. Each run compares the results with the archived output.
 
 The pancake study also needs a C++17 compiler for `make finite` and Z3 for `make formal`. Set `CXX` to choose a compiler. The solver runner accepts `z3` on `PATH` or a system `libz3` discoverable through `ctypes`. On macOS with Homebrew, run `brew install z3` and check `z3 -version`.
 

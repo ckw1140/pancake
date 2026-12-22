@@ -219,7 +219,9 @@ An unpaired factor prefers its own color with probability \(m\), with
 any second choice. The unchanged factor and all block choices attain
 the upper bound.
 \end{proof}
-At \(D=4,m=1/2\) the original count bound of eight becomes exactly four.
+At \(m=1/2\), both \(D=4\) and \(D=5\) give \(b_1=3\) and \(b_2=2\).
+For each degree the original count bound of eight drops to an exact
+maximum of four.
 
 \pg{Sources and verification}
 {Links point to the versions used. Dates distinguish the older ingredients from recent work.}
@@ -261,15 +263,17 @@ arXiv:2612.02539, 1 December 2026.
 \end{thebibliography}
 \endgroup
 \subsection*{What the code verifies}
-Run \file{python3 check.py} without optimization. The script checks
-all seven prime examples, verifies the subgroup actions on every coset
-for \(d=1\), and checks all \(2^{13}\) row subsets for the specified
-order-13 menu. It tests every union of the proposed blocks at
-\(p=29,109,127\), including all 4,096 unions at order 109, and checks
-that changing row zero breaks each of them. It also enumerates all
-binary choices for the four six-vertex graph constructions.
-These are construction checks. The universal upper bounds follow
-from the proofs.
+Run \file{python3 check.py} without optimization. For every odd prime
+\(p\le127\) it searches for the smallest balanced set, starting with
+the normalized triple \(-1,0,1\). It also tests every nonempty subset
+directly for \(p\le19\). At \(p=109,127\) the minimum is nine.
+
+The script checks all seven subgroup examples in dimension one, all
+row subsets at order 13, and all block unions at orders 29, 109 and
+127 with and without row zero. It checks four six-vertex constructions.
+The separate \file{check\_lists.py} in the parent directory optimizes
+over all two-color lists for degrees 4 and 5. The proofs supply the
+general bounds.
 \par\medskip
 \noindent{\small\color{muted}The deductions on pages 2 and 3 are
 research notes without a claim of priority or independent peer review.}

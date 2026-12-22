@@ -1,0 +1,19 @@
+== check_rectangular.py ==
+One spare: 6 x 7 example attains 12 injections.
+PASS  sizes=(1, 1)  t=0..2  cases=45
+PASS  sizes=(1, 1, 1)  t=0..3  cases=140
+PASS  sizes=(1, 1, 1, 1)  t=0..4  cases=350
+PASS  sizes=(1, 1, 1, 1, 1)  t=0..5  cases=756
+PASS  sizes=(2, 1)  t=0..2  cases=75
+PASS  sizes=(2, 2)  t=0..2  cases=45
+PASS  sizes=(2, 1, 1)  t=0..3  cases=500
+PASS  sizes=(2, 2, 1)  t=0..3  cases=500
+PASS  sizes=(2, 2, 2)  t=0..3  cases=140
+Passed 1291 SDR cases, 1260 bundle cases, and 5 one-row checks.
+== check_tensor.py ==
+PASS  tensor=(2, 2, 2)  total surplus=0  ratios tested=15
+PASS  tensor=(2, 2, 4)  total surplus=2  ratios tested=15
+PASS  tensor=(2, 3, 3)  total surplus=2  ratios tested=15
+PASS  tensor=(2, 2, 2, 3)  total surplus=1  ratios tested=15
+PASS  tensor=(3, 3, 3)  total surplus=0  ratios tested=35
+PASS  tensor=(3, 3, 4)  total surplus=1  ratios tested=35
