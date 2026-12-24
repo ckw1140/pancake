@@ -17,3 +17,21 @@ PASS  tensor=(2, 3, 3)  total surplus=2  ratios tested=15
 PASS  tensor=(2, 2, 2, 3)  total surplus=1  ratios tested=15
 PASS  tensor=(3, 3, 3)  total surplus=0  ratios tested=35
 PASS  tensor=(3, 3, 4)  total surplus=1  ratios tested=35
+== anc/check_rectangular.py ==
+PASS  sizes=(1, 1)  t=0..2  cases=45
+PASS  sizes=(1, 1, 1)  t=0..3  cases=140
+PASS  sizes=(1, 1, 1, 1)  t=0..4  cases=350
+PASS  sizes=(1, 1, 1, 1, 1)  t=0..5  cases=756
+PASS  sizes=(2, 1)  t=0..2  cases=75
+PASS  sizes=(2, 2)  t=0..2  cases=45
+PASS  sizes=(2, 1, 1)  t=0..3  cases=500
+PASS  sizes=(2, 2, 1)  t=0..3  cases=500
+PASS  sizes=(2, 2, 2)  t=0..3  cases=140
+Passed 1291 SDR cases, 1260 bundle cases, and 5 one-row checks.
+== anc/rect_checks.py ==
+PASS: 6 x 7 candidates 7, 10, 12, 8; explicit layout attains 12
+PASS: 1824 unrestricted vs sorted-prefix cases, including t=1 scan
+PASS: 1320 exhaustive support optima vs unrestricted formula
+== anc/threshold_checks.py ==
+PASS: t=2, 3 <= B <= 24, 79 YES and 26 NO instances
+PASS: t=3, 3 <= B <= 24, 139 YES and 79 NO instances

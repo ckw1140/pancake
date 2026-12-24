@@ -12,15 +12,16 @@ For prescribed row sums in $[1,2]$, the [pairs and stars theorem](rectangular-pe
 
 - **One extra column.** Sorting the row sums and scanning the possible pair counts takes $O(n\log n)$ comparisons and arithmetic operations.
 - **Several tensor axes.** With only the first-index slice sums prescribed, the maximum depends on the total number of spare labels across the axes.
-- **Variable number of extra columns.** For the matrix family in the 3-PARTITION reduction, deciding whether the maximum reaches $2^t$ for $t$ extra columns is strongly NP-complete.
+- **Fixed number of extra columns.** For each fixed $t\ge 2$, computing the maximum is NP-hard. A pseudo-polynomial algorithm applies when the input gives the row sums with a common denominator.
+- **Variable number of extra columns.** Deciding whether the maximum is at least **2** is strongly NP-complete, even for matrices with $n=3t$ rows and $t$ extra columns.
 
-The [four-page extract](rectangular-permanents/rectangular-permanents.pdf) shares its proofs with [the cover study, §§5–6](cover-extrema/cover-extrema.pdf). [Run the optimizer and checks](rectangular-permanents/README.md#reproduce).
+The [six-page preprint](rectangular-permanents/rectangular-permanents.pdf) expands [the cover study, §§5–6](cover-extrema/cover-extrema.pdf). [Hexagon v1](https://hexagonmath.org/2612.07058v1) · [Run the optimizer and checks](rectangular-permanents/README.md#reproduce)
 
 ## Research index
 
 | Study | Central question | Manuscript |
 | --- | --- | --- |
-| [Rectangular permanents with prescribed row sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [Extract](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
+| [Sharp bounds for rectangular permanents with prescribed slice sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
@@ -62,7 +63,7 @@ The tests check finite instances and selected implications. Each manuscript expl
 
 ### Build the manuscripts
 
-The PDFs are included. To rebuild them with XeLaTeX and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
+The PDFs are included. The rectangular permanent preprint uses pdfLaTeX and the other manuscripts use XeLaTeX. To rebuild them and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
 
 ```sh
 sudo apt-get update
@@ -72,7 +73,7 @@ make check
 make docs
 ```
 
-The build replaces the PDFs alongside their sources. `make clean` removes the temporary `build/` directory. CI also checks the final TeX logs for unresolved references, missing characters and overfull boxes.
+The build keeps the Hexagon PDF intact and writes its local rebuild to `build/rectangular-permanents.pdf`. It replaces the other PDFs alongside their sources. `make clean` removes the temporary `build/` directory. CI also checks the final TeX logs for unresolved references, missing characters and overfull boxes.
 
 ## Adding a study
 

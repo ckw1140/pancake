@@ -4,12 +4,14 @@
 
 **Which rows must change together?** Start with an assignment that uses every resource exactly once. Give each row one different alternative of the same size as its reference bundle. The minimal nonempty changes that still use every resource exactly once are unique, disjoint blocks. Each block can switch independently. Rows outside the blocks must stay.
 
-The [companion notes](../lemmas.tex) give the general results in Section 3. The other research drafts use the same TeX sources under their own numbering.
+The [companion notes](../lemmas.tex) give the general results in Section 3. The cover study and the two-page extract use the same TeX sources under their own numbering.
 
-| Shared proof | Companion notes | [Cover study](../../cover-extrema/note.tex) and [extract](main.tex) | [Rectangular permanents](../../rectangular-permanents/main.tex) |
-| --- | --- | --- | --- |
-| [Independent switches](lemma.tex) | Lemma 3.2 | Lemma 2.1 | Lemma 1.1 |
-| [Minimum change bound](bound.tex) | Corollary 3.3 | Corollary 2.2 | Uses the special case $g=2$ |
+| Shared proof | Companion notes | [Cover study](../../cover-extrema/note.tex) and [extract](main.tex) |
+| --- | --- | --- |
+| [Independent switches](lemma.tex) | Lemma 3.2 | Lemma 2.1 |
+| [Minimum change bound](bound.tex) | Corollary 3.3 | Corollary 2.2 |
+
+The [rectangular permanent preprint](../../rectangular-permanents/main.tex) treats unused resources separately in §2. Its Lemma 2.1 bounds the total weight of paths ending at one unused resource.
 
 ## Decompose a fixed menu
 

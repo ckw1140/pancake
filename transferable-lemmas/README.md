@@ -29,7 +29,7 @@ Sections 1–2 ask what happens when fixing all but one choice leaves at most on
 
 **For a family of menus**, prove a minimum change size $g$ and, if available, an upper bound $b_0$ on the number of blocks. The count is at most $2^{\min(b_0,\lfloor n/g\rfloor)}$. With $g=2$ and no extra restriction, the weighted bound gives Theorem 3.1. In the [order-six Latin square example](../cover-extrema/README.md#from-exact-covers-to-transversals), $g=3$ allows four choices, but $b_0=1$ reduces the bound to two.
 
-The [cover study](../cover-extrema/note.tex) and extract call the same results Lemma 2.1 and Corollary 2.2. The [rectangular permanent extract](../rectangular-permanents/main.tex) uses the lemma as Lemma 1.1. All three read the proofs from this directory.
+The [cover study](../cover-extrema/note.tex) and the switch-block extract use the shared proofs as Lemma 2.1 and Corollary 2.2. Section 2 of the [rectangular permanent preprint](../rectangular-permanents/main.tex) gives a self-contained argument for cycles and paths ending at unused resources.
 
 ## Optional replacement for the earlier manuscript
 

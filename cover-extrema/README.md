@@ -6,7 +6,7 @@
 
 How many transversals can survive if only two cells per row of a Latin square remain available? A transversal uses every row, column and symbol once. Allow both the square and the lists to vary. Theorem 3.1 gives a maximum of $2^{\lfloor n/3\rfloor}$ for $n\ge 3$ except at $n=6$, where it gives **two**. Order two gives zero. A particular square can have fewer.
 
-**[Rectangular permanents, §§5–6](../rectangular-permanents/README.md)** have their own [four-page extract](../rectangular-permanents/rectangular-permanents.pdf), optimizer and tests. With all six row sums equal to two and entries in $[0,1]$, one extra column raises the maximum from **8** to **12**. Both manuscripts use the same [proofs](../rectangular-permanents/sections.tex).
+The [six-page preprint on rectangular permanents](../rectangular-permanents/rectangular-permanents.pdf) expands [§§5–6](../rectangular-permanents/sections.tex) and proves strong NP-completeness at the fixed threshold 2. With all six row sums equal to two and entries in $[0,1]$, one extra column raises the maximum from **8** to **12**. See the [optimizer and tests](../rectangular-permanents/README.md#reproduce).
 
 ## Addendum to Sections 4 and 7
 
@@ -59,9 +59,9 @@ The graph question in [Dai, Divoux and Kelly, p. 4](https://doi.org/10.37236/143
 
 ## Reproduce
 
-From the repository root, `make check-cover` runs the six scripts below and `make check-switches`. Four scripts use the [cover results](checked.txt). The matrix and tensor scripts run via `make check-rectangular` and use the [rectangular results](../rectangular-permanents/checked.txt). The [switch checks](../transferable-lemmas/switch_blocks/README.md#reproduce) compare the engine with direct enumeration and [apply it to the existing witnesses](check_switches.py). Use Python 3.10 or later with assertions enabled.
+From the repository root, `make check-cover` runs the six scripts below and `make check-switches`. Four scripts use the [cover results](checked.txt). The matrix and tensor scripts run via `make check-rectangular`, which also runs the [three preprint scripts](../rectangular-permanents/anc/) and checks the [combined results](../rectangular-permanents/checked.txt). The [switch checks](../transferable-lemmas/switch_blocks/README.md#reproduce) compare the engine with direct enumeration and [apply it to the existing witnesses](check_switches.py). Use Python 3.10 or later with assertions enabled.
 
-Run `make cover` for the main PDF, `make switches` for the §2 extract and `make rectangular` for the §§5–6 extract. Keep `cover-extrema/`, `transferable-lemmas/` and `rectangular-permanents/` side by side for the shared TeX sources.
+Run `make cover` for the main PDF, `make switches` for the §2 extract and `make rectangular` for the standalone preprint expanding §§5–6. Keep `cover-extrema/`, `transferable-lemmas/` and `rectangular-permanents/` side by side for the shared TeX sources.
 
 For the [addendum](addendum/README.md#reproduce), use `make check-cover-update` and `make cover-update`. Its [expected output](addendum/results.txt) is archived separately.
 

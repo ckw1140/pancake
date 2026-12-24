@@ -1,6 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[inner=25mm,outer=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
-\usepackage{array,fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{array,amsmath,amssymb,amsthm,booktabs}
 \usepackage{xcolor,titlesec,fancyhdr}
 \usepackage[unicode,bookmarksnumbered]{hyperref}
 \definecolor{ink}{HTML}{142F43}
@@ -8,11 +11,11 @@
 \definecolor{muted}{HTML}{53697A}
 
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
- pdftitle={Rectangular permanents with prescribed row sums},
- pdfsubject={Pairs, stars and spare labels in matrices and tensors}}
+ pdftitle={Sharp bounds for rectangular permanents with prescribed slice sums},
+ pdfsubject={Extremal combinatorics and discrete optimization}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Rectangular permanents}
-\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH EXTRACT\quad 23 DEC 2026}
+\fancyhead[L]{\small\sffamily\color{ink}Rectangular permanents with prescribed slice sums}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH NOTE\quad 23 DEC 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}Extremal combinatorics}
 \fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -42,128 +45,397 @@
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \raggedbottom
 
+\newcommand{\inj}{\per_{\mathrm{inj}}}
+\newcommand{\OPT}{\mathcal{M}}
 \begin{document}
 \thispagestyle{opening}
-\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH EXTRACT
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH NOTE
 \hfill 23 DECEMBER 2026}\par
 \vspace{3pt}
 \noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
-\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
-Rectangular permanents\\with prescribed row sums\par}
+\noindent{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}
+Sharp bounds for rectangular permanents\\
+with prescribed slice sums\par}
 \medskip
-\noindent{\sffamily\color{teal}
-An extract from \emph{Weighted exact covers and Latin transversals}, Sections 5--6}\par
-\medskip
-\noindent\textbf{Question.}
-Among matrices with entries in \([0,1]\) and row sums in \([1,2]\)
-fixed in advance, how large can the sum of products over injections be?
-For \(6\times 6\) matrices with every row sum two, the maximum is eight.
-One extra column raises the maximum to twelve. We explain how to compute
-the optimum with one extra column in \(O(n\log n)\) operations and how
-the same problem changes when several tensor axes have spare labels.
+\noindent\textbf{Abstract.}
+We determine the maximum injection permanent of a rectangular array with entries in $[0,1]$ and prescribed first-index slice sums in $[1,2]$. The maximum depends on the other dimensions only through the total number of spare labels. An extremal array can be built from pairs of rows that exchange labels and groups of rows that share a spare label. We prove the formula for a more general problem of choosing disjoint sets of prescribed sizes. The proof separates cycles from paths ending at unused labels. For one spare label we compute the optimum in $O(n\log n)$ comparisons and arithmetic operations. With a variable number of spare labels, deciding whether the maximum is at least $2$ is strongly NP-complete, even for matrices.
 
-\section{From rows to exact covers}
-Let \(n\ge2\). Write the prescribed sums as \(1+r_i\), where
-\(1\ge r_1\ge\cdots\ge r_n\ge0\), and put \(m_i=1/(1+r_i)\),
-\(M=\prod_i m_i\). Multiplying each row by \(m_i\) gives a probability
-law with each entry at most \(m_i\). Under independent draws the
-probability of distinct columns is the injection sum times \(M\).
+\section{The extremal problem}
+Fix integers $n\ge2$, $d\ge1$, and $t_1,\ldots,t_d\ge0$. Put
+$t=\sum_{j=1}^d t_j$ and $[u]=\{1,\ldots,u\}$. Consider arrays $A$ of shape
+$n\times(n+t_1)\times\cdots\times(n+t_d)$ with entries in $[0,1]$.
+The sum over the slice with first index $i$ is $1+r_i$, where $0\le r_i\le1$.
+We impose no other margins. Define
+\[
+ \inj A=\sum_{\substack{\sigma_j:[n]\hookrightarrow[n+t_j]\\1\le j\le d}}
+             \prod_{i=1}^n A_{i,\sigma_1(i),\ldots,\sigma_d(i)} .
+\]
+Each term chooses one entry per row and uses distinct labels in each
+other coordinate. For $d=1$ this is the ordinary rectangular permanent.
 
-More generally, row \(i\) draws a bundle of \(k_i\ge1\) distinct
-resources, with each bundle of probability at most \(m_i\). With all
-other laws fixed, the success probability is linear in this law.
-Putting masses \(m_i,1-m_i\) on two distinct best options therefore
-suffices for the maximum. First suppose there are exactly
-\(\sum_i k_i\) resources. Success means a partition.
+Take a matching $P$ on $[n]$. For $t>0$, partition the unmatched rows into
+$t$ labeled sets $B_1,\ldots,B_t$, allowing empty sets. Call these sets
+\emph{stars}. For $t=0$ leave the unmatched rows as singletons of weight one.
+Set
+\begin{equation}\label{eq:main}
+ \OPT_t(r)=\max_{P,B_1,\ldots,B_t}
+ \prod_{\{i,j\}\in P}(1+r_i r_j)
+ \prod_{\ell=1}^t\Bigl(1+\sum_{i\in B_\ell}r_i\Bigr).
+\end{equation}
 
-\IfFileExists{transferable-lemmas/switch_blocks/lemma.tex}
-  {\input{transferable-lemmas/switch_blocks/lemma.tex}}
-  {\input{../transferable-lemmas/switch_blocks/lemma.tex}}
+\begin{thm}\label{thm:main}
+The largest possible value of $\inj A$ is $\OPT_t(r)$. An optimum exists
+with at most two nonzero entries in each first-index slice.
+\end{thm}
 
-\begin{cor}[Adjacent pairs]\label{cor:min}
-The maximum partition probability over unrestricted menus is
-\begin{equation}\label{eq:pair}
- M\prod_{j=1}^{\lfloor n/2\rfloor}(1+r_{2j-1}r_{2j}).
+For example, a $6\times7$ matrix with every row sum equal to two has
+maximum permanent $12$. Two pairs each contribute two choices and
+the last two rows share column seven, giving three choices.
+Section~\ref{sec:sorted} derives this optimum and gives explicit values for
+all dimensions when every slice sum is two.
+
+\caseof{Scope}
+The data constrain only sums over the first-index slices. Requiring
+additional margins can exclude the constructions. For instance, with two rows,
+three columns and both row sums equal to two, a star attains three.
+Imposing column sums $4/3$ instead excludes that star. Indeed,
+the permanent equals $4-\sum_j A_{1j}A_{2j}$. Those column sums force
+each product to be at least $1/3$, with equality only at endpoints
+$1$ and $1/3$. No row of three such endpoints sums to two.
+
+\clearpage
+\section{Disjoint sets and the upper bound}\label{sec:proof}
+Let $k_i\ge1$ be integers and $|W|=\sum_i k_i+t$. For each row $i$ give
+each $k_i$-subset $S$ of $W$ a weight $w_i(S)\in[0,1]$, with
+$\sum_S w_i(S)=1+r_i$. Sum $\prod_i w_i(S_i)$ over all tuples of pairwise
+disjoint sets. Denote this sum by $Z$. A restricted menu simply fixes
+some weights at zero.
+
+\begin{lem}[A weighted path bound]\label{lem:path}
+In a tree oriented towards a root, mark a set $B$ of edges. For each
+$i\in B$, give absence and presence the weights $1,r_i$ in either order.
+For each path to the root, record its intersection with $B$, allowing
+the empty path. The sum of the product weights of the distinct records
+is at most $1+\sum_{i\in B}r_i$.
+\end{lem}
+\begin{proof}
+Both sides are affine in each $r_i$ separately. It suffices to check
+$r_i\in\{0,1\}$, by successive linear interpolation. Edges of ratio zero
+have a forced state in every positive record. Among the $h$ edges
+of ratio one, a nonempty intersection is determined by its edge
+farthest from the root, since the rest of the path from there is unique.
+This gives at most $h+1$ records of positive weight, each of weight one.
+\end{proof}
+
+\begin{prp}\label{prp:upper}
+Every feasible system of weights satisfies $Z\le\OPT_t(r)$.
+\end{prp}
+\begin{proof}
+Holding all other rows fixed makes the objective linear in one row.
+Move unit weight to its best option and $r_i$ to the next best, in
+order of the coefficients. Repeat for all rows. If $r_i=0$, a second
+option can be given zero weight. We may enlarge the menus first. Each
+row has at least two possible sets since $n\ge2$.
+
+Assume the resulting sum is positive. Choose one successful tuple as
+reference, calling its sets $A_i$ and the alternatives $D_i$. Match
+$A_i\setminus D_i$ bijectively to $D_i\setminus A_i$ by directed arcs
+marked $i$. Every vertex has outdegree at most one, since the $A_i$ are
+disjoint. A change of row $i$ selects all arcs marked $i$.
+
+For a successful tuple, the new occupancy at each vertex equals its
+reference occupancy plus selected indegree minus selected outdegree.
+It lies in $\{0,1\}$. Thus a selected arc entering an occupied vertex
+forces its outgoing arc, and at most one selected arc can enter any
+vertex. The selected arcs form disjoint cycles and paths ending at
+the $t$ unused vertices. For each unused vertex the arcs leading to
+it in the full graph form a tree, and at most one selected path ends there.
+
+In the full graph, selecting one arc on a directed cycle forces
+the next, and hence the whole cycle. Merge cycles sharing a mark,
+transitively. Each resulting group of marks
+$C$ has one common change bit and at least two marks, since a row's
+removed and added sets are disjoint. Its two pattern weights $u,v$ satisfy
+$0\le u,v\le1$ and $uv=\prod_{i\in C}r_i$. Hence
+$u+v\le1+uv\le1+r_i r_j$ for any two distinct $i,j\in C$.
+
+For every remaining row that can change, retain just one of its arcs.
+It lies in a tree, since some successful choice selects that arc and
+it is on no cycle. The cycle bits and the path records on the retained
+arcs determine every row choice. Even when a cycle mark occurs in a
+tree, its weight is counted only in its cycle group. Likewise, a row
+with arcs in several trees is charged only where its retained arc lies. Summing over all
+combinations of records can only increase $Z$. Apply Lemma~\ref{lem:path}
+to each tree. Fixed rows have weight at most one. Keep the chosen pair
+in each cycle group and assign all omitted rows to a star if $t>0$,
+or leave them unmatched otherwise. This gives~\eqref{eq:main}.
+\end{proof}
+
+\clearpage
+\section{Attainment and the role of the dimensions}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Tag every coordinate label with its axis, so that
+$W=\{(j,x):1\le j\le d,\ 1\le x\le n+t_j\}$ has size $nd+t$.
+Identify the entry at $(i,x_1,\ldots,x_d)$ with row $i$'s weight on
+$\{(1,x_1),\ldots,(d,x_d)\}$. Give every other $d$-set weight zero.
+Two chosen tuples are compatible precisely when their tagged sets
+are disjoint. Proposition~\ref{prp:upper} therefore gives the upper bound.
+
+For the reverse inequality, take an optimal partition in~\eqref{eq:main}.
+In row $i$ put weight one at $(i,\ldots,i)$ in the last $d$ coordinates.
+Put weight $r_i$ at an alternative tuple constructed as follows, leaving
+all other entries zero.
+
+\caseof{Pairs}
+For $\{i,j\}\in P$, let rows $i,j$ exchange labels $i,j$ on the first
+of these $d$ axes. Either both rows change or neither does. This
+contributes $1+r_i r_j$.
+
+\caseof{Stars}
+Assign each star a distinct spare label $(j,x)$ with $x>n$. In each
+of its rows change only coordinate $j$ to $x$. At most one row in
+that star can change, so its factor is $1+\sum_{i\in B_\ell}r_i$.
+Different stars use different spare labels, even when they use the
+same axis. No change takes a label from another block.
+
+\caseof{No spares}
+For $t=0$ we can pair all but at most one row, since adding a pair
+never decreases the objective. An odd leftover row changes its first
+coordinate to a label of some pair. That pair must use both of its
+labels in any valid selection. Thus the leftover row contributes one.
+Multiplication gives equality for every distribution of the $t$ labels.
+\end{proof}
+
+\begin{cor}[Independent choices with caps]\label{cor:cover}
+On $|W|=\sum_i k_i+t$, row $i$ independently draws a $k_i$-set.
+The probability of any particular set is at most $m_i\in[1/2,1]$.
+Over all such laws, the largest probability of pairwise disjointness is
+\[
+ \left(\prod_i m_i\right)\OPT_t(r),\qquad r_i=(1-m_i)/m_i.
+\]
+For $t=0$, disjointness is equivalent to an exact cover.
+\end{cor}
+\begin{proof}
+Divide each row's probabilities by $m_i$ and apply
+Proposition~\ref{prp:upper}. To attain equality reserve $k_i-1$ private
+elements for row $i$, leaving $n+t$ common elements. Use the attaining
+matrix construction above for the last element of each set and
+multiply the weights in row $i$ by $m_i$.
+\end{proof}
+
+\caseof{Example}
+With ratios $(1,1,1/2,1/2)$ and one spare, a pair on the first two
+rows and a star on the last two give $2(1+1/2+1/2)=4$. The associated
+caps are $(1/2,1/2,2/3,2/3)$, so the probability is $4/9$.
+The next section shows that this is optimal for any positive set sizes.
+For singleton sets the matrix of weights before normalization is
+\[
+ \begin{pmatrix}
+ 1&1&0&0&0\\
+ 1&1&0&0&0\\
+ 0&0&1&0&1/2\\
+ 0&0&0&1&1/2
+ \end{pmatrix}.
+\]
+The top two rows choose one of two bijections on columns one and two.
+In the bottom two rows, column five can be unused or assigned to
+exactly one of the two rows.
+
+\clearpage
+\section{Sorting the pairs}\label{sec:sorted}
+Relabel so $r_1\ge\cdots\ge r_n$. Write
+$L_h=\prod_{j=1}^h(1+r_{2j-1}r_{2j})$ and $L_0=1$.
+\begin{lem}\label{lem:prefix}
+Some optimizer in~\eqref{eq:main} pairs the first $2h$ rows consecutively
+and assigns the remaining rows to stars when $t>0$.
+For $t=0$ the optimum is $L_{\lfloor n/2\rfloor}$.
+\end{lem}
+\begin{proof}
+For $t>0$ minimize the number of pairs among optimizers. For any
+pair with ratios $a,b$ and star of factor $S$, merging the pair into
+the star would replace $S(1+ab)$ by $S+a+b$. Thus $Sab>a+b$, so
+both ratios are positive. If this star contains $c>a$, exchanging $a,c$
+changes these two factors' product by
+\[
+ (c-a)((S-c)b-1)>0,\qquad
+ (S-c)b>1+b(1/a-c)\ge1.
+\]
+This contradicts optimality. Thus the paired rows form a prefix up to ties.
+For $t=0$ we may leave only a smallest ratio unmatched if $n$ is odd.
+
+Within the paired rows let $a,b$ be the two largest ratios. If they
+have different partners $x,y$, the gain from pairing $a,b$ together is
+$(1+ab)(1+xy)-(1+ax)(1+by)=(a-y)(b-x)\ge0$.
+Continue on the remaining rows.
+\end{proof}
+
+\begin{cor}[One spare]\label{cor:one}
+The maximum is computable with $O(n\log n)$ comparisons and arithmetic
+operations. More precisely,
+\begin{equation}\label{eq:one}
+ \OPT_1(r)=\max_{0\le h\le\lfloor n/2\rfloor}
+ F_h,\qquad F_h=L_h\left(1+\sum_{i>2h}r_i\right).
 \end{equation}
 \end{cor}
 \begin{proof}
-After division by \(M\), a group \(C\) contributes \(u+v\le1+uv\)
-with \(u,v\in[0,1]\) and \(uv=\prod_{i\in C}r_i\). Keep two ratios
-per group, pair the rest and pad with a zero if needed. Adjacent pairing
-is optimal since for \(a\ge b\ge c\ge d\), pairing \(a,b\) and \(c,d\)
-gains \((a-d)(b-c)\) and \((a-c)(b-d)\) over the alternatives.
-Exchange one resource per pair to attain equality. An odd last row has
-an alternative abandoning a resource only it can cover.
+Apply Lemma~\ref{lem:prefix} and maintain the prefix product and remaining
+sum in one scan after sorting. In fact $F_h>F_{h-1}$ holds precisely
+when $a=r_{2h-1}$ and $b=r_{2h}$ are positive and
+$1+\sum_{i>2h}r_i>1/a+1/b$. The left side decreases weakly and
+the right side increases weakly. No increase is possible once a zero
+is reached. Hence one can stop at the first nonincrease.
 \end{proof}
 
-\IfFileExists{rectangular-permanents/sections.tex}
-  {\input{rectangular-permanents/sections.tex}}
-  {\input{sections.tex}}
-
-\pg{A maximizing matrix and finite checks}
-{Six rows, seven columns and all row sums equal to two.}
-Choose pairs \(\{1,2\},\{3,4\}\) and assign rows 5 and 6 to the spare
-column. The following matrix realizes this choice.
+\caseof{All slice sums equal to two}
+For $r_i=1$ and $t\ge1$, set $m=n-2h$, $u=\lfloor m/t\rfloor$ and
+$v=m-tu$ for each candidate $h$. Balancing the star sizes gives
 \[
- A=\left(\begin{array}{cc|cc|ccc}
- 1&1&0&0&0&0&0\\
- 1&1&0&0&0&0&0\\ \hline
- 0&0&1&1&0&0&0\\
- 0&0&1&1&0&0&0\\ \hline
- 0&0&0&0&1&0&1\\
- 0&0&0&0&0&1&1
- \end{array}\right)
- \qquad
- \per_{\rm inj}(A)=2\cdot2\cdot3=\boxed{12}.
+ \OPT_t(\mathbf{1})=\max_{0\le h\le\lfloor n/2\rfloor}
+        2^h(1+u)^{t-v}(2+u)^v .
 \]
-Each of the first two blocks admits the identity or a swap. In the
-last block, column 7 can be unused, taken by row 5 or taken by row 6.
-Sending both rows to column 7 would violate injectivity.
-
-\begin{center}
-\begin{tabular}{@{}rrrr@{}}
+Indeed, moving a row from a star of size $x$ to one of size $y\le x-2$
+increases their product by $x-y-1$. In particular the following maxima
+hold for six rows.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Pairs \(h\) & Rows sharing the spare & Product & Value\\
-\midrule
-0 & 6 & \(1\cdot7\) & 7\\
-1 & 4 & \(2\cdot5\) & 10\\
-2 & 2 & \(4\cdot3\) & \textbf{12}\\
-3 & 0 & \(8\cdot1\) & 8\\
+Shape & $h=0$ & $h=1$ & $h=2$ & $h=3$ & Maximum\\ \midrule
+$6\times7$ & 7 & 10 & 12 & 8 & \textbf{12}\\
+$6\times8$, $6\times8\times6$ or $6\times7\times7$ &16&18&16&8&\textbf{18}\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{center}
+For $n\ge2t$, divide each candidate by $2^{n/2}$. Each star of size
+$b$ now contributes $(1+b)2^{-b/2}$. Its maximum is $3/2$ at $b=2$,
+and among odd sizes its maximum is $\sqrt2$ at $b=1,3$, by comparing
+successive terms two places apart. Thus for even $n$ we may use $t$ stars of size
+two. For odd $n$ at least one star must be odd, and taking one of
+size one and the others of size two is optimal. Pair all remaining rows.
 
-\caseof{Reproduction}
-Run \file{make check-rectangular} from the repository root. The tests
-use standard Python and exact arithmetic. The file \file{one\_spare.py}
-implements the sorted scan of Corollary~\ref{cor:one}.
-\file{check\_rectangular.py} compares the formula with direct enumeration
-of two-option layouts up to relabeling on the grid
-\(r_i\in\{0,1/4,1/2,3/4,1\}\). It covers 1,291 matrix cases,
-1,260 bundle cases and five one-row boundary checks.
-\file{check\_tensor.py} tests 130 ratio cases across six shapes by
-checking injectivity in each coordinate. These are finite checks.
+\clearpage
+\section{Deciding whether a given value is attainable}\label{sec:hard}
+The input specifies the row data for an $n\times(n+t)$ matrix, $t\ge1$, with
+$r_i=b_i/D$ given by nonnegative integers $b_i\le D$ and one positive
+common denominator $D$. The question concerns the maximum over all
+matrices with these data. Given a rational threshold, membership in NP
+follows from~\eqref{eq:main}. A certificate lists the pairs and the star
+label of each remaining row. Empty stars contribute one, so even for
+binary $t$ we multiply at most $n$ rational factors of polynomial bit length.
 
-\caseof{Scope and provenance}
-Sections 2 and 3 reproduce Sections 5 and 6 of
-\emph{Weighted exact covers and Latin transversals} from a shared source.
-Section 1 collects the needed arguments from that note. See its first
-section for earlier matrix bounds and the accompanying literature update
-for the comparison with row norms. This research draft makes no claim of
-priority or independent peer review.
+\begin{thm}\label{thm:hard}
+When $t$ is part of the input, deciding whether $\OPT_t(r)\ge2$ is
+strongly NP-complete, even when $n=3t$.
+\end{thm}
+\begin{proof}
+Start from \textsc{3-Partition}~\cite{gj} with $t\ge2$, $3t$ positive
+integers $B/4<a_i<B/2$ and $\sum_i a_i=tB$. Put $Q=16t^3B^2$.
+Choose the least nonnegative integer $q$ with $(Q+q)^t\ge2Q^t$ and set
+\[
+ s=q/Q,\qquad r_i=s a_i/B,\qquad D=QB.
+\]
+Since $(1+1/(2t))^t<e^{1/2}<2\le(1+1/t)^t$ and $Q/t$ is integral,
+$1/(2t)<s\le1/t$. The derivative of $(1+x)^t$ is less than $3t$ on
+$[0,1/t]$, so rounding upwards gives
+\begin{equation}\label{eq:gap}
+ 0\le(1+s)^t-2<3t/Q<1/(4t^2B^2).
+\end{equation}
+Since $\sum_i r_i=ts$, the lightest star has factor $S\le1+s\le2$. For any pair $a,b$ of
+ratios we have $Sab<a+b$ since $0<a,b<1$. Merging it into that star
+strictly improves the product. Thus every optimizer uses only stars.
 
-\begingroup
-\small
+Let $x_j$ be the sum of the original integers in star $j$. The product
+is $\prod_j(1+s x_j/B)$ with $\sum_j x_j=tB$. If all $x_j=B$, it reaches
+$(1+s)^t\ge2$, and each star necessarily has three rows. Otherwise,
+bound the product over all unbalanced integer load vectors. Moving one
+unit from a larger load to a smaller load differing by at least two
+strictly increases it. Repeating this step decreases the sum of squared loads until all equal $B$. Immediately before equality the loads are
+$B-1,B+1$ and $t-2$ copies of $B$. Consequently the product is at most
+\[
+ (1+s)^t-(1+s)^{t-2}s^2/B^2<2
+\]
+by~\eqref{eq:gap} and $s>1/(2t)$. The balancing argument bounds the product even if the
+intermediate loads cannot be realized by whole items. Binary search
+finds $q$ using integer powers in polynomial time, and $D$ is polynomial
+in $t,B$. This proves strong hardness with a fixed threshold.
+\end{proof}
+
+\caseof{Fixed $t\ge2$}
+Take a \textsc{Partition} instance~\cite{gj} of at least two positive
+integer weights. Normalize them to sum to one and append $t-2$ ratios of $1/2$. The lightest star has factor at
+most $3/2$, so the same merging argument excludes pairs. The product
+reaches $(3/2)^t$ exactly when all star loads are $1/2$. Each appended
+item fills a star, leaving an equal split of the original items. Conversely,
+for fixed $t$ a pseudo-polynomial algorithm tries each prefix of
+Lemma~\ref{lem:prefix} and tracks attainable integer loads of the first
+$t-1$ stars as each remaining $b_i$ is assigned. The last load follows
+from their total. There are at most $(nD+1)^{t-1}$ states per step.
+The final states give all possible star products, which are multiplied
+by $L_h$ before maximizing.
+
+\clearpage
+\section{Related results and finite checks}
+\caseof{Matrix bounds}
+Row extremization has a classical precedent in Hwang~\cite{hwang}.
+For square matrices, after reduction to two entries per row, a positive
+diagonal allows a block triangular decomposition. Each nontrivial
+fully indecomposable diagonal block contains both entries of its rows.
+The bound of Hwang, Kr\"auter and Michael~\cite[Eq.~(3)]{hkm} then gives
+$1+\prod_{i\in C}r_i$ on such a block $C$. This also leads to the
+$t=0$ matrix formula by the pairing argument. For multidimensional
+diagonal permanents, see Taranenko~\cite{tar}.
+
+Sra's sharp rectangular inequality~\cite[Thm.~5.1]{sra} uses row norms.
+For a $6\times7$ matrix with two unit entries in each row, the norm
+of each row is $\sqrt{2}$ by~\cite[Eq.~(1.4)]{sra}. The resulting bound
+is $8(7!)^{1/7}\approx27.04$. Under the entry cap and prescribed sums,
+the maximum is $12$ by~\eqref{eq:one}. The constraints differ in the two problems.
+
+\caseof{Allocation}
+With the pairs fixed, the star product is the $t$th power of smoothed
+Nash social welfare for identical additive values and unit initial
+utilities~\cite{ks}. The partition reductions in Section~\ref{sec:hard}
+use this familiar balancing principle. The permanent problem requires
+also ruling out pairs and, for threshold two, controlling rounding.
+The common denominator in the algorithm matters for separately encoded
+rational inputs~\cite{woj}.
+
+\caseof{Reproducibility}
+Run the scripts in \file{anc/} with Python 3.8 or later, without
+optimization. On the grid $\{0,1/4,1/2,3/4,1\}$,
+\file{rect\_checks.py} compares 1,824 matching and prefix optima and
+1,320 array optima obtained by enumerating two-position layouts up to
+symmetry. The latter use $2\le n\le4$, $1\le d\le3$ and $t\le2$.
+\file{check\_rectangular.py} also checks sets of size two.
+\file{threshold\_checks.py} tests all 323 admissible input multisets
+for $t=2,3$ and $3\le B\le24$. These checks supplement the proofs.
+
+\smallskip\noindent{\small\color{muted}This note develops Sections 5--6 of the
+\href{https://github.com/ckw1140/pancake/tree/main/cover-extrema}{repository draft
+\emph{Weighted exact covers and Latin transversals}}. The proofs here are self-contained.}
+
+\begingroup\small
 \begin{thebibliography}{9}
-\raggedright
-\bibitem{tar}
-A. A. Taranenko.
-\href{https://arxiv.org/abs/1412.1933}{Upper bounds on the permanent of multidimensional \((0,1)\)-matrices}.
+\setlength{\itemsep}{2pt}
+\bibitem{hwang} S.-G. Hwang.
+\href{https://doi.org/10.1016/0024-3795(90)90055-H}{Maximum permanents on certain classes of nonnegative matrices}.
+\emph{Linear Algebra Appl.} 132 (1990), 103--113.
+\bibitem{hkm} S.-G. Hwang, A. R. Kr\"auter and T. S. Michael.
+\href{https://doi.org/10.1016/S0024-3795(98)10040-X}{An upper bound for the permanent of a nonnegative matrix}.
+\emph{Linear Algebra Appl.} 281 (1998), 259--263.
+\bibitem{tar} A. A. Taranenko.
+\href{https://arxiv.org/abs/1412.1933}{Upper bounds on the permanent of multidimensional $(0,1)$-matrices}.
 arXiv:1412.1933 (2014).
-\bibitem{gj}
-E. D. Demaine, D. Eppstein, A. Hesterberg, H. Ito, A. Lubiw, R. Uehara and Y. Uno.
-\href{https://erikdemaine.org/papers/Thickness_WALCOM2015/paper.pdf}{Folding a paper strip to minimize thickness}.
-WALCOM (2015), p.~7 for 3-PARTITION.
+\bibitem{sra} S. Sra. \href{https://hexagonmath.org/2610.00731v1}{A sharp Br\'egman--Minc bound for permanents}.
+Hexagon 2610.00731v1 (2026).
+\bibitem{ks} N. Kell and K. Sun.
+\href{https://doi.org/10.1609/aaai.v37i5.25708}{Approximations for indivisible concave allocations with applications to Nash welfare maximization}.
+\emph{Proc. AAAI} 37 (2023), 5705--5713.
+\bibitem{gj} M. R. Garey and D. S. Johnson.
+\emph{Computers and Intractability}. W. H. Freeman, 1979.
+Problems SP12 and SP15.
+\bibitem{woj} D. Wojtczak.
+\href{https://arxiv.org/abs/1802.09465}{On strong NP-completeness of rational problems}.
+arXiv:1802.09465 (2018), Theorem 5.
 \end{thebibliography}
 \endgroup
 \end{document}

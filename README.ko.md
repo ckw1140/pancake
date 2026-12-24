@@ -12,15 +12,16 @@
 
 - **여분의 열이 하나일 때** 행의 합을 정렬한 뒤 쌍의 개수를 바꿔 가며 비교하면 $O(n\log n)$번의 비교와 산술 연산으로 최댓값을 구할 수 있습니다.
 - **텐서로 확장하면** 첫 번째 인덱스를 고정한 각 단면의 합만 지정할 때, 여분의 좌표를 여러 축에 어떻게 배분해도 총개수가 같으면 최댓값이 같습니다.
-- **여분의 열 개수 $t$가 입력에 포함될 때** 최댓값이 $2^t$에 도달하는지 묻는 판정 문제는 원고에서 3-PARTITION으로부터 구성한 행렬의 경우에 이미 강한 NP-완전성을 갖습니다.
+- **여분의 열 개수를 $t\ge 2$로 고정하면** 최댓값을 구하는 문제는 NP-난해합니다. 행의 합을 공통분모로 표현해 입력하면 의사다항 시간 알고리즘을 쓸 수 있습니다.
+- **여분의 열 개수 $t$가 입력에 포함되면** 최댓값이 **2 이상**인지 판정하는 문제는 행의 수가 $n=3t$인 행렬로 제한해도 강한 NP-완전 문제입니다.
 
-[네 쪽 발췌본](rectangular-permanents/rectangular-permanents.pdf)은 [가중 정확 덮개 원고 §5–6](cover-extrema/cover-extrema.pdf)과 증명 원문을 공유합니다. [계산기와 검증 방법](rectangular-permanents/README.md#reproduce)도 함께 제공합니다.
+[여섯 쪽 원고](rectangular-permanents/rectangular-permanents.pdf)는 [가중 정확 덮개 원고 5–6절](cover-extrema/cover-extrema.pdf)을 확장한 연구입니다. [Hexagon 공개본 v1](https://hexagonmath.org/2612.07058v1) · [계산기와 검증 방법](rectangular-permanents/README.md#reproduce)
 
 ## 연구 목록
 
 | 연구 | 핵심 질문 | 원고 |
 | --- | --- | --- |
-| [행의 합을 지정한 직사각 행렬의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [발췌본](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
+| [단면의 합을 지정한 직사각 배열의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [국소적 장애에서 얻은 보조정리](transferable-lemmas/README.md) | 가능한 국소적 변경이 모두 막히면 전체 구조에 어떤 제약이 생길까? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
@@ -85,7 +86,7 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 
 ## 검증과 빌드
 
-저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. PDF를 다시 만들 때는 XeLaTeX를 사용합니다.
+저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드하며, 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |

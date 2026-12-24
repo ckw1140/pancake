@@ -1,5 +1,6 @@
 PYTHON ?= python3
 XELATEX ?= xelatex
+PDFLATEX ?= pdflatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build
 PANCAKE_DIR := pancake-sorting
 NOTES_DIR := transferable-lemmas
@@ -41,9 +42,10 @@ check-cover: check-rectangular check-switches
 
 check-rectangular:
 	mkdir -p build
-	@set -e; for test in rectangular tensor; do \
-		printf '== check_%s.py ==\n' "$$test"; \
-		$(PYTHON) -B "rectangular-permanents/check_$$test.py"; \
+	@set -e; for test in check_rectangular check_tensor \
+		anc/check_rectangular anc/rect_checks anc/threshold_checks; do \
+		printf '== %s.py ==\n' "$$test"; \
+		$(PYTHON) -B "rectangular-permanents/$$test.py"; \
 	done > build/rectangular-check.txt
 	diff -u rectangular-permanents/checked.txt build/rectangular-check.txt
 	cat build/rectangular-check.txt
@@ -62,11 +64,11 @@ switches:
 	$(XELATEX) $(TEXFLAGS) -jobname=switch-blocks $(SWITCH_DIR)/main.tex
 	cp build/switch-blocks.pdf $(SWITCH_DIR)/switch-blocks.pdf
 
+# Keep the PDF deposited with Hexagon v1 intact when rebuilding locally.
 rectangular:
 	mkdir -p build
-	$(XELATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
-	$(XELATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
-	cp build/rectangular-permanents.pdf rectangular-permanents/rectangular-permanents.pdf
+	$(PDFLATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
+	$(PDFLATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
 
 cover:
 	mkdir -p build
