@@ -2,21 +2,35 @@ PYTHON ?= python3
 XELATEX ?= xelatex
 TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build
 PANCAKE_DIR := pancake-sorting
+NOTES_DIR := transferable-lemmas
+SWITCH_DIR := $(NOTES_DIR)/switch_blocks
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
-.PHONY: docs paper notes cover cover-update rectangular clean
+.PHONY: check-switch-core check-switches
+.PHONY: docs paper notes cover cover-update rectangular switches clean
 
 check: check-pancake check-notes check-cover check-cover-update
 
 check-pancake: formal finite
 
-check-notes:
+check-notes: check-switch-core
 	mkdir -p build
-	$(PYTHON) transferable-lemmas/check.py > build/notes-check.txt
-	diff -u transferable-lemmas/sample-output.txt build/notes-check.txt
+	$(PYTHON) $(NOTES_DIR)/check.py > build/notes-check.txt
+	diff -u $(NOTES_DIR)/sample-output.txt build/notes-check.txt
 	cat build/notes-check.txt
 
-check-cover: check-rectangular
+check-switch-core:
+	mkdir -p build
+	PYTHONPATH=$(NOTES_DIR) $(PYTHON) -B -m switch_blocks.check > build/switch-blocks-check.txt
+	diff -u $(SWITCH_DIR)/checked.txt build/switch-blocks-check.txt
+	cat build/switch-blocks-check.txt
+
+check-switches: check-switch-core
+	PYTHONPATH=$(NOTES_DIR) $(PYTHON) -B cover-extrema/check_switches.py > build/cover-switches-check.txt
+	diff -u cover-extrema/switches.txt build/cover-switches-check.txt
+	cat build/cover-switches-check.txt
+
+check-cover: check-rectangular check-switches
 	mkdir -p build
 	@set -e; for test in coloring diagonal latin lists; do \
 		printf '== check_%s.py ==\n' "$$test"; \
@@ -42,6 +56,12 @@ check-cover-update:
 
 docs: paper notes cover cover-update rectangular
 
+switches:
+	mkdir -p build
+	$(XELATEX) $(TEXFLAGS) -jobname=switch-blocks $(SWITCH_DIR)/main.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=switch-blocks $(SWITCH_DIR)/main.tex
+	cp build/switch-blocks.pdf $(SWITCH_DIR)/switch-blocks.pdf
+
 rectangular:
 	mkdir -p build
 	$(XELATEX) $(TEXFLAGS) -jobname=rectangular-permanents rectangular-permanents/main.tex
@@ -60,11 +80,11 @@ cover-update:
 	$(XELATEX) $(TEXFLAGS) -jobname=cover-update cover-extrema/addendum/addendum.tex
 	cp build/cover-update.pdf cover-extrema/addendum/cover-update.pdf
 
-notes:
+notes: switches
 	mkdir -p build
-	$(XELATEX) $(TEXFLAGS) -jobname=transferable-lemmas transferable-lemmas/lemmas.tex
-	$(XELATEX) $(TEXFLAGS) -jobname=transferable-lemmas transferable-lemmas/lemmas.tex
-	cp build/transferable-lemmas.pdf transferable-lemmas/transferable-lemmas.pdf
+	$(XELATEX) $(TEXFLAGS) -jobname=transferable-lemmas $(NOTES_DIR)/lemmas.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=transferable-lemmas $(NOTES_DIR)/lemmas.tex
+	cp build/transferable-lemmas.pdf $(NOTES_DIR)/transferable-lemmas.pdf
 
 formal:
 	$(PYTHON) $(PANCAKE_DIR)/formal/check.py

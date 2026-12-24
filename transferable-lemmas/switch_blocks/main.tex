@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Switch blocks in binary exact covers},
+ pdfsubject={Decomposing a fixed menu and bounding a family of menus}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Switch blocks in binary exact covers}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH EXTRACT\quad 24 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Extremal combinatorics}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}[lem]{Corollary}
+% The extract follows the cover numbering. In the notes these are 3.2 and 3.3.
+\renewcommand{\thelem}{2.\arabic{lem}}
+\setcounter{equation}{1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\heading}[1]{\par\medskip\noindent{\sffamily\bfseries\large\color{teal}#1}\par\nobreak\smallskip}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.2pt plus .4pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.065}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH EXTRACT
+\hfill 24 DECEMBER 2026}\par
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\medskip
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Switch blocks in binary exact covers\par}
+\smallskip
+\noindent{\sffamily\color{teal}Companion notes, \S3 (3.2--3.3)
+\quad / \quad Numbering here follows the cover study, \S2}\par\medskip
+\noindent
+Each of \(n\) rows chooses a bundle of \(k_i\ge1\) resources from a
+set of size \(\sum_i k_i\). Success means using every resource exactly
+once. With two options per row, which rows must change together?
+
+For the weighted problem, rows draw independently. Each bundle in row
+\(i\) has probability at most \(m_i\). Relabel rows so that
+\[
+ \tfrac12\le m_1\le\cdots\le m_n\le1,\qquad
+ M=\prod_i m_i,\qquad r_i=(1-m_i)/m_i.
+\]
+\IfFileExists{transferable-lemmas/switch_blocks/lemma.tex}
+  {\def\switchdir{transferable-lemmas/switch_blocks}}
+  {\IfFileExists{switch_blocks/lemma.tex}{\def\switchdir{switch_blocks}}{\def\switchdir{.}}}
+\input{\switchdir/lemma.tex}
+\input{\switchdir/bound.tex}
+
+\clearpage
+\noindent{\sffamily\bfseries\LARGE\color{ink}Finding the blocks in one menu\par}
+\medskip
+\noindent
+Six workers each cover one shift. The first two can trade shifts, and
+the next three can rotate theirs. Worker 5 must stay because nobody
+else can cover \(F\).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Worker & 0 & 1 & 2 & 3 & 4 & 5\\ \midrule
+Reference & A & B & C & D & E & F\\
+Alternative & B & A & D & E & C & E\\ \midrule
+Decision & \multicolumn{2}{c}{\color{teal}\bfseries Trade}
+ & \multicolumn{3}{c}{\color{teal}\bfseries Rotate} & Fixed\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Blocks \(\{0,1\}\) and \(\{2,3,4\}\) give four schedules. Using \(g=2\)
+alone would give an upper bound of eight. For any binary menu with fixed
+rows \(F\) and independent reference probabilities \(p_i\),
+\[
+ \Prob(\text{success})=
+ \prod_{i\in F}p_i\prod_{j=1}^b
+ \left(\prod_{i\in C_j}p_i+\prod_{i\in C_j}(1-p_i)\right).
+\]
+
+\heading{A linear-time algorithm}
+\noindent
+\textbf{Fix forced rows.} Count the potential takers of each resource.
+A row that would release a resource with no taker must stay. Remove its
+proposed gains from the counts and repeat.
+
+\noindent
+\textbf{Link the remaining rows.} Each remaining loss has a taker.
+Equal bundle sizes give equal totals of losses and gains. Thus each
+loss has exactly one taker and each gain replaces a loss. Owner and
+taker must make the same decision. Their links give exactly the blocks.
+
+Directing links from taker to owner balances each vertex, so each
+component is strongly connected. With hash tables, pruning and traversal
+take expected linear time in the number of resource occurrences.
+
+\heading{Changing the bound for a family of menus}
+\noindent
+For addition modulo 109, each row \(x\) keeps the diagonal and one
+other column \(f(x)\). A transversal covers every column and symbol
+once. On switched rows, \(f(x)\) and \((x+f(x))/2\) must both permute
+those rows. Each switched row is thus the midpoint of two distinct
+switched rows. The addendum applies
+\href{https://doi.org/10.1016/j.tcs.2012.06.016}{Nedev's Corollary 9 on balanced sets}
+to raise the lower bound from eight to nine.
+\[
+ g=8:\quad 2^{\lfloor109/8\rfloor}=8{,}192
+ \qquad\qquad
+ g=9:\quad 2^{\lfloor109/9\rfloor}=\boxed{4{,}096}
+\]
+Take \(f(0)=1\) and \(f(x)=16x\) elsewhere. The multiplier 16 has
+order nine, and \((1+16)/2=63=16^3\) modulo 109. Both maps preserve
+each of the twelve nonzero orbits. Row zero must stay, so the twelve
+independent switches attain the new bound.
+
+\heading{Where independence can fail}
+\noindent
+If two workers can each take the same spare shift, either can move
+alone but they cannot both move. Allowing one unused shift gives
+three schedules. See Sections 5--6 of the cover study.
+
+\medskip\noindent{\color{teal}\rule{\linewidth}{.7pt}}\par
+\noindent{\small\color{muted}Research draft. Run \texttt{make check-switches}
+at the repository root for the finite checks.}
+\end{document}

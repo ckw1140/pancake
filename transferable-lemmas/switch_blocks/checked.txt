@@ -1,0 +1,11 @@
+sizes=(1, 1)  menus=1  direct enumeration passed
+sizes=(1, 1, 1)  menus=8  direct enumeration passed
+sizes=(1, 1, 1, 1)  menus=81  direct enumeration passed
+sizes=(1, 1, 1, 1, 1)  menus=1024  direct enumeration passed
+sizes=(1, 1, 2)  menus=45  direct enumeration passed
+sizes=(1, 2, 3)  menus=1330  direct enumeration passed
+sizes=(2, 2, 2)  menus=2744  direct enumeration passed
+Sorted caps, zero ratios and block limits verified
+Sections 3-4  linked exchanges=2 covers  machines and slots=507/3125
+Fixed rows, spare resource and invalid inputs verified
+n=4096  chain, cycle and 2048 independent exchanges verified

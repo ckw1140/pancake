@@ -76,21 +76,9 @@ Putting masses \(m_i,1-m_i\) on two distinct best options therefore
 suffices for the maximum. First suppose there are exactly
 \(\sum_i k_i\) resources. Success means a partition.
 
-\begin{lem}[Independent switches]\label{lem:switch}
-With two options per row, every change from a reference partition that
-still gives a partition is a union of disjoint switchable groups of
-rows. Each group has at least two rows and can switch independently.
-\end{lem}
-\begin{proof}
-For each row, match its lost resources bijectively to its gained
-resources by arcs marked with that row. Each vertex has outdegree at
-most one. A successful change selects all arcs of the changed rows
-and balances indegree and outdegree at every vertex. Hence the selected
-arcs form disjoint cycles. Merge arcs with a common mark or on the same
-cycle, transitively. A class containing a noncyclic arc is fixed. Each
-remaining class can switch as a whole. No cycle uses only one mark,
-since a row's lost and gained resources are disjoint.
-\end{proof}
+\IfFileExists{transferable-lemmas/switch_blocks/lemma.tex}
+  {\input{transferable-lemmas/switch_blocks/lemma.tex}}
+  {\input{../transferable-lemmas/switch_blocks/lemma.tex}}
 
 \begin{cor}[Adjacent pairs]\label{cor:min}
 The maximum partition probability over unrestricted menus is

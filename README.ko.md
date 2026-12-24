@@ -24,9 +24,37 @@
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [국소적 장애에서 얻은 보조정리](transferable-lemmas/README.md) | 가능한 국소적 변경이 모두 막히면 전체 구조에 어떤 제약이 생길까? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
+| ↳ [3절 · 전환 블록 엔진](#전환-블록-엔진) | 자원을 한 번씩 쓰려면 누가 함께 바꿔야 할까? | [발췌본](transferable-lemmas/switch_blocks/switch-blocks.pdf) · [Python](transferable-lemmas/switch_blocks/engine.py) · [TeX](transferable-lemmas/switch_blocks/main.tex) |
 | [팬케이크 정렬](pancake-sorting/README.md) | 앞에서부터 몇 장씩 뒤집어 정렬할 때, 최악의 경우에 대한 점근적 상한의 계수 $4/3$을 일정한 양만큼 낮출 수 있을까? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
 원고와 발췌본, 부록은 모두 연구 초안입니다. 팬케이크 정렬의 상한에 관한 증명은 독립적인 검토가 남아 있습니다. 보조정리와 후속 연구는 각각 가정을 따로 명시하며, 팬케이크 정렬의 상한이 성립한다고 가정하지 않습니다.
+
+## 전환 블록 엔진
+
+[보조정리 노트 3절](transferable-lemmas/README.md#switch-blocks-in-section-3)에서 전환 블록의 구조와 상한을 다룹니다. [가중 정확 덮개 원고](cover-extrema/README.md)와 [두 쪽 발췌본](transferable-lemmas/switch_blocks/switch-blocks.pdf)은 같은 증명을 보조정리 2.1과 따름정리 2.2로 싣습니다.
+
+**[보조정리 3.2](transferable-lemmas/switch_blocks/lemma.tex)는 주어진 배치에서 함께 바꿔야 할 사람을 찾습니다.** 기본 배치에서 모든 자원을 정확히 한 번씩 쓰고, 각자 기본안과 크기가 같은 대체안이 하나씩 있다고 합시다. 함께 바꿔야 하는 최소 묶음은 유일합니다. 묶음이 $b$개이면 가능한 배치는 정확히 $2^b$개입니다.
+
+예를 들어 여섯 명에게 근무 시간대 A–F를 하나씩 배정합니다. 다음 코드는 `transferable-lemmas/` 폴더에서 실행합니다.
+
+```python
+from switch_blocks import decompose
+
+plan = decompose([
+    ({"A"}, {"B"}), ({"B"}, {"A"}),
+    ({"C"}, {"D"}), ({"D"}, {"E"}), ({"E"}, {"C"}),
+    ({"F"}, {"E"}),
+], resources="ABCDEF")
+
+print([sorted(block) for block in plan.blocks])  # [[0, 1], [2, 3, 4]]
+print(sorted(plan.fixed), plan.count)            # [5] 4
+```
+
+0·1번은 근무를 맞바꾸고, 2·3·4번은 순환해서 바꿀 수 있습니다. 5번이 옮기면 F가 비므로 5번은 고정입니다. 두 묶음 중 어느 쪽을 바꿀지 독립적으로 정하면 원래 배치를 포함해 근무표가 네 개 나옵니다.
+
+**[따름정리 3.3](transferable-lemmas/switch_blocks/bound.tex)은 여러 배치에 공통으로 적용할 상한을 줍니다.** 한 번에 적어도 $g$명이 바뀌어야 한다면 `count_bound(n, g)`로 상한을 계산합니다. 독립적인 묶음 수가 $b_0$개 이하라는 제약도 있으면 `count_bound(n, g, b0)`를 씁니다. 예를 들어 6차 라틴 정사각형에서는 $g=3$만 쓰면 상한이 4개지만, 두 묶음이 공존할 수 없으므로 $b_0=1$을 넣어 2개로 좁힙니다. [사용법과 검증 예제](transferable-lemmas/switch_blocks/README.md)에는 확률 계산, 덧셈표와 간선 색칠의 적용 방법도 있습니다.
+
+같은 조건을 만족하면 장애 시 대체 배치, 시험 시간표, 함께 배포하거나 되돌릴 변경 묶음에도 적용할 수 있습니다. 여분이 하나만 있어도 독립성이 깨질 수 있습니다. 예를 들어 두 사람이 같은 빈 시간대를 대체안으로 갖는다면, 한 명씩은 옮길 수 있지만 동시에 옮길 수는 없습니다. 원래 배치까지 가능한 근무표는 세 개입니다.
 
 ## 한 문제에서 다음 문제로
 
@@ -63,8 +91,9 @@
 | --- | --- | --- | --- |
 | 직사각 행렬의 퍼머넌트 | `make check-rectangular` | `make rectangular` | [계산기](rectangular-permanents/one_spare.py) · [기대 출력](rectangular-permanents/checked.txt) |
 | 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |
-| 보조정리 | `make check-notes` | `make notes` | [기대 출력](transferable-lemmas/sample-output.txt) |
-| 가중 정확 덮개 | `make check-cover` | `make cover` | [퍼머넌트 검사를 포함한 6개 검사](cover-extrema/README.md#reproduce) |
+| 보조정리 | `make check-notes` | `make notes` | [기존 검사](transferable-lemmas/sample-output.txt) · [전환 블록 검사](transferable-lemmas/switch_blocks/checked.txt) |
+| ↳ 3절 · 전환 블록 엔진 | `make check-switches` | `make switches` | [직접 열거](transferable-lemmas/switch_blocks/check.py) · [응용 검증](cover-extrema/check_switches.py) · [응용 기대 출력](cover-extrema/switches.txt) |
+| 가중 정확 덮개 | `make check-cover` | `make cover` | [전환 블록과 퍼머넌트 검사를 포함한 전체 검사](cover-extrema/README.md#reproduce) |
 | 가중 정확 덮개 부록 | `make check-cover-update` | `make cover-update` | [기대 출력](cover-extrema/addendum/results.txt) |
 | **전체** | **`make check`** | **`make docs`** | [설치 안내](README.md#reproduce-the-computations) |
 

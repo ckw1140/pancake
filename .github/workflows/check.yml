@@ -30,11 +30,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
           kpsewhich pzdr.tfm
-      - name: Rebuild the manuscripts, extract and addendum
+      - name: Rebuild the manuscripts, extracts and addendum
         run: make docs
       - name: Check references, glyphs and layout in every final log
         run: |
-          for name in pancake-bound transferable-lemmas cover-extrema cover-update rectangular-permanents; do
+          for name in pancake-bound transferable-lemmas cover-extrema cover-update rectangular-permanents switch-blocks; do
             log="build/$name.log"
             test -s "$log"
             if grep -H -E 'undefined references|undefined citations|Missing character|Overfull' "$log"; then

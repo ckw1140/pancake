@@ -24,6 +24,7 @@ The [four-page extract](rectangular-permanents/rectangular-permanents.pdf) share
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
+| ↳ [§3 · Switch blocks in binary exact covers](transferable-lemmas/switch_blocks/README.md) | Which rows must change together, and how many assignments survive? | [Extract](transferable-lemmas/switch_blocks/switch-blocks.pdf) · [Python](transferable-lemmas/switch_blocks/engine.py) · [TeX](transferable-lemmas/switch_blocks/main.tex) |
 | [Pancake sorting](pancake-sorting/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
 
 These manuscripts are research drafts. The proposed pancake bound remains open to independent review. The companion notes, cover study, extract and addendum give their own hypotheses and arguments, independently of that bound.
@@ -31,8 +32,8 @@ These manuscripts are research drafts. The proposed pancake bound remains open t
 ## How the ideas connect
 
 1. **Pancake sorting, §7.** Three local changes each exclude at most one of three phases. To rule out every choice, the exclusions must concern one line and cover three distinct phases.
-2. **Transferable lemmas, §§1–4.** The notes ask how often independent choices can meet a constraint when fixing all but one choice leaves at most one completion. For exact covers, a stronger description emerges. With two options per agent, some groups of agents can switch together, independently of the other groups.
-3. **Cover extrema, §§2–3.** A cell in a Latin square supplies two resources, its column and its symbol. A switch between transversals must change at least three rows. Section 3 uses that restriction to count the transversals that survive.
+2. **[Transferable lemmas, §§1–4](transferable-lemmas/README.md#switch-blocks-in-section-3).** With two options per row in an exact cover, Lemma 3.2 identifies the groups that must switch together. Corollary 3.3 turns a minimum change size into count and probability bounds. Section 4 applies the result to multidimensional permanents.
+3. **[Cover extrema, §§2–3](cover-extrema/README.md#from-exact-covers-to-transversals).** The same proofs appear as Lemma 2.1 and Corollary 2.2. A cell in a Latin square supplies its column and its symbol. A switch between transversals must change at least three rows, giving an upper bound across menus.
 4. **[Rectangular permanents, §§5–6 of the cover study](rectangular-permanents/README.md).** If resources may go unused, switches can also follow paths ending at spare resources. Each spare allows a group of rows to share a new option.
 
 For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
@@ -48,7 +49,8 @@ Run these commands from the repository root. The Python scripts use the standard
 | Rectangular permanents | `make check-rectangular` | [Optimizer](rectangular-permanents/one_spare.py) · [Expected output](rectangular-permanents/checked.txt) | `make rectangular` |
 | Pancake sorting | `make check-pancake` | [Verification guide](pancake-sorting/VERIFICATION.md) · [134 exceptional families](pancake-sorting/verification/exceptions.tsv) | `make paper` |
 | Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |
-| Cover extrema | `make check-cover` | [All six tests](cover-extrema/README.md#reproduce), including rectangular permanents | `make cover` |
+| ↳ §3 · Switch blocks | `make check-switches` | [Enumeration](transferable-lemmas/switch_blocks/check.py) · [Applications](cover-extrema/check_switches.py) · [Expected outputs](transferable-lemmas/switch_blocks/README.md#reproduce) | `make switches` |
+| Cover extrema | `make check-cover` | [All tests](cover-extrema/README.md#reproduce), including switch blocks and rectangular permanents | `make cover` |
 | Cover addendum | `make check-cover-update` | [Balanced sets and constructions](cover-extrema/addendum/README.md#reproduce) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |
 | **All studies** | **`make check`** | [Workflow](.github/workflows/check.yml) | **`make docs`** |
 

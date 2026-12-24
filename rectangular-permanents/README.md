@@ -6,7 +6,7 @@
 
 How much can one extra column change the largest permanent of a matrix? With six rows, every row sum equal to two and entries between zero and one, the maximum rises from **8** on a square matrix to **12** with seven columns.
 
-This directory develops [Weighted exact covers and Latin transversals, §§5–6](../cover-extrema/cover-extrema.pdf) as a separate research topic. The two sections share a single [TeX source](sections.tex) with the full note. The extract adds the definitions and proof ingredients needed to read them independently. The results remain drafts, with no claim of priority or peer review.
+This directory develops [Weighted exact covers and Latin transversals, §§5–6](../cover-extrema/cover-extrema.pdf) as a separate research topic. The two sections share a single [TeX source](sections.tex) with the full note. Section 1 of the extract also uses the shared [independent switches lemma](../transferable-lemmas/switch_blocks/lemma.tex) for exact covers before allowing any spares. The results remain drafts, with no claim of priority or peer review.
 
 ## What is optimized?
 

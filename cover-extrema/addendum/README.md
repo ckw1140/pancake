@@ -31,6 +31,8 @@ For primes through 19 the script also tests every nonempty subset directly. At 1
 
 **Constructions.** The addendum script separately checks the seven subgroup examples in dimension one. It enumerates every row subset for the specified order-13 menu and every block subset for orders 29, 109 and 127, including variants that change row zero. It also exhausts the binary choices for four six-vertex graph constructions and evaluates the four candidates for the rectangular example. The general upper bounds rely on the proofs in the addendum.
 
+Run `make check-switches` to [recover the blocks](../check_switches.py) directly from the binary menus of all seven multiplier examples and the four graphs. The [switch module](../../transferable-lemmas/switch_blocks/README.md) takes no proposed grouping as input.
+
 To rebuild the PDF, run the following command twice in a TeX Live installation with XeLaTeX and the standard font, math and layout packages.
 
 ```sh

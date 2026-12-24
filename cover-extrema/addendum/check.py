@@ -4,6 +4,10 @@ from math import factorial, isqrt
 from itertools import combinations, product
 
 
+MULTIPLIERS = [(13, 4), (29, 16), (109, 16), (127, 37),
+               (397, 31), (1613, 126), (2003, 22)]
+
+
 def balanced_bound(p):
     """Nedev's lower bound, evaluated with integer arithmetic."""
     g = 3
@@ -116,13 +120,17 @@ def check_multiplier(p, a):
         print(f"  checked all {count} block subsets and their row-zero variants")
 
 
-def check_edges(D):
+def six_vertex_edges(D):
     # One-factorization of K6 on the labels 0,...,4 and infinity (=5).
     factors = [[(5,j), ((j+1)%5,(j-1)%5), ((j+2)%5,(j-2)%5)]
                for j in range(5)]
     assert len({tuple(sorted(e)) for F in factors for e in F}) == 15
-    edges = [(u,v,j,j^1 if (j^1)<D else 0)
-             for j in range(D) for u,v in factors[j]]
+    return [(u, v, j, j^1 if (j^1) < D else 0)
+            for j in range(D) for u, v in factors[j]]
+
+
+def check_edges(D):
+    edges = six_vertex_edges(D)
     assert all(a != b for _,_,a,b in edges)
     wins = []
     for mask in range(1 << len(edges)):
@@ -152,7 +160,7 @@ if __name__ == '__main__':
     print("Minimum balanced sets for every odd prime through 127")
     check_balanced_sets()
     print("Constructions for seven primes")
-    for data in [(13,4), (29,16), (109,16), (127,37), (397,31), (1613,126), (2003,22)]:
+    for data in MULTIPLIERS:
         check_multiplier(*data)
     for degree in range(2,6):
         check_edges(degree)

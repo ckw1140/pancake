@@ -21,7 +21,9 @@ Page 3 also compares the one-spare formula in §6 with a bound based on row norm
 
 ## From exact covers to transversals
 
-Sections 3–4 of [From local obstructions to exact structure](../transferable-lemmas/README.md) give a probability bound for exact covers. Here each cell covers a column and a symbol. Lemma 2.1 identifies the disjoint groups of rows that can switch independently from a reference cover. Corollary 2.2 keeps track of how many rows each switch must change. Neither argument assumes the [pancake sorting conjecture](../pancake-sorting/README.md).
+Section 2 shares its proofs with [Section 3 of the companion notes](../transferable-lemmas/README.md#switch-blocks-in-section-3). [Lemma 2.1](../transferable-lemmas/switch_blocks/lemma.tex) identifies the disjoint groups of rows that can switch independently from a reference cover. [Corollary 2.2](../transferable-lemmas/switch_blocks/bound.tex) uses a lower bound on how many rows each switch must change. These are Lemma 3.2 and Corollary 3.3 in the notes. Neither argument assumes the [pancake sorting conjecture](../pancake-sorting/README.md).
+
+The [two-page extract](../transferable-lemmas/switch_blocks/switch-blocks.pdf) uses the same proofs. The [Python module](../transferable-lemmas/switch_blocks/README.md) computes the exact blocks and probability for one menu and evaluates the count and probability bounds for a family of menus.
 
 Consider the order-three example from [the Latin square test](check_latin.py). The **bold** entries are the two allowed cells in each row.
 
@@ -57,9 +59,9 @@ The graph question in [Dai, Divoux and Kelly, p. 4](https://doi.org/10.37236/143
 
 ## Reproduce
 
-From the repository root, `make check-cover` runs all six scripts. Four use the [cover results](checked.txt). The other two run via `make check-rectangular` and use the [matrix and tensor results](../rectangular-permanents/checked.txt). Use Python 3.10 or later with assertions enabled.
+From the repository root, `make check-cover` runs the six scripts below and `make check-switches`. Four scripts use the [cover results](checked.txt). The matrix and tensor scripts run via `make check-rectangular` and use the [rectangular results](../rectangular-permanents/checked.txt). The [switch checks](../transferable-lemmas/switch_blocks/README.md#reproduce) compare the engine with direct enumeration and [apply it to the existing witnesses](check_switches.py). Use Python 3.10 or later with assertions enabled.
 
-Run `make cover` for the main PDF and `make rectangular` for the extract. Keep the two study directories side by side so the main PDF can include the shared source for §§5–6.
+Run `make cover` for the main PDF, `make switches` for the §2 extract and `make rectangular` for the §§5–6 extract. Keep `cover-extrema/`, `transferable-lemmas/` and `rectangular-permanents/` side by side for the shared TeX sources.
 
 For the [addendum](addendum/README.md#reproduce), use `make check-cover-update` and `make cover-update`. Its [expected output](addendum/results.txt) is archived separately.
 

@@ -107,56 +107,12 @@ and give matching constructions.
 
 \pg{How the minimum number of changes enters}
 {Keep the switchable sets until the constraints of the application have been used.}
-Menus may be restricted to any specified collection of at least two
-distinct bundles per agent. With all other laws fixed, the success
-probability is linear in one law. Moving its mass to the two best options
-with weights \(m_i,1-m_i\) cannot decrease the objective. Applying this
-once to each row gives an optimum of that form.
-
-\begin{lem}[Independent switches]\label{lem:switch}
-Given two distinct options per row and a reference partition, the
-successful sets of changed rows are exactly the unions of some fixed
-pairwise disjoint sets \(C_1,\ldots,C_b\), each of size at least two.
-In particular the number of partitions is \(2^b\).
-\end{lem}
-\begin{proof}
-Write \(A_i\) for the reference bundle and \(B_i\) for its alternative.
-For each row, match the elements of \(A_i\setminus B_i\) bijectively
-to those of \(B_i\setminus A_i\) by directed arcs marked \(i\).
-Each resource has outdegree at most one. A switch selects all arcs with
-the corresponding marks. To preserve all occupancies the selected
-arcs must have equal indegree and outdegree at every vertex. They must
-therefore form a union of directed cycles. Such cycles are disjoint.
-
-Identify arcs if they share a mark or lie on the same directed cycle,
-taking transitive closure. Any class containing a noncyclic arc is
-forced off. All other classes can be chosen independently. Their mark
-sets are the \(C_j\). No cycle has just one mark because a row's removed
-and added sets are disjoint.
-\end{proof}
-
-\begin{cor}[Minimum change bound]\label{cor:min}
-If each switch requires at least \(g\) rows and there are at most \(b_0\)
-switchable sets, put \(a=\min(b_0,\lfloor n/g\rfloor)\). Then
-\begin{equation}\label{eq:g}
-   \Prob(\text{success})\le
-   M\prod_{j=1}^{a}\left(1+\prod_{i=(j-1)g+1}^{jg}r_i\right).
-\end{equation}
-For general laws, these hypotheses must hold for the reduced menus.
-\end{cor}
-\begin{proof}
-If there is no partition the assertion is immediate. Divide by \(M\).
-Each fixed row contributes at most one. On \(C\), the two normalized
-weights \(u,v\) lie in \([0,1]\) and satisfy \(uv=\prod_{i\in C}r_i\).
-Thus \(u+v\le1+uv\). Retain \(g\) factors per set, add further groups
-up to \(a\), and use the largest \(ag\) ratios. These operations only
-increase the bound weakly. Order groups by decreasing product. If an
-earlier group contains \(x<y\) in a later one, write their products as
-\(Ax\ge By\). Then \(A\ge B\), and exchanging \(x,y\) gains
-\((A-B)(y-x)\). For positive ratios choose a maximizing grouping with
-lexicographically largest ordered products. Any inversion would
-increase that vector or the objective. Zero ratios follow by continuity.
-\end{proof}
+% Lemma 3.2 and Corollary 3.3 of the companion notes.
+\IfFileExists{transferable-lemmas/switch_blocks/lemma.tex}
+  {\def\switchdir{transferable-lemmas/switch_blocks}}
+  {\def\switchdir{../transferable-lemmas/switch_blocks}}
+\input{\switchdir/lemma.tex}
+\input{\switchdir/bound.tex}
 Taking \(g=2\) gives \eqref{eq:pair}. For equality exchange one designated
 resource within each adjacent pair. An odd leftover row may instead
 take a resource from the first pair, leaving its own resource uncovered
@@ -450,9 +406,10 @@ already construct independent triple choices for cyclic orders
 \cite{cdd} and proves the vector-space version it needs.
 
 \caseof{Finite checks}
-Run \file{make check-cover} at the repository root. The rectangular
-and tensor tests are in \file{rectangular-permanents/}. All six scripts
-use standard Python. The proofs do not depend on these checks.
+Run \file{make check-cover} at the repository root. In addition to the
+six tests below, \file{make check-switches} compares the block algorithm
+with direct enumeration and checks the constructions in Sections 3, 4
+and 7 and the addendum. The proofs do not depend on these checks.
 \begin{center}\small
 \begin{tabular}{@{}P{.34\linewidth}P{.60\linewidth}@{}}
 \toprule

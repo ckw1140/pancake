@@ -1,0 +1,4 @@
+Latin orders 3-15 agree on blocks, counts and unequal caps
+p=109  g=8 bound=8192  g=9 bound=4096  blocks=12  attained=4096
+All seven multiplier menus attain the balanced-set bound
+Edge colorings at v=8, D=3 and v=6, D=2-5 verified  six-vertex counts=[2, 2, 4, 4]

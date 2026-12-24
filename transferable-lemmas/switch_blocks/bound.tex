@@ -1,0 +1,33 @@
+% Requires independent rows, sorted caps m_i, ratios r_i and M.
+\providecommand{\switchboundtag}{}
+For the probability bound, allow any menu of at least two distinct
+bundles per row. With all other laws fixed, success probability is linear
+in one law. Moving its mass to the two best options with weights
+\(m_i,1-m_i\) cannot decrease the objective. Applying this once per row
+gives a binary optimum.
+
+\begin{cor}[Minimum change bound]\label{cor:min}
+If each nonempty switch requires at least \(g\ge2\) rows and there are
+at most \(b_0\) blocks, put \(a=\min(b_0,\lfloor n/g\rfloor)\).
+Binary menus admit at most \(2^a\) partitions. For independent draws,
+\begin{equation}\switchboundtag\label{eq:g}
+   \Prob(\text{success})\le
+   M\prod_{j=1}^{a}\left(1+\prod_{i=(j-1)g+1}^{jg}r_i\right).
+\end{equation}
+For general laws, these hypotheses must hold for the reduced menus.
+\end{cor}
+\begin{proof}
+If there is no partition the assertion is immediate. Otherwise
+Lemma~\ref{lem:switch} gives \(b\le a\) by disjointness. Divide the
+probability by \(M\). Each fixed row contributes at most one.
+On \(C\), the two normalized weights \(u,v\) lie in \([0,1]\) and
+satisfy \(uv=\prod_{i\in C}r_i\). Thus \(u+v\le1+uv\). Retain \(g\)
+factors per block, add further groups up to \(a\), and use the largest
+\(ag\) ratios. These operations only increase the bound weakly.
+For positive ratios, order the groups of a maximizing arrangement by
+decreasing product. If \(x\) in an earlier group is smaller than \(y\)
+in a later one, write their products as \(Ax\ge By\). Then \(A>B\),
+so exchanging \(x,y\) increases the product of the two factors by
+\((A-B)(y-x)>0\), a contradiction. Thus consecutive groups suffice.
+Zero ratios follow by continuity.
+\end{proof}

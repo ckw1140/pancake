@@ -1,0 +1,18 @@
+% Shared by the companion notes, the cover study and both extracts.
+\begin{lem}[Independent switches]\label{lem:switch}
+Let the \(A_i\) partition the resources. Row \(i\) has one alternative
+\(B_i\ne A_i\) of the same size. The minimal nonempty changes preserving
+a partition are disjoint blocks \(C_1,\ldots,C_b\) of at least two rows
+each. Their \(2^b\) unions are exactly the successful changes.
+\end{lem}
+\begin{proof}
+Match \(A_i\setminus B_i\) bijectively to \(B_i\setminus A_i\) by arcs
+marked \(i\). Each resource has outdegree at most one. Changing rows
+selects all arcs with those marks. Success means balance at every
+vertex, equivalently a union of disjoint directed cycles.
+Merge arcs sharing a mark or lying on the same cycle, transitively.
+Classes containing a noncyclic arc are forced off. Each remaining class
+switches as a whole, independently of the others. Its marks give
+precisely one minimal change, so the blocks are unique. No cycle has
+just one mark since a row's losses and gains are disjoint.
+\end{proof}
