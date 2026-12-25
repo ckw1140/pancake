@@ -70,6 +70,7 @@ assert probability_bound([Fraction(1, 2)] * 6, g=3, b0=1) == Fraction(1, 32)
 | --- | --- | --- |
 | [Latin square, §3](../../cover-extrema/README.md#from-exact-covers-to-transversals) | A row chooses one column and one symbol | $g=3$ in general. Order five needs four changes. Order six allows at most one block. |
 | [Addition modulo 109](../../cover-extrema/addendum/README.md#what-changes) | Row $x$ chooses column $y$ and symbol $x+y$ | With the diagonal retained, the balanced-set bound gives $g=9$. |
+| [Addition modulo 73](../../cover-extrema/diagonal-packing/README.md) | Same resources with the diagonal retained | $g=8$ permits nine blocks by size. Packing gives $b_0=8$, so `count_bound(73, 8, 8)` is 256. |
 | [Regular edge coloring, §7](../../cover-extrema/README.md#what-to-read) | Edge $uv$ in color $c$ uses $(u,c)$ and $(v,c)$ | Alternating cycles give $g=4$. The six-vertex cases have $g=6$. |
 
 **Attainment needs a construction.** For addition modulo 109, take column $x$ as the reference and $16x$ as the alternative, using column 1 instead at zero. The [application checks](../../cover-extrema/check_switches.py) find twelve nine-row blocks and fixed row zero. This realizes all $2^{12}=4{,}096$ choices. The [addendum](../../cover-extrema/addendum/cover-update.pdf) supplies the lower bound on switch size for every permitted menu.

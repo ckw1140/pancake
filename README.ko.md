@@ -24,6 +24,7 @@
 | [단면의 합을 지정한 직사각 배열의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
+| [덧셈표의 대각선 전환 블록 배치](#덧셈표에서-전환-블록을-동시에-몇-개까지-놓을-수-있을까) | 최소 전환 크기를 알아도 기존 상한에 도달할 수 없는 차수가 있을까? | [PDF](cover-extrema/diagonal-packing/diagonal-packing.pdf) · [TeX](cover-extrema/diagonal-packing/packing.tex) |
 | [국소적 장애에서 얻은 보조정리](transferable-lemmas/README.md) | 가능한 국소적 변경이 모두 막히면 전체 구조에 어떤 제약이 생길까? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
 | ↳ [3절 · 전환 블록 엔진](#전환-블록-엔진) | 자원을 한 번씩 쓰려면 누가 함께 바꿔야 할까? | [발췌본](transferable-lemmas/switch_blocks/switch-blocks.pdf) · [Python](transferable-lemmas/switch_blocks/engine.py) · [TeX](transferable-lemmas/switch_blocks/main.tex) |
 | [팬케이크 정렬](pancake-sorting/README.md) | 앞에서부터 몇 장씩 뒤집어 정렬할 때, 최악의 경우에 대한 점근적 상한의 계수 $4/3$을 일정한 양만큼 낮출 수 있을까? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
@@ -84,6 +85,24 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 
 [부록의 검증 결과](cover-extrema/addendum/results.txt)에는 127 이하의 모든 홀수 소수에 대한 균형집합의 최소 크기와 예시가 있습니다. 19 이하에서는 공집합을 제외한 모든 부분집합을 직접 조사해 교차 검증했습니다.
 
+### 덧셈표에서 전환 블록을 동시에 몇 개까지 놓을 수 있을까?
+
+[후속 원고](cover-extrema/diagonal-packing/README.md)는 각 행에 대각선과 다른 한 칸을 남길 때 **127 이하의 홀수 소수 30개 모두**에서 횡단선 수와 가중 성공 확률의 최댓값을 구합니다. 아래 다섯 차수에서 부록 명제 2.1의 일반 상한이 낮아집니다.
+
+| 차수 | 47 | 73 | 79 | 83 | 89 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 부록의 일반 상한 | 64 | 512 | 512 | 1,024 | 2,048 |
+| 부록에서 계산한 최소 크기를 적용한 상한 | 32 | 512 | 256 | 512 | 512 |
+| **정확한 최댓값** | **32** | **256** | **256** | **512** | **512** |
+
+**73차**에서는 전환 한 번에 적어도 8행이 필요합니다. 아홉 블록이 들어가려면 그중 여덟 블록이 정확히 8행씩이어야 합니다. 좌표를 바꿔 첫 블록을 고정하고 가능한 배치 24,430개를 모두 검사했습니다. 남은 9행에서 추가로 전환할 수 있는 경우는 없었습니다. 실제로 여덟 블록을 독립적으로 바꿀 수 있는 [배치](cover-extrema/diagonal-packing/cycles.txt)가 있으므로 최댓값은 256개입니다.
+
+**37차**에서는 횡단선 수가 32개로 유지됩니다. 다섯 블록을 모두 7행씩 만들 수 없어, 대각선을 선택할 확률이 1/2보다 크고 1보다 작을 때는 성공 확률의 상한이 낮아집니다. 최적 블록 크기는 7, 7, 7, 7, 8입니다.
+
+[원고 4쪽](cover-extrema/diagonal-packing/diagonal-packing.pdf#page=4)은 소수 13개에 대해 모든 양의 차원에서 최댓값을 구합니다. 이 중 7개는 기존 본문과 부록에서 다뤘습니다. 이번에는 직선에서 한 점을 남기는 구성으로 19와 41을, 두 점을 남기는 구성으로 7, 23, 83, 101을 추가했습니다.
+
+[Nedev와 Quas(2008) 6절](https://web.uvic.ca/~aquas/papers/paper31.pdf#page=7)은 650 이하 소수의 최소 균형 집합 크기를 이미 보고했습니다. 위 다섯 차수 중 47, 79, 83, 89에서는 이 값을 대입하면 상한이 낮아지고, 이번 배치로 그 상한에 도달함을 보였습니다. 73에서는 최소 크기를 알아도 상한이 512로 남아 별도의 배치 검사가 필요했습니다. [문헌 대조표](cover-extrema/diagonal-packing/literature.md)에 선행 결과와 이번 연구의 범위를 구분했습니다. 독립적인 검토가 남아 있는 연구 초안입니다.
+
 ## 검증과 빌드
 
 저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드하며, 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
@@ -96,6 +115,7 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 | ↳ 3절 · 전환 블록 엔진 | `make check-switches` | `make switches` | [직접 열거](transferable-lemmas/switch_blocks/check.py) · [응용 검증](cover-extrema/check_switches.py) · [응용 기대 출력](cover-extrema/switches.txt) |
 | 가중 정확 덮개 | `make check-cover` | `make cover` | [전환 블록과 퍼머넌트 검사를 포함한 전체 검사](cover-extrema/README.md#reproduce) |
 | 가중 정확 덮개 부록 | `make check-cover-update` | `make cover-update` | [기대 출력](cover-extrema/addendum/results.txt) |
+| 덧셈표의 대각선 전환 블록 배치 | `make check-packing` | `make packing` | [배치 검증](cover-extrema/diagonal-packing/check.py) · [고차원 구성](cover-extrema/diagonal-packing/lift.py) · [기대 출력](cover-extrema/diagonal-packing/checked.txt) |
 | **전체** | **`make check`** | **`make docs`** | [설치 안내](README.md#reproduce-the-computations) |
 
 검증 코드는 유한한 사례와 일부 논리적 함의를 확인합니다. 각 원고의 일반적인 결론에는 본문의 수학적 논증이 필요합니다.

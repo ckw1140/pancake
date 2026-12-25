@@ -77,12 +77,12 @@ Tang and Zhao \cite[Thm.~1.1]{tang} count partial transversals of size
 weighted optimization in Theorem 3.1 of the note.
 
 \caseof{Section 4. Additive transversals}
-Cavenagh, Donovan and Demirkale \cite[Cor.~6.2]{cdd} establish the
+Cavenagh, Donovan and Demirkale \cite[Cor.~23]{cdd} establish the
 prime-order distance bound used in the note. Nedev \cite[Cor.~9]{nedev}
 gives a stronger bound for balanced sets. Cuong, Nedev and Zungeru
 \cite{cnz} already construct minimum balanced sets for the prime family
 including \(5,11,43,683\). For instance, their set modulo 11 is
-\(9-\{1,9,4,3,5\}=\{0,4,5,6,8\}\). Credit that precedent. The added
+\(9-\{1,9,4,3,5\}=\{0,4,5,6,8\}\). The added
 requirement here is to preserve two permutations simultaneously on
 many disjoint sets and to maximize their combined probability.
 
@@ -263,10 +263,12 @@ arXiv:2612.02539, 1 December 2026.
 \end{thebibliography}
 \endgroup
 \subsection*{What the code verifies}
-Run \file{python3 check.py} without optimization. For every odd prime
-\(p\le127\) it searches for the smallest balanced set, starting with
-the normalized triple \(-1,0,1\). It also tests every nonempty subset
-directly for \(p\le19\). At \(p=109,127\) the minimum is nine.
+Run \file{python3 check.py} without optimization.
+\href{https://web.uvic.ca/~aquas/papers/paper31.pdf}{Nedev and Quas (2008), \S6}
+report minima through 650. For odd primes \(p\le127\) the code reproduces
+these values by the endpoint search of
+\href{https://www.academia.edu/122413700/Analyzing_Visualizing_and_Searching_for_small_size_Balanced_sets}{Cuong et al.\ (2013), \S3.2}.
+For \(p\le19\) it also tests every nonempty subset directly.
 
 The script checks all seven subgroup examples in dimension one, all
 row subsets at order 13, and all block unions at orders 29, 109 and

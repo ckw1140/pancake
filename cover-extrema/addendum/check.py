@@ -22,36 +22,44 @@ def balanced(points, p):
     return bool(points) and all(x in midpoints for x in points)
 
 
-def smallest_balanced_set(p):
-    """Exhaust smaller sizes without using a lower bound or a subgroup."""
+def balanced_candidates(p, size):
+    """Yield normalized candidates, stopping a branch as soon as it balances.
+
+    The endpoint recursion appears in Cuong, Nedev, Tin and Tu (2013),
+    Section 3.2, Algorithm 1. See ../diagonal-packing/literature.md.
+    At the minimum size this reaches every balanced set containing -1, 0, 1.
+    Different orders of adding endpoints can reach the same set.
+    """
     def extend(points, slots):
         # Every balanced superset must supply a pair for this missing center.
         for x in points:
             if not any(y != x and (2*x - y) % p in points for y in points):
                 break
         else:
-            return points
+            yield points
+            return
 
         if slots >= 1:
             # One endpoint is present. Its reflection must be new.
             for y in points:
                 if y != x:
-                    found = extend(points + ((2*x - y) % p,), slots - 1)
-                    if found:
-                        return found
+                    yield from extend(points + ((2*x - y) % p,), slots - 1)
         if slots >= 2:
             # Neither endpoint is present. Differences d and -d give one pair.
             for d in range(1, (p + 1) // 2):
                 a, b = (x - d) % p, (x + d) % p
                 if a not in points and b not in points:
-                    found = extend(points + (a, b), slots - 2)
-                    if found:
-                        return found
+                    yield from extend(points + (a, b), slots - 2)
 
     # A midpoint triple x-d, x, x+d can be translated and scaled to -1, 0, 1
     # over a prime field. Both operations preserve all midpoint relations.
+    yield from extend((0, 1, p - 1), size - 3)
+
+
+def smallest_balanced_set(p):
+    """Exhaust smaller sizes without using a lower bound or a subgroup."""
     for size in range(3, p + 1):
-        found = extend((0, 1, p - 1), size - 3)
+        found = next(balanced_candidates(p, size), None)
         if found:
             assert len(set(found)) == size and balanced(found, p)
             return sorted(found)

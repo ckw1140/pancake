@@ -5,10 +5,11 @@ TEXFLAGS = -interaction=nonstopmode -halt-on-error -file-line-error -output-dire
 PANCAKE_DIR := pancake-sorting
 NOTES_DIR := transferable-lemmas
 SWITCH_DIR := $(NOTES_DIR)/switch_blocks
+PACKING_DIR := cover-extrema/diagonal-packing
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
-.PHONY: check-switch-core check-switches
-.PHONY: docs paper notes cover cover-update rectangular switches clean
+.PHONY: check-switch-core check-switches check-packing
+.PHONY: docs paper notes cover cover-update rectangular switches packing clean
 
 check: check-pancake check-notes check-cover check-cover-update
 
@@ -31,7 +32,13 @@ check-switches: check-switch-core
 	diff -u cover-extrema/switches.txt build/cover-switches-check.txt
 	cat build/cover-switches-check.txt
 
-check-cover: check-rectangular check-switches
+check-packing:
+	mkdir -p build
+	PYTHONPATH=$(NOTES_DIR):cover-extrema $(PYTHON) -B $(PACKING_DIR)/check.py > build/packing-check.txt
+	diff -u $(PACKING_DIR)/checked.txt build/packing-check.txt
+	cat build/packing-check.txt
+
+check-cover: check-rectangular check-switches check-packing
 	mkdir -p build
 	@set -e; for test in coloring diagonal latin lists; do \
 		printf '== check_%s.py ==\n' "$$test"; \
@@ -56,7 +63,13 @@ check-cover-update:
 	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
 	cat build/cover-update-check.txt
 
-docs: paper notes cover cover-update rectangular
+docs: paper notes cover cover-update rectangular packing
+
+packing:
+	mkdir -p build
+	$(XELATEX) $(TEXFLAGS) -jobname=diagonal-packing $(PACKING_DIR)/packing.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=diagonal-packing $(PACKING_DIR)/packing.tex
+	cp build/diagonal-packing.pdf $(PACKING_DIR)/diagonal-packing.pdf
 
 switches:
 	mkdir -p build

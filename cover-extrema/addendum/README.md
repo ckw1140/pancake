@@ -12,6 +12,8 @@ This companion to [Weighted exact covers and Latin transversals](../cover-extrem
 
 **Edge coloring, original §7.** Counting how often a color can participate in a switch gives a second upper bound. On six vertices the addendum gives exact probabilities for simple regular graphs of degrees 2 through 5. With two equally likely colors per edge, the respective maximum counts are 2, 2, 4 and 4. For **both degrees 4 and 5**, the previous count bound was 8 and the exact maximum is 4.
 
+**Follow-up on diagonal retention.** The [packing study](../diagonal-packing/README.md) uses the minimum balanced sizes computed here and tests whether enough switches fit simultaneously. It gives exact results for every odd prime through 127. At 73, even the exact minimum size leaves a count bound of 512. Disjointness lowers the maximum to 256.
+
 ## Reading guide
 
 - Page 1 compares the assumptions and objectives of the relevant papers.
@@ -23,7 +25,7 @@ This companion to [Weighted exact covers and Latin transversals](../cover-extrem
 
 From the repository root, run `make check-cover-update` to compare the output with [results.txt](results.txt) and `make cover-update` to rebuild the PDF. From this directory, run `python3 check.py` with Python 3.9+ and assertions enabled. Only the standard library is needed.
 
-**Minimum balanced sets.** For each of the 30 odd primes through 127, [check.py](check.py) searches by increasing size. A nonempty balanced set contains a midpoint and its two distinct endpoints. Translation and scaling send that triple to $-1,0,1$ and preserve every midpoint relation. For a point still lacking endpoints, the search tries every possible missing pair or single missing endpoint. It exhausts all smaller sizes before accepting a witness. Neither the theoretical bound nor the subgroup construction is used to prune the search.
+**Minimum balanced sets.** [Nedev and Quas (2008), §6](https://web.uvic.ca/~aquas/papers/paper31.pdf#page=7) reported the values through 650. For each of the 30 odd primes through 127, [check.py](check.py) reproduces the minimum by searching in increasing size with the method of [Cuong, Nedev, Tin and Tu (2013), §3.2](https://www.academia.edu/122413700/Analyzing_Visualizing_and_Searching_for_small_size_Balanced_sets). A nonempty balanced set contains a midpoint and its two distinct endpoints. Translation and scaling send that triple to $-1,0,1$ and preserve every midpoint relation. For a point still lacking endpoints, the search tries every possible missing pair or single missing endpoint. It exhausts all smaller sizes before accepting a witness. Neither the theoretical bound nor the subgroup construction is used to prune the search.
 
 For primes through 19 the script also tests every nonempty subset directly. At 109 and 127 the computed minimum is 9. At 23, 41, 47, 79, 83 and 89 it exceeds the quoted lower bound by one. The [results](results.txt) include a witness for each prime.
 

@@ -1,0 +1,53 @@
+p  general bound  minimum size  optimal sizes  exact count
+3  2  3  3  2
+5  2  4  4  2
+7  2  5  5  2
+11  4  5  5+5  4
+13  4  6  6+6  4
+17  4  6  6+6  4
+19  8  6  6+6+6  8
+23  8  7  7+7+7  8
+29  16  7  7+7+7+7  16
+31  16  7  7+7+7+7  16
+37  32  7  7+7+7+7+8  32
+41  32  8  8+8+8+8+8  32
+43  64  7  7+7+7+7+7+7  64
+47  64  8  8+8+8+8+8  32
+53  64  8  8+8+8+8+8+8  64
+59  128  8  8+8+8+8+8+8+8  128
+61  128  8  8+8+8+8+8+8+8  128
+67  256  8  8+8+8+8+8+8+8+8  256
+71  256  8  8+8+8+8+8+8+8+8  256
+73  512  8  8+8+8+8+8+8+8+8  256
+79  512  9  9+9+9+9+9+9+9+9  256
+83  1024  9  9+9+9+9+9+9+9+9+9  512
+89  2048  9  9+9+9+9+9+9+9+9+9  512
+97  1024  9  9+9+9+9+9+9+9+9+9+9  1024
+101  2048  9  9+9+9+9+9+9+9+9+9+9+9  2048
+103  2048  9  9+9+9+9+9+9+9+9+9+9+9  2048
+107  2048  9  9+9+9+9+9+9+9+9+9+9+9  2048
+109  4096  9  9+9+9+9+9+9+9+9+9+9+9+9  4096
+113  4096  9  9+9+9+9+9+9+9+9+9+9+9+9  4096
+127  16384  9  9+9+9+9+9+9+9+9+9+9+9+9+9+9  16384
+All 30 minimum sizes agree with Nedev and Quas, Section 6
+p=37  normalized=14  images=1332  disjoint=250
+p=37  packings through seed=1584  balanced extensions of sizes (7,)=0
+p=73  normalized=16  images=5256  disjoint=1945
+p=73  packings through seed=24430  balanced extensions of sizes (8, 9)=0
+Vector-space constructions
+p=5  d=2  cycles=6  fixed=1
+p=7  d=2  cycles=9  fixed=4
+p=7  d=3  cycles=68  fixed=3
+p=7  d=4  cycles=480  fixed=1
+p=11  d=2  cycles=24  fixed=1
+p=13  d=2  cycles=28  fixed=1
+p=19  d=2  cycles=60  fixed=1
+p=23  d=2  cycles=75  fixed=4
+p=23  d=3  cycles=1738  fixed=1
+p=29  d=2  cycles=120  fixed=1
+p=41  d=2  cycles=210  fixed=1
+p=43  d=2  cycles=264  fixed=1
+p=83  d=2  cycles=765  fixed=4
+p=101  d=2  cycles=1133  fixed=4
+p=109  d=2  cycles=1320  fixed=1
+p=127  d=2  cycles=1792  fixed=1

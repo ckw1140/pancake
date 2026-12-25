@@ -24,6 +24,7 @@ The [six-page preprint](rectangular-permanents/rectangular-permanents.pdf) expan
 | [Sharp bounds for rectangular permanents with prescribed slice sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
+| [Packing diagonal switches in addition tables](cover-extrema/diagonal-packing/README.md) | How many minimum switches can coexist? Exact results at all 30 odd primes through 127. | [PDF](cover-extrema/diagonal-packing/diagonal-packing.pdf) · [TeX](cover-extrema/diagonal-packing/packing.tex) |
 | [From local obstructions to exact structure](transferable-lemmas/README.md) | When does blocking every local change force a global pattern? | [PDF](transferable-lemmas/transferable-lemmas.pdf) · [TeX](transferable-lemmas/lemmas.tex) |
 | ↳ [§3 · Switch blocks in binary exact covers](transferable-lemmas/switch_blocks/README.md) | Which rows must change together, and how many assignments survive? | [Extract](transferable-lemmas/switch_blocks/switch-blocks.pdf) · [Python](transferable-lemmas/switch_blocks/engine.py) · [TeX](transferable-lemmas/switch_blocks/main.tex) |
 | [Pancake sorting](pancake-sorting/README.md) | Can a constant improvement over the asymptotic coefficient $4/3$ be proved for unsigned prefix reversals? | [PDF](pancake-sorting/paper/pancake-bound.pdf) · [TeX](pancake-sorting/paper/main.tex) |
@@ -41,6 +42,8 @@ For example, the cover study gives a maximum of **two** surviving transversals a
 
 The [addendum](cover-extrema/addendum/README.md) fixes the square to be an addition table and requires one retained cell per row to lie on the diagonal. For addition modulo 109, it sharpens the earlier upper bound of **8,192** to an exact maximum of **4,096**. For six-vertex regular graphs of degrees **4 and 5**, the earlier upper bound of eight proper colorings with two allowed colors per edge drops to an exact maximum of **four**.
 
+The [packing study](cover-extrema/diagonal-packing/README.md) settles the diagonal count and weighted probability at every odd prime through 127. At order 73 the exact minimum switch size still permits nine blocks by size alone. The placement check rules out a ninth, lowering **512** to an attained **256**. At 37 a mixed set of block sizes improves the weighted bound. The [literature comparison](cover-extrema/diagonal-packing/literature.md) distinguishes the published minimum sizes from the packing results and identifies the seven earlier cases among the 13 all-dimension constructions.
+
 ## Reproduce the computations
 
 Run these commands from the repository root. The Python scripts use the standard library. Use Python 3.10 or later and keep assertions enabled.
@@ -53,6 +56,7 @@ Run these commands from the repository root. The Python scripts use the standard
 | ↳ §3 · Switch blocks | `make check-switches` | [Enumeration](transferable-lemmas/switch_blocks/check.py) · [Applications](cover-extrema/check_switches.py) · [Expected outputs](transferable-lemmas/switch_blocks/README.md#reproduce) | `make switches` |
 | Cover extrema | `make check-cover` | [All tests](cover-extrema/README.md#reproduce), including switch blocks and rectangular permanents | `make cover` |
 | Cover addendum | `make check-cover-update` | [Balanced sets and constructions](cover-extrema/addendum/README.md#reproduce) · [Expected output](cover-extrema/addendum/results.txt) | `make cover-update` |
+| Diagonal switch packings | `make check-packing` | [Cycles](cover-extrema/diagonal-packing/cycles.txt) · [Proof checks](cover-extrema/diagonal-packing/check.py) · [Expected output](cover-extrema/diagonal-packing/checked.txt) | `make packing` |
 | **All studies** | **`make check`** | [Workflow](.github/workflows/check.yml) | **`make docs`** |
 
 Only the pancake checks require tools beyond Python and GNU Make. Each run compares the results with the archived output.

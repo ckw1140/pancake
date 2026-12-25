@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
+  pdftitle={Packing diagonal switches in addition tables},
+  pdfsubject={Exact transversal counts and probabilities at odd primes through 127}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Packing diagonal switches in addition tables}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH NOTE\quad 24 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Weighted exact covers\quad / \quad Follow-up to Section 4}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[2]{\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\LARGE\color{ink}#1\quad #2\par}\medskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\sffamily\bfseries\large\color{teal}#1}\par\nobreak\smallskip}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\alphaP}{\alpha(p)}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.1}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Model and result}{sec1}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL COMBINATORICS\quad / \quad RESEARCH DRAFT
+\hfill 24 DECEMBER 2026}\par
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\medskip
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}
+Packing diagonal switches in addition tables\par}
+\medskip\noindent{\sffamily\color{teal}
+Exact transversal counts and probabilities at all 30 odd primes through 127}\par\medskip
+\noindent
+At order 73, changing the diagonal takes at least eight rows. The size
+bound allows nine independent changes. We prove by exhaustive packing
+that only eight can coexist. The maximum number of surviving transversals
+is therefore \textbf{256}, half the size-only bound of 512.
+
+\subhead{1\quad Model and result}
+For an odd prime \(p\), row \(x\) of the table \(L(x,y)=x+y\) over
+\(\F_p\) retains column \(x\) and one other column of our choice. Let
+\(N_p\) be the maximum number of selections using every column and
+every symbol once. For the weighted problem, rows draw independently
+with prescribed probability \(m\in[1/2,1]\) on the diagonal. They may
+spread the remaining mass over any other columns. Let \(P_p(m)\)
+be the maximum probability of a transversal and put \(r=(1-m)/m\).
+
+\noindent\textbf{Theorem 1 (computer-assisted).}
+For each prime below, use \(g\) from the table and
+\(b=\lfloor p/g\rfloor\). The number \(g\) is the minimum size
+\(\alphaP\) of a nonempty balanced set, defined in Section 2.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
+\toprule
+\(g\)&Primes&\(g\)&Primes\\\midrule
+3&3&7&23, 29, 31, 37, 43\\
+4&5&8&41, 47, 53, 59, 61, 67, 71, 73\\
+5&7, 11&9&79, 83, 89, 97, 101, 103, 107, 109, 113, 127\\
+6&13, 17, 19&&\\\bottomrule
+\end{tabular*}
+\end{center}
+The exact values, including both exceptional orders, are
+\[
+\boxed{\displaystyle
+\frac{P_p(m)}{m^p}=
+\begin{cases}
+(1+r^7)^4(1+r^8) & p=37,\\
+(1+r^8)^8 & p=73,\\
+(1+r^g)^b & \text{otherwise},
+\end{cases}
+\qquad
+N_p=2^p P_p(1/2).}
+\]
+At 37, five switches fit but one must have at least eight rows.
+The count stays at 32. The weighted inequality improves strictly for
+\(1/2<m<1\). Section 4 extends thirteen of the prime cases to every
+positive dimension over the same field.
+
+\subhead{Which count bounds improve?}
+The cover addendum, Proposition 2.1, uses
+\(g_0=\lceil\log_2(8p/3)\rceil\). Its general count bound drops at five orders.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\(p\)&47&73&79&83&89\\\midrule
+General bound \(2^{\lfloor p/g_0\rfloor}\)&64&512&512&1,024&2,048\\
+Exact \(N_p\)&32&256&256&512&512\\\bottomrule
+\end{tabular*}
+\end{center}
+\noindent\small\color{muted}
+The minimum sizes reproduce
+\href{https://web.uvic.ca/~aquas/papers/paper31.pdf}{Nedev and Quas (2008), \S6}.
+At 73 this information alone still gives 512. The comparison above uses our addendum.
+\normalsize\color{black}
+
+\clearpage
+\head{2}{From a transversal to a packing}
+\noindent
+Keep the other rows fixed in distribution. Success is linear in the law
+of one row, so putting all its off-diagonal mass on one best column
+cannot decrease success. Repeat in every row. This leaves a fallback
+\(f(x)\ne x\) for each row, even if \(m=1\).
+
+\subhead{The upper bound}
+Treat columns and symbols as distinct resource types. The diagonal uses
+each resource once since 2 is invertible. By the independent switches
+lemma (cover study, Lemma 2.1), successful changes are exactly unions
+of disjoint minimal blocks. For a block \(C\) the two maps
+\[
+ x\longmapsto f(x),\qquad x\longmapsto (x+f(x))/2
+\]
+both permute \(C\). The first preserves the columns and the second
+preserves the diagonal symbols after division by 2. Hence every point
+of \(C\) is the midpoint of two distinct points of \(C\). A nonempty
+set with this property is called \emph{balanced}.
+
+For \(k\) blocks of sizes \(s_1,\ldots,s_k\), independence gives the
+count \(2^k\) and probability
+\[
+ m^{p-\sum_j s_j}\prod_j\big(m^{s_j}+(1-m)^{s_j}\big)
+    =m^p\prod_j(1+r^{s_j}).
+\]
+At \(m=1/2\) all binary choices have mass \(2^{-p}\). This proves the
+relation between \(N_p\) and \(P_p\) in Theorem 1. Each \(s_j\ge g\),
+so \(k\le b\) and the product after division by \(m^p\) is at most
+\((1+r^g)^b\). Disjointness also lets us bound the number of blocks
+of a given size by packing balanced sets of that size.
+
+\subhead{Certificates attaining the bounds}
+A cycle \(C=(x_0,\ldots,x_{s-1})\) of distinct residues gives
+\(f(x_i)=x_{i+1}\), with indices modulo \(s\). Check the single equality
+\[
+ \{x_i+x_{i+1}:0\le i<s\}=\{2x_i:0\le i<s\}.
+\]
+The cycle can then switch. Column uniqueness forces the entire cycle to
+move together. Use disjoint cycles and send unlisted rows to the first
+cycle's first column as their fallback. Their original columns force
+them to stay. Here are all the cycles for the two exceptional orders.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(p=37\) & \(p=73\) \\\midrule
+\((0,28,9,14,4,15,30)\)&\((0,2,63,18,35,1,69,4)\)\\
+\((1,11,32,3,36,6,21)\)&\((3,21,12,68,10,53,40,39)\)\\
+\((2,23,34,24,10,31,17,29)\)&\((5,22,61,64,26,45,72,50)\)\\
+\((5,8,25,27,26,35,12)\)&\((6,29,37,67,7,54,33,52)\)\\
+\((7,19,13,16,20,18,33)\)&\((9,36,55,17,34,62,48,59)\)\\
+&\((11,46,49,15,32,60,38,65)\)\\
+&\((13,25,23,27,19,24,58,41)\)\\
+&\((14,42,20,47,66,28,31,70)\)\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The file \file{cycles.txt} supplies all 30 certificates. At the other
+28 orders it gives \(b\) cycles of length \(g\), proving equality.
+The same menus maximize the product over all disjoint balanced sets,
+even when the midpoint condition is the only test for a set.
+
+\clearpage
+\head{3}{Why the two exceptions are necessary}
+\noindent
+The midpoint condition is necessary for switches. Ruling out a packing
+of balanced sets therefore rules out a packing of switches.
+
+\subhead{Finding all minimum sets at 37 and 73}
+We use the search in
+\href{https://www.academia.edu/122413700/Analyzing_Visualizing_and_Searching_for_small_size_Balanced_sets}{Cuong, Nedev, Tin and Tu (2013), \S3.2, Algorithm~1}.
+Normalize a midpoint triple \(x-d,x,x+d\), \(d\ne0\), to
+\(-1,0,1\) by an affine bijection. For a trial size \(s\),
+start with these three elements. If a point has no endpoints yet,
+choose the first such point \(u\). Try adding either the reflection
+\(2u-v\) of each present \(v\ne u\), or both absent endpoints
+\(u-e,u+e\) for \(1\le e\le(p-1)/2\). Discard branches exceeding \(s\).
+Stop a branch as soon as its set is balanced.
+
+Every balanced completion contains a pair for \(u\), so at least one
+branch stays inside it. At the first feasible size, early stopping
+therefore finds every normalized minimum set when all branches are
+visited. We retain all minimizers at the two exceptional primes.
+
+After removing duplicates, every normalized minimum set is an affine
+image \(aA+b\), \(a\ne0\), of the corresponding set below. The checker
+tests this containment and balance of \(A\) directly.
+\[
+ A_{37}=\{0,1,2,4,7,13,24\},\qquad
+ A_{73}=\{0,1,2,4,7,21,38,66\}.
+\]
+\subhead{Testing every possible extension}
+An affine change of coordinates makes the first minimum set equal to
+\(A\). List the images disjoint from \(A\) in any fixed order. To choose
+\(k-1\) more sets, take each candidate in turn and pass down only later
+candidates disjoint from it. Stop if fewer candidates remain than sets
+needed. Each unordered packing containing \(A\) has exactly one increasing
+listing of its other sets, proving exhaustiveness.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\(p\)&Normalized&All images&Disjoint from \(A\)&\(k\)&Packings&Sizes tested\\\midrule
+37&14&1,332&250&4&1,584&7\\
+73&16&5,256&1,945&8&24,430&8, 9\\\bottomrule
+\end{tabular*}
+\end{center}
+In both rows each packing leaves nine points. Among all subsets of
+these points of the indicated sizes the direct midpoint test finds
+\textbf{zero balanced sets}.
+
+\smallskip\noindent\textbf{Order 37.}
+Five blocks of size seven are impossible. With at most four blocks
+the normalized product is at most \((1+r^7)^4\). With five, at least
+one factor is at most \(1+r^8\) and the other four are at most \(1+r^7\)
+each. The mixed sizes on page 2 attain the resulting bound.
+
+\smallskip\noindent\textbf{Order 73.}
+Nine blocks would require at least eight of size eight since
+\(73=9\cdot8+1\). Their complement would have to contain a balanced
+set of size eight or nine. This contradicts the last row of the table.
+Thus at most eight blocks fit, and page 2 attains the bound.
+This completes the proof of Theorem 1.\hfill\(\square\)
+
+\subhead{Sources and verification}
+\small
+\href{https://doi.org/10.37236/6338}{Cavenagh, Donovan and Demirkale (2017), Cor.~23}
+bound distance from the diagonal.
+\href{https://doi.org/10.1016/j.tcs.2012.06.016}{Nedev (2012), Cor.~9}
+gives \(g_0\). For minimum sets see also
+\href{https://doi.org/10.1016/j.sciaf.2024.e02252}{Cuong, Nedev and Zungeru (2024)}.
+
+Run \file{make check-packing} to recompute the minima, test the certificates
+and exhaust both packings. See \file{literature.md} for the scope of the
+comparison. This draft makes no claim of priority or peer review.
+\normalsize
+
+\clearpage
+\head{4}{Lifting a packing to every dimension}
+\noindent
+Use coordinatewise addition on \(V=\F_p^d\), \(q=p^d\), \(d\ge1\).
+Write \(g=\alphaP\). Every switch still has at least \(g\) points.
+Indeed, if its size is below \(p\), choose one endpoint pair for each
+midpoint. Fewer than \(p\) hyperplanes in the dual space cannot cover
+it. A functional outside them separates the endpoints of every chosen
+pair, giving a balanced image in \(\F_p\). Larger sets already have
+size at least \(p\ge g\).
+
+\subhead{Theorem 2 \quad One or two unused points on a line}
+Suppose \(\F_p\) can be packed by disjoint switches of size \(g\)
+leaving \(t=p\bmod g\in\{1,2\}\) points. For \(t=2\) assume
+\(g\ge5\) and \(p>\binom{g-1}{2}\).
+For \emph{any} prescribed \(s=q\bmod g\) unused points, \(V\) admits
+such a packing of the rest. Consequently the exact maxima are
+\[
+ \boxed{\quad N_V=2^{\lfloor q/g\rfloor},\qquad
+ P_V(m)=m^q(1+r^g)^{\lfloor q/g\rfloor}.\quad}
+\]
+\noindent\textbf{Proof.}
+Affine maps transport switches, since they preserve midpoints and the
+two permutations in Section 2. On a line we can place the one or two
+omissions arbitrarily. For \(t=1\), apply the line construction to
+every line through the prescribed unused point, omitting that point.
+
+Let \(t=2\) and induct on \(d\). For \(d\ge2\) choose a linear height
+function separating the \(s\) prescribed points. At most
+\(\binom{s}{2}<p\) hyperplanes are forbidden by their pairwise
+differences. Write \(V=\F_p^{d-1}\times\F_p\) in these coordinates
+and let \(T\) be the set of prescribed heights. Set \(u=p^{d-1}\bmod g\).
+Each horizontal layer needs \(u\) points excluded from its inductive
+packing. We have \(s=2u\bmod g\).
+
+Choose \(u\) distinct vertical lines avoiding the prescribed points,
+plus one more if \(2u\ge g\). This is possible since at most \(s\)
+lines are forbidden. For \(d=2\) we need two and \(p-s=p-4\ge3\).
+For \(d\ge3\) there are at least \(p^2-s\ge g\) available.
+
+If \(2u<g\), pair the \(2u\) heights of \(T\) arbitrarily. Otherwise
+add the \(g\) heights of one line switch \(B\) to \(T\) with multiplicity.
+Pair positions \(j\) and \(j+u\) of the sorted list for \(1\le j\le u\).
+Each height occurs at most twice and \(u\ge3\) in this case, so the
+members of a pair differ. Pack the first \(u\) vertical lines, omitting
+one pair per line. In the second case place just \(B\) on the extra line.
+
+At height \(z\) these vertical switches use \(u-\mathbf1_{z\in T}\)
+points. Together with the prescribed points this excludes exactly
+\(u\) points in each layer. Apply induction independently in the layers.
+The resulting packing attains the upper bounds of Section 2.\hfill\(\square\)
+
+\smallskip\noindent\textbf{Applicable primes.}
+The \(t=1\) cases include \(5,11,43\) from the cover study,
+\(13,29,109,127\) from its addendum, and \(19,41\).
+The two-omission construction applies at \(7,23,83,101\).
+At \(p=41,d=2\) the addendum's bound \(2^{240}\) becomes an exact \(2^{210}\).
+
+\subhead{Example with an extra vertical switch}
+Take \(p=7\), \(g=5\), \(d=3\). A plane has 49 points and leaves
+\(u=4\) unused. The full space leaves \(s=3\). If the three prescribed
+heights are \(0,1,2\), take \(B=(0,3,2,5,6)\). The sorted list
+\((0,0,1,2,2,3,5,6)\) gives the omission pairs
+\((0,2),(0,3),(1,5),(2,6)\). Four line switches, the extra switch
+and nine switches in each of seven planes give \(4+1+7\cdot9=68\).
+\end{document}

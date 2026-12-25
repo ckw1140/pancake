@@ -34,7 +34,7 @@ jobs:
         run: make docs
       - name: Check references, glyphs and layout in every final log
         run: |
-          for name in pancake-bound transferable-lemmas cover-extrema cover-update rectangular-permanents switch-blocks; do
+          for name in pancake-bound transferable-lemmas cover-extrema cover-update rectangular-permanents switch-blocks diagonal-packing; do
             log="build/$name.log"
             test -s "$log"
             if grep -H -E 'undefined references|undefined citations|Missing character|Overfull' "$log"; then

@@ -19,6 +19,10 @@ The [literature update](addendum/README.md) separates prior results from two ref
 
 Page 3 also compares the one-spare formula in §6 with a bound based on row norms for a $6\times 7$ matrix.
 
+## Packing diagonal switches
+
+The [follow-up to §4](diagonal-packing/README.md) gives exact counts and probabilities for all 30 odd primes through 127. At 73 every switch needs eight or more rows, yet nine switches cannot coexist. The maximum is **256** compared with the size bound of **512**. At 37 the best count stays at 32 and the weighted maximum requires sizes 7, 7, 7, 7, 8 for diagonal probabilities strictly between one half and one. [Theorem 2](diagonal-packing/diagonal-packing.pdf#page=4) covers thirteen cases in all positive dimensions. The [literature comparison](diagonal-packing/literature.md) identifies the seven already treated here and in the addendum.
+
 ## From exact covers to transversals
 
 Section 2 shares its proofs with [Section 3 of the companion notes](../transferable-lemmas/README.md#switch-blocks-in-section-3). [Lemma 2.1](../transferable-lemmas/switch_blocks/lemma.tex) identifies the disjoint groups of rows that can switch independently from a reference cover. [Corollary 2.2](../transferable-lemmas/switch_blocks/bound.tex) uses a lower bound on how many rows each switch must change. These are Lemma 3.2 and Corollary 3.3 in the notes. Neither argument assumes the [pancake sorting conjecture](../pancake-sorting/README.md).
@@ -59,9 +63,9 @@ The graph question in [Dai, Divoux and Kelly, p. 4](https://doi.org/10.37236/143
 
 ## Reproduce
 
-From the repository root, `make check-cover` runs the six scripts below and `make check-switches`. Four scripts use the [cover results](checked.txt). The matrix and tensor scripts run via `make check-rectangular`, which also runs the [three preprint scripts](../rectangular-permanents/anc/) and checks the [combined results](../rectangular-permanents/checked.txt). The [switch checks](../transferable-lemmas/switch_blocks/README.md#reproduce) compare the engine with direct enumeration and [apply it to the existing witnesses](check_switches.py). Use Python 3.10 or later with assertions enabled.
+From the repository root, `make check-cover` runs the six scripts below, `make check-switches` and `make check-packing`. Four scripts use the [cover results](checked.txt). The matrix and tensor scripts run via `make check-rectangular`, which also runs the [three preprint scripts](../rectangular-permanents/anc/) and checks the [combined results](../rectangular-permanents/checked.txt). The [switch checks](../transferable-lemmas/switch_blocks/README.md#reproduce) compare the engine with direct enumeration and [apply it to the existing witnesses](check_switches.py). The [packing checks](diagonal-packing/README.md#reproduce) include the exhaustive placement tests at 37 and 73. Use Python 3.10 or later with assertions enabled.
 
-Run `make cover` for the main PDF, `make switches` for the §2 extract and `make rectangular` for the standalone preprint expanding §§5–6. Keep `cover-extrema/`, `transferable-lemmas/` and `rectangular-permanents/` side by side for the shared TeX sources.
+Run `make cover` for the main PDF, `make switches` for the §2 extract, `make packing` for the §4 follow-up and `make rectangular` for the standalone preprint expanding §§5–6. Keep `cover-extrema/`, `transferable-lemmas/` and `rectangular-permanents/` side by side for the shared TeX sources.
 
 For the [addendum](addendum/README.md#reproduce), use `make check-cover-update` and `make cover-update`. Its [expected output](addendum/results.txt) is archived separately.
 
