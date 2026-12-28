@@ -57,13 +57,14 @@ We strengthen the divisibility theorem of Davis, Jedwab, Wanless and
 Wiebe for transversals in the addition table of a binary vector space.
 For order \(2^{d+1}\), their lower bound on the exponent of two is \(2^d+d\).
 We give a uniform exponent
-\(2^d+\tfrac12d^2-d\log_2 d+O(d)\)
+\(2^d+\tfrac12d^2-\tfrac12d\log_2 d+O(d)\)
 and prove divisibility by \((2^e-1)^{d/e}\) for every \(e\mid d\).
 Both bounds hold separately for each cycle type of the projected
 2-plex. At order 32 the guaranteed divisor increases from
 \(2^{20}\cdot15\) to \(2^{26}\cdot45\).
-The proof counts marked components and separates the label sets
-preserved by odd-order symmetries.
+We bound a Sylow 2-subgroup of a marked-cell stabilizer by extending
+its fixed space. Odd-order symmetries separate the labels into sets
+that can be counted independently.
 
 \section{The question and the result}
 Let \(d\ge1\), \(q=2^d\) and \(V=\F_2^d\). Let \(T_{d+1}\) count
@@ -86,12 +87,12 @@ proved \(2^{q+d}(q-1)\mid T_{d+1}\) and asked in
 \cite[\S9, Question~2]{djww} whether this can be strengthened.
 We answer affirmatively for all \(d\ge2\). Define
 \begin{align*}
- B_d&=\min\left(\left\{1+\binom d2,\,2^{d-1}\right\}
- \cup\left\{2^j+2+\binom{d-j}{2}:2\le j\le d-2\right\}\right),\\
- E_d&=q+d-1+B_d,\qquad
+ \Delta_d&=\max\left(\{0\}\cup
+ \left\{p(d-p)-4^p-1:1\le p\le\lfloor(d-2)/2\rfloor\right\}\right),\\
+ E_d&=q+\binom{d+1}{2}-\Delta_d,\qquad
  O_d=\lcm_{e\mid d}\bigl\{(2^e-1)^{d/e}\bigr\}.
 \end{align*}
-The index \(j\) is integral. The second set is empty for \(d<4\).
+Here \(p\) is integral. The second set is empty for \(d<4\).
 
 \begin{thm}\label{thm:main}
 For every \(d\ge1\),
@@ -101,14 +102,15 @@ For every \(d\ge1\),
 The divisibility holds term by term in the cycle-type expansion
 \eqref{eq:lift}.
 \end{thm}
-Since \(q-1\mid O_d\) and \(B_d\ge2\) for \(d\ge2\), this is a strict
-improvement. At \(d=1\) the count is eight. Section~\ref{sec:mark}
-already gives a short proof of a strict gain. The key observation
-is that fixing one cell fixes its entire component. With many
-components the lifts supply powers of two. With few components a
-large one supplies extra powers through its orbit size.
-Sections~\ref{sec:power}--\ref{sec:comparison} prove the full bound
-without enumeration.
+The exponent \(q+\binom{d+1}{2}\) comes from marking one cell in a
+connected 2-plex. The loss \(\Delta_d\) accounts for disconnected types.
+It vanishes through \(d=6\), giving exponents \(47\) and \(85\) at
+orders 64 and 128. Since \(p(d-p)\le d^2/4<\binom d2\) for \(d>2\),
+\(E_d>q+d\) for \(d\ge2\), and \(q-1\mid O_d\). At \(d=1\) the count is eight.
+
+Section~\ref{sec:mark} gives a short proof of a strict gain.
+Sections~\ref{sec:power}--\ref{sec:comparison} establish the full
+divisor without enumeration. The numerical checks are separate.
 
 \pg{Quotient cells and binary choices}\label{sec:lift}
 Write a cell of the quotient table as \((x,y,z)\) with \(z=x+y\) in \(V\).
@@ -186,6 +188,14 @@ Restoring the row edges can join several such cycles into one of the
 \(k\) original components. It is \(k\) that appears in the lift
 exponent and in the estimates that follow.
 
+\caseof{Direct check}
+At order \(n=2q\), label vectors by binary integers. Translate columns
+to set \(f(0)=0\). Then \(f(1)\notin\{0,1\}\). Simultaneous linear
+changes of basis fixing \(1\) act transitively on the \(n-2\) choices
+for \(f(1)\). Set \(f(1)=2\), count row by row tracking used columns
+and symbols, and multiply by \(n(n-2)\). This recovers the totals in
+\eqref{eq:lift} at orders 4, 8 and 16, namely \(8\), \(384\) and \(244\,744\,192\).
+
 \pg{A marked cell fixes its component}\label{sec:mark}
 For a fixed cycle type, we estimate \(\N\) by marking a cell
 and bounding the stabilizer of the resulting pair.
@@ -261,72 +271,173 @@ Fixing a marked 2-plex fixes every cell, hence every row and column.
 The action on marked objects is free, so divide the group order
 \(n^2|\operatorname{Aut}(H)|\) by the \(2n\) possible marks.
 
-\pg{The uniform power of two}\label{sec:power}
-We refine the estimate by separating the cases in which every
-component fills its smallest possible affine space.
+\pg{The power of two in a marked orbit}\label{sec:power}
+The stabilizer in Lemma~\ref{lem:mark} fixes a component pointwise.
+Its action on the other cells is constrained by the two occurrences
+of every label. We use both facts to bound its 2-part.
 
-\begin{lem}\label{lem:hyper}
+\begin{lem}[Large components]\label{lem:hyper}
 A component of \(2m\) cells with \(m>q/4\) has \(t_C=d\).
 \end{lem}
 \begin{proof}
-For a nonzero linear functional \(u\) on \(V\), classify cells by the
-two bits \(u(x),u(y)\). In the resulting \(2\times2\) table of counts
-each row and column total is \(q\). The diagonal total is also \(q\),
-since \(u(z)=u(x)+u(y)\). Hence all four counts are \(q/2\).
-If \(U_C\) were proper, a nonzero \(u\) annihilating it would put
-all \(2m\) cells in a single class.
+For a nonzero linear functional \(u\) on \(V\), the four classes
+of cells defined by \((u(x),u(y))\) have \(q/2\) cells each by
+DJWW \cite[Prop.~7.1]{djww}. Indeed, in the \(2\times2\) table
+of counts each row, column and diagonal has sum \(q\), the last
+condition coming from \(u(z)=u(x)+u(y)\).
+If \(U_C\) were proper, a nonzero \(u\) vanishing on \(U_C\)
+would put all \(2m>q/2\) cells in one class.
 \end{proof}
 
+For \(1\le s\le d\) write \(d-s=2p+\delta\), with
+\(\delta\in\{0,1\}\), and put \(L_d(s)=p(d-p)+\delta\).
+
+\begin{lem}[Extending a fixed subspace]\label{lem:sylow}
+A 2-subgroup \(S\le\GL(d,2)\) preserving a 2-plex and fixing
+an \(s\)-dimensional subspace \(X\) pointwise satisfies
+\(\log_2|S|\le L_d(s)\).
+\end{lem}
+\begin{proof}
+Induct downwards on \(s\). For \(s=d\) the group is trivial.
+Otherwise \(S\) fixes some nonzero coset \(x+X\) in \(V/X\).
+Indeed, there are \(2^{d-s}-1\) nonzero cosets and every orbit
+has size a power of two. Choose a cell \(v=(x,y,z)\) in row \(x\).
+Its stabilizer \(S_v\) fixes \(X'=X+\langle x,y\rangle\) pointwise.
+
+\caseof{One new dimension}
+If \(\dim X'=s+1\), then \(y\in X\) or \(y\in x+X\).
+In the latter case \(z=x+y\in X\). Thus \(S\) fixes a column
+or symbol label of \(v\). Only two cells carry that label in that
+role, so \([S:S_v]\le2\).
+
+\caseof{Two new dimensions}
+If \(\dim X'=s+2\), the row of an image of \(v\) lies in \(x+X\).
+Each of these \(2^s\) rows contains two cells, so \([S:S_v]\le2^{s+1}\).
+
+For \(s<d\), direct substitution gives
+\[
+ L_d(s)-L_d(s+1)=
+ \begin{cases}s & d-s\ \text{even},\\ 1 & d-s\ \text{odd},\end{cases}
+ \qquad L_d(s)-L_d(s+2)=s+1\quad(s+2\le d).
+\]
+Since \(s\ge1\), in either case
+\(\log_2[S:S_v]\le L_d(s)-L_d(\dim X')\).
+Adding the induction bound for \(\log_2|S_v|\) proves the claim.
+\end{proof}
+
+\begin{cor}[Marked orbits]\label{cor:sylow}
+Under the hypotheses of Lemma~\ref{lem:mark}, with \(1\le t\le d\),
+\begin{equation}\label{eq:refined}
+ \vv(N)\ \ge\ 2d+\binom d2-L_d(t)-\vv(M).
+\end{equation}
+\end{cor}
+\begin{proof}
+Translate the marked cell to \((0,0,0)\). Its stabilizer in the
+group preserving the translated 2-plex acts linearly and fixes
+a \(t\)-space in \(U_C\) pointwise. Lemma~\ref{lem:sylow} bounds
+the order of a Sylow 2-subgroup of this stabilizer by \(2^{L_d(t)}\).
+The group in \eqref{eq:affine} has order of valuation \(2d+\binom d2\).
+Thus every marked orbit has size divisible by \(2^{2d+\binom d2-L_d(t)}\).
+Sum the orbit sizes to get \(MN\) and subtract \(\vv(M)\).
+\end{proof}
+
+\caseof{Example}
+Take \(d=6\) and \(t=4\). The pointwise stabilizer of a 4-space in
+\(\GL(6,2)\) has order of valuation \(\binom62-\binom42=9\).
+Preserving the 2-plex reduces this upper bound to \(L_6(4)=5\).
+Two steps of dimension one give a combined index at most \(2^2\),
+and a single step of dimension two gives at most \(2^5\).
+Thus \eqref{eq:refined} gains four powers of two over \eqref{eq:v2}.
+
+\caseof{Orbit check}
+After translating the mark to zero, we checked the stabilizer bound
+on all 702 linear orbits at \(q=8\) and all 11 orbits of the type
+with eight four-cell components at \(q=16\).
+
+\clearpage
+\subsection*{A uniform bound over cycle types}
 \begin{prp}\label{prp:two}
 For every cycle type with \(k\) components,
 \(q+k+\vv(\N)\ge E_d\).
 \end{prp}
 \begin{proof}
-Let \(m\) be the largest half-size. If \(k\le3\), then
-\(m\ge q/k>q/4\). Lemma~\ref{lem:hyper} and \eqref{eq:v2}
-give \(q+k+\vv(\N)\ge q+d-1+1+\binom d2\).
-For \(k=q/2\), the estimate \(\vv(\N)\ge d-1\) suffices.
+Suppose \(\N>0\). For a subfamily of size \(N\) put
+\(R(N)=\binom{d+1}{2}-k-\vv(N)\).
+We need \(R(\N)\le\Delta_d\). It suffices to prove the same bound
+on each part of a partition, since divisibility survives addition.
 
-Assume now \(4\le k<q/2\). Write \(j=\lfloor\log_2 k\rfloor\)
-and \(t=d-j\), so \(2\le j\le d-2\) and \(t\ge2\).
-As \(m\ge q/k>2^{t-1}\), each largest component has dimension
-at least \(t\). It suffices to prove
-\begin{equation}\label{eq:target}
- k+\vv(\N)\ge d-1+2^j+2+\binom t2 .
-\end{equation}
+Let \(m\) be the largest half-size, attained \(c\) times.
+We have \(m\ge q/k\) and \(1\le k\le q/2\).
+For \(k\le3\), Lemma~\ref{lem:hyper} and \eqref{eq:v2} give
+\(R(\N)\le1-k\). For \(k=q/2\), use \(\vv(\N)\ge d-1\) and
+\(2^{d-1}\ge1+\binom d2\), by the first three terms of the
+binomial expansion.
 
-\caseof{More than \(2^j\) components}
-If \(c\) components attain \(m\), then \(mc<q\).
-Indeed, equality would give \(mk=q\), forcing \(k\) to be a
-power of two. Thus \(\vv(2mc)\le d\) in \eqref{eq:v2}.
-This saves one factor of two, and \(k\ge2^j+1\) gives the other.
-
-\caseof{Exactly \(2^j\) components}
-If \(m>2^t\), use dimension \(t+1\) in \eqref{eq:v2}.
-The gain is \(\binom{t+1}2-\binom t2=t\ge2\).
-Otherwise all half-sizes equal \(2^t\). Partition the family by
-the number of components of dimension greater than \(t\).
-In each part with positive such number, mark any cell of these
-components. The mark count is constant in the part and at most
-\(2q\), giving the same gain by Lemma~\ref{lem:mark}.
-
-It remains to count the part in which every span has dimension \(t\).
-The row, column and symbol labels of a component fill three cosets
-of \(U_C\), since each role has \(2^t\) labels and
-\(z-z_0=(x-x_0)+(y-y_0)\). Fix the unordered
-collection of these triples of label sets. Translating each triple
-by a cell identifies its restricted table with addition in \(\F_2^t\).
-Any connected 2-plex there fills those labels and has full span.
-These choices are independent. Distinct row sets distinguish the
-components, so there is no factorial denominator. Applying
-\eqref{eq:v2} in dimension \(t\) to each factor gives exponent at least
+Now \(4\le k<q/2\). Set \(j=\lfloor\log_2 k\rfloor\),
+\(t=d-j\), \(p=\lfloor j/2\rfloor\). Then \(t\ge2\) and
+\(1\le p\le\lfloor(d-2)/2\rfloor\).
+Since \(m>2^{t-1}\), each largest component spans at least
+\(t\) dimensions. Mark all \(M=2mc\le2q\) cells in these components.
+The first bound follows from \eqref{eq:refined}. We will prove the second.
 \[
- 2^j\left(t-1+\binom t2\right)
- \ge d-1+\binom t2+2 ,
+ R(\N)\le 1+L_d(t)-k,\qquad
+ R(\N)\le\max\{0,p(d-p)-4^p-1\}.
 \]
-because \((2^j-1)(t-1+\binom t2)\ge j+2\) for \(j,t\ge2\).
-Sum over the collections and parts to obtain \eqref{eq:target}.
+
+\caseof{Odd \(j=2p+1\)}
+Here \(k\ge2\cdot4^p\), so
+\(R(\N)\le p(d-p)+2-2\cdot4^p\le p(d-p)-4^p-1\).
+
+\caseof{Even \(j=2p\) with \(k>4^p\)}
+We have \(mc<q\), since equality would give \(mk=q\) and
+force \(k\) to be a power of two. Hence \(\vv(M)\le d\).
+This saves one in \eqref{eq:refined}, giving
+\(R(\N)\le p(d-p)-k\le p(d-p)-4^p-1\).
+
+\caseof{Exactly \(k=4^p\) components}
+Partition the family by the total number \(M'\) of cells in
+components of dimension greater than \(t\). In any part of size \(N\)
+with \(M'>0\), use these cells as marks. As \(M'\le2q\) and
+\(L_d(t)-L_d(t+1)=t\ge2\), \eqref{eq:refined} gives
+\(R(N)\le1+p(d-p)-t-4^p\).
+
+If \(M'=0\), all half-sizes are at most \(2^t\) and average \(2^t\).
+Thus every component has \(2^t\) labels in each role and \(t_C=t\).
+Its label sets are the cosets \(x_0+U_C,y_0+U_C,x_0+y_0+U_C\).
+Fix the unordered collection of these triples of label sets.
+The row sets distinguish the components. Translating each triple
+to \(U_C\) identifies its fillings with connected 2-plexes in
+dimension \(t\). Any such filling has full span there, and the
+choices are independent because the label sets in each role are
+disjoint. By \eqref{eq:v2} each count has valuation at least
+\(t-1+\binom t2\). Thus for the product \(N\),
+\[
+ k+\vv(N)\ \ge\ 2^j\binom{t+1}{2}\ \ge\ \binom{d+1}{2},
+\]
+since \(\binom{u+2}{2}/\binom{u+1}{2}\le2\) for \(u\ge2\).
+This gives \(R(N)\le0\) and completes the partition.
 \end{proof}
+
+\caseof{Growth}
+Taking \(p=\lfloor\log_4 d\rfloor\) for large \(d\) gives
+\(\Delta_d\ge d\log_4 d-O(d)\). Conversely for \(x=p-\log_4 d\),
+\(pd-4^p=d\log_4 d+d(x-4^x)\), and \(x-4^x\) is bounded above.
+Thus \(E_d=2^d+\tfrac12d^2-\tfrac12d\log_2 d+O(d)\).
+The accompanying code checks the index recurrence and the case
+inequalities for \(1\le d\le512\).
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Order \(2q\)&4&8&16&32&64&128&256&512\\
+\midrule
+DJWW exponent \(q+d\)&3&6&11&20&37&70&135&264\\
+Loss \(\Delta_d\)&0&0&0&0&0&0&1&2\\
+Exponent \(E_d\)&3&7&14&26&47&85&155&290\\
+Odd divisor \(O_d\) (Section~\ref{sec:odd})&1&3&7&45&31&1323&127&34425\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
 \pg{Odd divisors and fixed labels}\label{sec:odd}
 The order-32 example suggests a further question. The scalar action
@@ -380,6 +491,10 @@ admissible type. The same holds with the planes exchanged.
 The two fixed families are disjoint and all remaining orbits have
 size nine. This proves \(9\mid\N\). Together with \(15\mid\N\)
 it gives \(45\mid\N\).
+
+As a check, rotating \(W\) alone fixes 49,248 configurations.
+The 36,864 admissible ones comprise 35,712 of type \(\{8,24\}\)
+and 1,152 of type \(\{8,8,8,8\}\).
 
 \subsection{The general statement}
 \begin{prp}\label{prp:odd}
@@ -483,41 +598,41 @@ Proposition~\ref{prp:odd}. It is odd, so it combines with the power
 of two in Proposition~\ref{prp:two} for each term of \eqref{eq:lift}.
 \end{proof}
 
-\caseof{Growth}
-Taking \(j=\lfloor\log_2 d\rfloor\) for large \(d\) gives
-\(B_d\le \binom d2-d\log_2 d+O(d)\).
-The matching lower estimate follows from
-\(\binom{d-j}2\ge\binom d2-dj\) and the boundedness below of
-\(2^x-x\) with \(x=j-\log_2 d\). Both endpoint terms also satisfy
-this lower estimate for large \(d\).
+\subsection*{The limiting type at order 32}
+Here \(O_4=\lcm(1,9,15)=45\) and \(E_4=26\).
+The divisor \(2^{26}\cdot45\) is 192 times the one in
+DJWW's Corollary~8.3. The 21 nonzero terms in \cite[Table~1]{djww}
+have gcd \(2^{31}\cdot45\). Exactly one has valuation 31, the type
+consisting of eight components of size four. We count this type directly.
 
-\begin{center}
-\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
-\toprule
-Order \(2q\)&\(d\)&\(B_d\)&DJWW, Cor.~8.3&Theorem~\ref{thm:main}\\\midrule
-4&1&1&\(2^3\)&\(2^3\)\\
-8&2&2&\(2^6\cdot3\)&\(2^7\cdot3\)\\
-16&3&4&\(2^{11}\cdot7\)&\(2^{14}\cdot7\)\\
-32&4&7&\(2^{20}\cdot15\)&\(2^{26}\cdot45\)\\
-64&5&9&\(2^{37}\cdot31\)&\(2^{45}\cdot31\)\\
-128&6&12&\(2^{70}\cdot63\)&\(2^{81}\cdot1323\)\\
-\bottomrule
-\end{tabular*}
-\end{center}
+A component of size four has two rows, two columns and two symbols.
+It fills a \(2\times2\) subsquare, called an \emph{intercalate}.
+The two symbols on each diagonal coincide, so the row and column
+pairs have the same nonzero difference \(u\). The three label sets are
+\[
+ \{x,x+u\},\qquad\{y,y+u\},\qquad\{x+y,x+y+u\}.
+\]
+Conversely these pairs specify one intercalate. There are
+\(15\cdot8^2=960\) choices. The required 2-plexes correspond bijectively
+to exact covers of the 48 labels in the three roles by such blocks.
 
-\caseof{Order 32}
-Here \(B_4=\min\{7,8,7\}=7\) and \(O_4=\lcm(1,9,15)=45\).
-This gives 192 times the earlier divisor. The 21 nonzero contributions
-in \cite[Table~1]{djww} have gcd \(2^{31}\cdot45\).
-The argument accounts for its odd part and leaves a factor \(2^5\)
-unexplained. The question of \cite[\S3]{mmw} remains open.
+The \(15\cdot8=120\) blocks through row zero are equivalent under
+changes of basis and simultaneous translations of columns and symbols.
+For each initial block, take the least uncovered row at each step
+and try every compatible block containing it. Each cover occurs once,
+since just one of its blocks covers that row. The search gives
+2,928 completions for each initial block, so
+\[
+  N_{\{4,4,4,4,4,4,4,4\}}=120\cdot2928=351360,\qquad
+  2^{24}\cdot351360=2^{31}\cdot45\cdot61.
+\]
+The other 20 counts come from DJWW. The general bound leaves a
+factor \(2^5\) unexplained at order 32. The question of \cite[\S3]{mmw}
+for arbitrary 2-groups remains beyond this result.
 
-\caseof{Checks}
-The accompanying code enumerates the quotient 2-plexes for
-\(q=2,4,8\). For \(q=16\) it finds 49,248 configurations fixed by
-one specified plane rotation. Of these, 35,712 of type \(\{8,24\}\)
-and 1,152 of type \(\{8,8,8,8\}\) are admissible.
-The full order-32 comparison uses DJWW's published counts.
+\smallskip\noindent{\small\emph{Acknowledgement.} Feedback on the first draft
+suggested the Sylow argument in Section~\ref{sec:power} and the independent
+counts by used labels and by subsquares.}
 
 \begingroup\small
 \begin{thebibliography}{9}

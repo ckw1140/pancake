@@ -13,12 +13,14 @@ Davis, Jedwab, Wanless, Wiebe는 [논문 9절 질문 2](https://arxiv.org/pdf/26
 | 덧셈표 차수 | 기존 정리가 보장한 약수 | 이번 정리 1.1 |
 | ---: | ---: | ---: |
 | 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
-| 64 | $2^{37}\cdot31$ | **$2^{45}\cdot31$** |
-| 128 | $2^{70}\cdot63$ | **$2^{81}\cdot1323$** |
+| 64 | $2^{37}\cdot31$ | **$2^{47}\cdot31$** |
+| 128 | $2^{70}\cdot63$ | **$2^{85}\cdot1323$** |
 
-32차에서는 보장하는 약수가 **192배** 커집니다. 원 논문 표의 실제 최대공약수 $2^{31}\cdot45$까지는 $2^5$가 더 남습니다. 3쪽에서 원 질문에 대한 짧은 증명을 읽을 수 있고, 4–7쪽에서 더 강한 일반식을 증명합니다. 독립 검토가 남은 연구 초안입니다.
+32차에서는 보장하는 약수가 **192배** 커집니다. 원 논문 표의 실제 최대공약수 $2^{31}\cdot45$까지는 $2^5$가 더 남습니다. [8쪽](transversal-divisibility/transversal-divisibility.pdf#page=8)에서는 2의 지수가 정확히 31인 유일한 유형을 따로 셌습니다.
 
-[7쪽 논문](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [선행 연구와 후속 문헌 조사](transversal-divisibility/literature.md) · [검증 결과](transversal-divisibility/checked.txt)
+[3쪽](transversal-divisibility/transversal-divisibility.pdf#page=3)에서 원 질문에 대한 짧은 증명을 읽을 수 있습니다. 개정한 4–5쪽에서는 표시한 칸을 고정하는 대칭이 다른 칸에서 어떻게 움직일 수 있는지 분석합니다. 이로써 초안보다 64차의 보장 지수는 45에서 47로, 128차는 81에서 85로 높아집니다. 보강한 증명은 독립 검토가 남아 있습니다.
+
+[8쪽 논문](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [선행 연구와 후속 문헌 조사](transversal-divisibility/literature.md) · [검증 결과](transversal-divisibility/checked.txt)
 
 ## 주요 연구 성과 · 직사각 행렬의 퍼머넌트
 

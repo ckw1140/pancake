@@ -13,12 +13,12 @@ In [§9, Question 2](https://arxiv.org/pdf/2610.35611v2#page=17), Davis, Jedwab,
 | Order | Earlier guarantee | Theorem 1.1 |
 | ---: | ---: | ---: |
 | 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
-| 64 | $2^{37}\cdot31$ | **$2^{45}\cdot31$** |
-| 128 | $2^{70}\cdot63$ | **$2^{81}\cdot1323$** |
+| 64 | $2^{37}\cdot31$ | **$2^{47}\cdot31$** |
+| 128 | $2^{70}\cdot63$ | **$2^{85}\cdot1323$** |
 
-At order 32 the divisor grows by a factor of **192**. The published counts have a common factor of $2^5$ beyond this bound. The proof uses independent switches and the symmetries of a marked cell. It awaits independent review.
+At order 32 the guaranteed divisor grows by a factor of **192**. The published contributions share a further factor of $2^5$. [Page 8](transversal-divisibility/transversal-divisibility.pdf#page=8) independently counts the only type attaining the minimum exponent 31. The revised proof bounds the symmetries fixing a marked cell and raises the first draft's exponents from 45 to 47 at order 64 and from 81 to 85 at order 128. This refinement awaits independent review.
 
-[Seven-page paper](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [Prior work and search](transversal-divisibility/literature.md) · [Reproduce the checks](transversal-divisibility/README.md#reproduce)
+[Eight-page paper](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [Prior work and search](transversal-divisibility/literature.md) · [Reproduce the checks](transversal-divisibility/README.md#reproduce)
 
 ## Featured result · Rectangular permanents
 
