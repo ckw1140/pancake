@@ -1,0 +1,12 @@
+Uniform bound arithmetic verified through d=18
+order=4, DJWW=2^3 * 1, new=2^3 * 1
+order=8, DJWW=2^6 * 3, new=2^7 * 3
+order=16, DJWW=2^11 * 7, new=2^14 * 7
+order=32, DJWW=2^20 * 15, new=2^26 * 45
+order=64, DJWW=2^37 * 31, new=2^45 * 31
+order=128, DJWW=2^70 * 63, new=2^81 * 1323
+q=2, types={(4,): 1}, transversals=8
+q=4, types={(8,): 12}, transversals=384
+q=8, types={(4, 4, 4, 4): 56, (4, 12): 8960, (8, 8): 2688, (16,): 454272}, transversals=244744192
+q=16, rotation-fixed=49248, liftable={(8, 8, 8, 8): 1152, (8, 24): 35712}
+DJWW Table 1: 21 nonzero terms, total=935373426152330923868160, gcd=2^31 * 45

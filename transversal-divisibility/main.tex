@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,tikz,fancyhdr,titlesec}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{53697A}
+\definecolor{copper}{HTML}{9D491F}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Divisibility of transversal counts in elementary abelian 2-groups},
+  pdfsubject={An answer to Question 2 of Davis, Jedwab, Wanless and Wiebe},
+  pdfkeywords={Latin squares, transversals, complete mappings, 2-plexes, divisibility}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Divisibility of transversal counts}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\quad 28 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Latin squares\quad / \quad Elementary abelian 2-groups}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .3ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .4ex}{1ex}
+\newtheoremstyle{prop}{8pt}{8pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prp}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\vv}{\nu_2}
+\newcommand{\N}{N_{\lambda}}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.10}
+\linespread{1.075}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}ENUMERATIVE COMBINATORICS\quad / \quad RESEARCH DRAFT
+\hfill 28 DECEMBER 2026}\par
+\vspace{3pt}
+\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}
+Divisibility of transversal counts in\\
+elementary abelian 2-groups\par}
+\medskip
+\noindent\textbf{Abstract.}
+We strengthen the divisibility theorem of Davis, Jedwab, Wanless and
+Wiebe for transversals in the addition table of a binary vector space.
+For order \(2^{d+1}\), their lower bound on the exponent of two is \(2^d+d\).
+We give a uniform exponent
+\(2^d+\tfrac12d^2-d\log_2 d+O(d)\)
+and prove divisibility by \((2^e-1)^{d/e}\) for every \(e\mid d\).
+Both bounds hold separately for each cycle type of the projected
+2-plex. At order 32 the guaranteed divisor increases from
+\(2^{20}\cdot15\) to \(2^{26}\cdot45\).
+The proof counts marked components and separates the label sets
+preserved by odd-order symmetries.
+
+\section{The question and the result}
+Let \(d\ge1\), \(q=2^d\) and \(V=\F_2^d\). Let \(T_{d+1}\) count
+transversals of the addition table of \(\F_2\times V\).
+A transversal selects one cell in each row and uses every column
+and symbol once. Equivalently, it is a permutation \(f\) of this group
+for which \(x\mapsto x+f(x)\) is also a permutation.
+Such an \(f\) is called a complete mapping.
+
+McKay, McLeod and Wanless \cite[\S3]{mmw} observed that the
+transversal count of each 2-group of order \(n\le16\) is divisible
+by \(2^{n-1}\), and asked whether this holds for general \(n\).
+Wanless \cite[\S4]{wan} returned to the question in his survey.
+At order 32, a computation for the elementary abelian group gave
+the predicted factor \(2^{31}\) separately in every contributing
+cycle type \cite[Table~1]{djww}.
+
+Davis, Jedwab, Wanless and Wiebe (DJWW) \cite[Cor.~8.3]{djww}
+proved \(2^{q+d}(q-1)\mid T_{d+1}\) and asked in
+\cite[\S9, Question~2]{djww} whether this can be strengthened.
+We answer affirmatively for all \(d\ge2\). Define
+\begin{align*}
+ B_d&=\min\left(\left\{1+\binom d2,\,2^{d-1}\right\}
+ \cup\left\{2^j+2+\binom{d-j}{2}:2\le j\le d-2\right\}\right),\\
+ E_d&=q+d-1+B_d,\qquad
+ O_d=\lcm_{e\mid d}\bigl\{(2^e-1)^{d/e}\bigr\}.
+\end{align*}
+The index \(j\) is integral. The second set is empty for \(d<4\).
+
+\begin{thm}\label{thm:main}
+For every \(d\ge1\),
+\[
+ \boxed{\displaystyle 2^{E_d}O_d\ \mid\ T_{d+1}.}
+\]
+The divisibility holds term by term in the cycle-type expansion
+\eqref{eq:lift}.
+\end{thm}
+Since \(q-1\mid O_d\) and \(B_d\ge2\) for \(d\ge2\), this is a strict
+improvement. At \(d=1\) the count is eight. Section~\ref{sec:mark}
+already gives a short proof of a strict gain. The key observation
+is that fixing one cell fixes its entire component. With many
+components the lifts supply powers of two. With few components a
+large one supplies extra powers through its orbit size.
+Sections~\ref{sec:power}--\ref{sec:comparison} prove the full bound
+without enumeration.
+
+\pg{Quotient cells and binary choices}\label{sec:lift}
+Write a cell of the quotient table as \((x,y,z)\) with \(z=x+y\) in \(V\).
+Deleting the first bit in each role of a transversal produces a
+\emph{2-plex} \(D\), a set using each label twice in each role. Indeed, two
+cells projecting to the same triple would have opposite row bits and
+opposite column bits, hence identical symbol bits, which is impossible.
+
+Join the two cells with each common row, column or symbol, colouring
+the edge by its role. Each vertex has one neighbour of each colour.
+A connected component with \(2m\) cells uses \(m\) distinct labels in
+each role, with \(m\ge2\). Following DJWW, call the multiset
+\(\lambda=\{2m_1,\ldots,2m_k\}\) the \emph{cycle type}.
+Thus \(\sum_i m_i=q\). Put \(\N=\#\{D:\text{type}(D)=\lambda\}\)
+and call the type \emph{admissible} if every \(m_i\) is even.
+
+\begin{prp}[DJWW, Corollary 5.7 \cite{djww}]\label{prp:lift}
+A 2-plex of admissible type has \(2^{q+k}\) transversal lifts.
+Every other type has none. In particular
+\begin{equation}\label{eq:lift}
+ T_{d+1}=\sum_{\lambda\ \mathrm{admissible}}2^{q+k}\N .
+\end{equation}
+\end{prp}
+\begin{proof}
+We give a derivation of the lift formula by independent switches.
+Each vertex needs bits
+\((a,b,c)\) with \(a+b+c=0\). Bits for each role must differ across
+the corresponding edge. Choose opposite row bits \(a\) on each row
+edge. Each cell now has two options for the pair \((b,c)=(b,a+b)\).
+Each option uses a lifted column \((b,y)\) and a lifted symbol
+\((c,z)\). All these resources must be covered exactly once.
+
+Deleting the row edges leaves \(h\) alternating column-symbol cycles.
+On a column edge the column bit flips. On a symbol edge from \(i\)
+to \(j\) it changes by \(1+a_i+a_j\). The cycle closes precisely when
+the sum of its row bits is zero, as its length is even. In a consistent
+assignment these cycles are the independent switch blocks. Changing
+one column bit forces the entire cycle to change. There are \(2^h\)
+assignments of column and symbol bits.
+
+Contract the \(h\) cycles and restore the \(q\) row edges. Reversing
+the row choice on one edge toggles the parities at its ends. A loop
+has no effect. The incidence map over \(\F_2\) has rank \(h-k\),
+since a spanning forest generates all vectors of even sum on each
+component. The parity sum on component \(i\) is \(m_i\bmod2\), one
+per row edge. Thus exactly the admissible types allow consistent row
+choices, in number \(2^{q-h+k}\). Multiplying by \(2^h\) proves the result.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.45cm, every node/.style={font=\small\sffamily}]
+\coordinate (a) at (0,1.35); \coordinate (b) at (2.8,1.35);
+\coordinate (c) at (2.8,0); \coordinate (d) at (0,0);
+\draw[muted,dashed,thick] (a)--(c) (b)--(d);
+\draw[teal,very thick] (a)--(b) (d)--(c);
+\draw[copper,very thick] (a)--(d) (b)--(c);
+\foreach \p/\lab/\pos in {a/000/left,b/101/right,c/011/right,d/110/left}{
+  \fill[ink] (\p) circle (2.15pt);
+  \node[\pos,ink] at (\p) {\lab};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+\small\noindent\textbf{Figure 1.} For \(q=2\), the four triples form
+one component. Removing the dashed row edges leaves one cycle of
+horizontal column edges and vertical symbol edges.
+Here \(h=k=1\), so the four row orientations each give two lifts.
+\end{minipage}
+\end{center}
+
+\caseof{Two decompositions}
+The \(h\) cycles describe choices after the row bits have been fixed.
+Restoring the row edges can join several such cycles into one of the
+\(k\) original components. It is \(k\) that appears in the lift
+exponent and in the estimates that follow.
+
+\pg{A marked cell fixes its component}\label{sec:mark}
+For a fixed cycle type, we estimate \(\N\) by marking a cell
+and bounding the stabilizer of the resulting pair.
+
+Consider the group of transformations
+\begin{equation}\label{eq:affine}
+ (x,y,z)\longmapsto(Ax+a,Ay+b,Az+a+b),
+ \qquad A\in\GL(d,2),\quad a,b\in V .
+\end{equation}
+It preserves the relation \(x+y=z\) and all three edge colours. For a
+component \(C\) with a cell \((x_0,y_0,z_0)\) put
+\[
+ U_C=\langle x-x_0,\,y-y_0:(x,y,z)\in C\rangle\le V,
+ \qquad t_C=\dim U_C .
+\]
+Changing the base cell leaves \(U_C\) unchanged. The action in
+\eqref{eq:affine} takes \(U_C\) to \(AU_C\).
+
+\begin{lem}[Marked cells]\label{lem:mark}
+Let an invariant family of \(N\) 2-plexes have exactly \(M>0\)
+eligible cells per member, with eligibility preserved by the group.
+If \(t_C\ge t\) for every component containing an eligible cell, then
+\[
+ q^2\prod_{i=0}^{t-1}(q-2^i)\ \mid\ MN.
+\]
+\end{lem}
+\begin{proof}
+Mark one eligible cell. The stabilizer of this marked 2-plex fixes
+the unique neighbour
+of each colour. Propagating along paths fixes the entire component
+pointwise. Once \(A\) is known, fixing the marked cell determines
+\(a\) and \(b\), and fixing its component forces \(A\) to fix
+\(U_C\) pointwise.
+
+Thus the stabilizer embeds, via the linear part, into the pointwise
+stabilizer of an independent \(t\)-tuple in \(\GL(d,2)\). The latter
+subgroup has index \(\prod_{i=0}^{t-1}(q-2^i)\), the number of ordered
+independent \(t\)-tuples. The affine group has order \(q^2|\GL(d,2)|\).
+Each orbit of marked objects therefore has size divisible by the
+displayed integer. Sum the orbit sizes.
+\end{proof}
+
+Write \(\vv(n)\) for the exponent of two in \(n\), with
+\(\vv(0)=+\infty\). Marking all \(2q\) cells with \(t=1\) gives
+\((q/2)(q-1)\mid\N\), the field case of \cite[Thm.~8.1]{djww}.
+If a size \(2m\) occurs \(c\) times, mark any cell in such a component.
+The \(m\) row labels alone give \(t_C\ge\lceil\log_2 m\rceil\).
+For any common dimension lower bound \(t\) for these components,
+\begin{equation}\label{eq:v2}
+ \vv(\N)\ge2d+\binom t2-\vv(2mc)
+ \ge d-1+\binom t2 ,
+\end{equation}
+since \(\vv(q-2^i)=i\) for \(i<d\) and \(mc\le q\).
+
+\begin{cor}\label{cor:short}
+For \(d\ge2\), every term of \eqref{eq:lift} is divisible by
+\(2^{q+d+1}(q-1)\).
+\end{cor}
+\begin{proof}
+If \(k\ge2\), add \(q+k\) to the lower bound \(d-1\).
+If \(k=1\), the component uses every row, so \(t=d\).
+Now \eqref{eq:v2} gives exponent at least \(q+d+\binom d2\)
+after lifting. Both cases retain the odd factor \(q-1\).
+\end{proof}
+
+\caseof{Connected 2-plexes in other groups}
+For any group \(H\) of even order \(n\), the number of connected
+2-plexes in its table is divisible by \(n|\operatorname{Aut}(H)|/2\).
+Indeed, on cells \(z=xy\) use
+\((x,y,z)\mapsto(a\alpha(x),\alpha(y)b,a\alpha(z)b)\)
+for \(a,b\in H\) and \(\alpha\in\operatorname{Aut}(H)\).
+Fixing a marked 2-plex fixes every cell, hence every row and column.
+The action on marked objects is free, so divide the group order
+\(n^2|\operatorname{Aut}(H)|\) by the \(2n\) possible marks.
+
+\pg{The uniform power of two}\label{sec:power}
+We refine the estimate by separating the cases in which every
+component fills its smallest possible affine space.
+
+\begin{lem}\label{lem:hyper}
+A component of \(2m\) cells with \(m>q/4\) has \(t_C=d\).
+\end{lem}
+\begin{proof}
+For a nonzero linear functional \(u\) on \(V\), classify cells by the
+two bits \(u(x),u(y)\). In the resulting \(2\times2\) table of counts
+each row and column total is \(q\). The diagonal total is also \(q\),
+since \(u(z)=u(x)+u(y)\). Hence all four counts are \(q/2\).
+If \(U_C\) were proper, a nonzero \(u\) annihilating it would put
+all \(2m\) cells in a single class.
+\end{proof}
+
+\begin{prp}\label{prp:two}
+For every cycle type with \(k\) components,
+\(q+k+\vv(\N)\ge E_d\).
+\end{prp}
+\begin{proof}
+Let \(m\) be the largest half-size. If \(k\le3\), then
+\(m\ge q/k>q/4\). Lemma~\ref{lem:hyper} and \eqref{eq:v2}
+give \(q+k+\vv(\N)\ge q+d-1+1+\binom d2\).
+For \(k=q/2\), the estimate \(\vv(\N)\ge d-1\) suffices.
+
+Assume now \(4\le k<q/2\). Write \(j=\lfloor\log_2 k\rfloor\)
+and \(t=d-j\), so \(2\le j\le d-2\) and \(t\ge2\).
+As \(m\ge q/k>2^{t-1}\), each largest component has dimension
+at least \(t\). It suffices to prove
+\begin{equation}\label{eq:target}
+ k+\vv(\N)\ge d-1+2^j+2+\binom t2 .
+\end{equation}
+
+\caseof{More than \(2^j\) components}
+If \(c\) components attain \(m\), then \(mc<q\).
+Indeed, equality would give \(mk=q\), forcing \(k\) to be a
+power of two. Thus \(\vv(2mc)\le d\) in \eqref{eq:v2}.
+This saves one factor of two, and \(k\ge2^j+1\) gives the other.
+
+\caseof{Exactly \(2^j\) components}
+If \(m>2^t\), use dimension \(t+1\) in \eqref{eq:v2}.
+The gain is \(\binom{t+1}2-\binom t2=t\ge2\).
+Otherwise all half-sizes equal \(2^t\). Partition the family by
+the number of components of dimension greater than \(t\).
+In each part with positive such number, mark any cell of these
+components. The mark count is constant in the part and at most
+\(2q\), giving the same gain by Lemma~\ref{lem:mark}.
+
+It remains to count the part in which every span has dimension \(t\).
+The row, column and symbol labels of a component fill three cosets
+of \(U_C\), since each role has \(2^t\) labels and
+\(z-z_0=(x-x_0)+(y-y_0)\). Fix the unordered
+collection of these triples of label sets. Translating each triple
+by a cell identifies its restricted table with addition in \(\F_2^t\).
+Any connected 2-plex there fills those labels and has full span.
+These choices are independent. Distinct row sets distinguish the
+components, so there is no factorial denominator. Applying
+\eqref{eq:v2} in dimension \(t\) to each factor gives exponent at least
+\[
+ 2^j\left(t-1+\binom t2\right)
+ \ge d-1+\binom t2+2 ,
+\]
+because \((2^j-1)(t-1+\binom t2)\ge j+2\) for \(j,t\ge2\).
+Sum over the collections and parts to obtain \eqref{eq:target}.
+\end{proof}
+
+\pg{Odd divisors and fixed labels}\label{sec:odd}
+The order-32 example suggests a further question. The scalar action
+on \(V=\F_2^4\) gives a factor 15. The nonzero entries in the last
+column of DJWW's Table~1 have greatest common divisor \(2^{31}\cdot45\).
+Where does the extra factor of three come from?
+
+\subsection{Separation by stabilizers}
+For any label set \(S\subseteq V\), a \emph{configuration on \(S\)}
+is a set of triples \(x+y=z\) in \(S^3\) using each member of \(S\)
+twice in each role. We use the same graph and type conventions.
+An admissible configuration requires \(|S|\) even, since its component
+half-sizes are even and sum to \(|S|\). The empty configuration is allowed.
+
+\begin{lem}[Separation]\label{lem:separate}
+If an odd-order group \(L\) of linear maps preserves a configuration,
+then the three labels of any cell have identical stabilizers in \(L\).
+Each class of labels with the same stabilizer supports a union of
+whole components.
+\end{lem}
+\begin{proof}
+An element fixing a row label permutes the two cells in that row.
+Its odd order forces it to fix both, hence their column and symbol
+labels. Apply the same argument in the other roles. Neighbours share
+a label, so the equality propagates to the entire component.
+\end{proof}
+
+In particular the labels fixed by the whole group support their
+own configuration. For abelian \(L\) all stabilizer classes are
+\(L\)-invariant. On invariant unions of disjoint classes we may count
+independently and sum over distributions of the prescribed multiset
+of component sizes.
+
+\subsection{Two independent rotations at order 32}
+Split \(V=F\oplus W\) into two binary planes. Rotate each plane
+independently by a linear map cycling its three nonzero vectors.
+This gives a group \(C_3^2\). An element rotating both planes fixes
+only zero. Lemma~\ref{lem:separate} excludes an invariant
+configuration on \(V\), since a singleton cannot support a 2-plex.
+
+Consider configurations fixed by a rotation of \(W\) alone.
+They split over \(F\) and \(V\setminus F\).
+On the first region a rotation of \(F\) has only zero fixed.
+On the second it fixes the three nonzero vectors of \(W\).
+Both fixed label sets have odd size, so neither region admits a
+rotation-invariant admissible configuration. We may rotate the
+\(F\) coordinates independently in each region while retaining
+invariance under the rotation of \(W\).
+The fixed count is therefore a multiple of \(3\cdot3\) for each
+admissible type. The same holds with the planes exchanged.
+The two fixed families are disjoint and all remaining orbits have
+size nine. This proves \(9\mid\N\). Together with \(15\mid\N\)
+it gives \(45\mid\N\).
+
+\subsection{The general statement}
+\begin{prp}\label{prp:odd}
+For every \(e\mid d\) and every admissible type \(\lambda\),
+\[
+                         (2^e-1)^{d/e}\mid\N.
+\]
+\end{prp}
+We prove this one prime power at a time. The auxiliary argument
+below supplies a separate factor for each summand of dimension \(e\).
+
+\pg{Counting configurations on the moving labels}\label{sec:proof}
+Fix \(e\mid d\) and a prime power \(\ell^w\) exactly dividing \(2^e-1\).
+The case \(e=1\) is vacuous. Write \(R\) for the subgroup of
+order \(\ell^w\) in \(\F_{2^e}^{\times}\). On a sum of \(r\)
+copies of \(\F_{2^e}\), let \(P_r=R^r\) multiply the coordinates
+independently. Write \(Q_r=P_r[\ell]\simeq\F_\ell^r\) for the
+subgroup killed by \(\ell\). A subgroup has \emph{full support} if
+it projects nontrivially to each coordinate.
+
+\begin{lem}\label{lem:outside}
+Let \(F\ne0\) be a binary space of dimension divisible by \(e\),
+\(B=\F_{2^e}^{\,r}\), \(r\ge1\), and \(S=(F\oplus B)\setminus F\).
+Let \(P_r\) act trivially on \(F\). For any full-support subgroup
+\(L\le Q_r\), the number of \(L\)-invariant configurations on \(S\)
+of any prescribed admissible type is divisible by \(\ell^{wr}\).
+\end{lem}
+\begin{proof}
+Induct on \(r\). At each \(r\) treat ranks at least two first.
+
+\caseof{Rank at least two}
+Group the coordinate maps \(L\to R[\ell]\) according to their
+kernels. These kernels have index \(\ell\) and trivial intersection,
+so there are at least two classes. For a class \(I\) write \(K_I\)
+for its kernel and \(B_I\) for its coordinate subspace. Exactly the
+labels in \((F\oplus B_I)\setminus F\) have stabilizer \(K_I\).
+Indeed, a vector using coordinates from different classes has
+stabilizer contained in the intersection of two distinct hyperplanes.
+
+By Lemma~\ref{lem:separate} these regions and the remaining labels
+can be filled independently. On region \(I\) the image of \(L\)
+has full support on \(|I|<r\) coordinates. Induction gives a factor
+\(\ell^{w|I|}\) there. Multiply over the classes and sum over the
+possible type distributions. The remaining labels contribute an
+integer factor. In particular, the factors from the coordinate
+classes alone supply
+\[
+              \prod_I \ell^{w|I|}=\ell^{wr}.
+\]
+
+\caseof{Rank one}
+Within the \(L\)-fixed family, objects with a larger stabilizer in
+\(Q_r\) form a union of fixed sets of larger subgroups containing
+\(L\). Their intersections are fixed sets of the generated subgroups.
+The preceding case and inclusion-exclusion give the desired divisor
+for this union.
+
+For the objects with stabilizer exactly \(L\) in \(Q_r\), let another
+copy of \(R\) multiply all \(e\)-dimensional coordinates of \(F\) by
+the same scalar. The abelian group \(P_r\times R\) preserves the family.
+We claim that each stabilizer in this group projects injectively to
+the first coordinate of \(P_r\).
+
+Indeed, suppose \((g,h)\) stabilizes an object and \(g_1=1\).
+If \(h\ne1\), the fixed labels in \(S\) are \(U\setminus\{0\}\)
+for a nonzero subspace \(U\) of \(B\) containing the first coordinate
+space. Their odd cardinality contradicts Lemma~\ref{lem:separate}.
+If \(h=1\) and \(g\ne1\), a power of \(g\) of order \(\ell\) belongs
+to \(L\) and has first coordinate one. This contradicts rank one
+and full support. Thus the stabilizer \(J\) has order dividing
+\(\ell^w\). The orbit size satisfies
+\[
+ \frac{|P_r\times R|}{|J|}
+ =\ell^{wr}\frac{\ell^w}{|J|}\ \in\ \ell^{wr}\mathbb Z .
+\]
+This also proves the base case \(r=1\).
+\end{proof}
+
+\pg{Completion and comparison}\label{sec:comparison}
+\begin{proof}[Proof of Proposition~\ref{prp:odd}]
+Induct on \(a=d/e\) and use \(P_a\) on \(V=\F_{2^e}^a\).
+Objects with trivial stabilizer have orbit size \(\ell^{wa}\).
+Every nontrivial stabilizer meets \(Q_a\) nontrivially, since it
+contains an element of order \(\ell\). By inclusion-exclusion it
+suffices to treat the fixed set of each nonzero \(L\le Q_a\).
+
+Let \(B\) be the sum of the \(r\) coordinates on which \(L\) acts
+nontrivially, and \(F\) the sum of the others. If \(r=a\), only
+zero is fixed, which is impossible by Lemma~\ref{lem:separate}.
+This includes the base case \(a=1\).
+Otherwise the configurations split over \(F\) and its complement.
+For each type distribution the first count supplies \(\ell^{w(a-r)}\)
+by induction and the second supplies \(\ell^{wr}\) by
+Lemma~\ref{lem:outside}. This proves the assertion for each prime
+power exactly dividing \(2^e-1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the least common multiple over \(e\mid d\) in
+Proposition~\ref{prp:odd}. It is odd, so it combines with the power
+of two in Proposition~\ref{prp:two} for each term of \eqref{eq:lift}.
+\end{proof}
+
+\caseof{Growth}
+Taking \(j=\lfloor\log_2 d\rfloor\) for large \(d\) gives
+\(B_d\le \binom d2-d\log_2 d+O(d)\).
+The matching lower estimate follows from
+\(\binom{d-j}2\ge\binom d2-dj\) and the boundedness below of
+\(2^x-x\) with \(x=j-\log_2 d\). Both endpoint terms also satisfy
+this lower estimate for large \(d\).
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Order \(2q\)&\(d\)&\(B_d\)&DJWW, Cor.~8.3&Theorem~\ref{thm:main}\\\midrule
+4&1&1&\(2^3\)&\(2^3\)\\
+8&2&2&\(2^6\cdot3\)&\(2^7\cdot3\)\\
+16&3&4&\(2^{11}\cdot7\)&\(2^{14}\cdot7\)\\
+32&4&7&\(2^{20}\cdot15\)&\(2^{26}\cdot45\)\\
+64&5&9&\(2^{37}\cdot31\)&\(2^{45}\cdot31\)\\
+128&6&12&\(2^{70}\cdot63\)&\(2^{81}\cdot1323\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\caseof{Order 32}
+Here \(B_4=\min\{7,8,7\}=7\) and \(O_4=\lcm(1,9,15)=45\).
+This gives 192 times the earlier divisor. The 21 nonzero contributions
+in \cite[Table~1]{djww} have gcd \(2^{31}\cdot45\).
+The argument accounts for its odd part and leaves a factor \(2^5\)
+unexplained. The question of \cite[\S3]{mmw} remains open.
+
+\caseof{Checks}
+The accompanying code enumerates the quotient 2-plexes for
+\(q=2,4,8\). For \(q=16\) it finds 49,248 configurations fixed by
+one specified plane rotation. Of these, 35,712 of type \(\{8,24\}\)
+and 1,152 of type \(\{8,8,8,8\}\) are admissible.
+The full order-32 comparison uses DJWW's published counts.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{djww} J.~A. Davis, J. Jedwab, I.~M. Wanless and A. Wiebe.
+\href{https://arxiv.org/abs/2610.35611v2}{Counting transversals in Latin squares over groups of even order}.
+arXiv:2610.35611v2, 11 December 2026.
+\bibitem{mmw} B.~D. McKay, J.~C. McLeod and I.~M. Wanless.
+\href{https://doi.org/10.1007/s10623-006-0012-8}{The number of transversals in a Latin square}.
+\emph{Des. Codes Cryptogr.} \textbf{40} (2006), 269--284.
+\bibitem{wan} I.~M. Wanless. \href{https://arxiv.org/abs/0903.5142}{Transversals in Latin squares}.
+\emph{Quasigroups Related Systems} \textbf{15} (2007), 169--190.
+See also arXiv:0903.5142, p.~13.
+\end{thebibliography}
+\endgroup
+\end{document}

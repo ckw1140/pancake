@@ -6,12 +6,13 @@ PANCAKE_DIR := pancake-sorting
 NOTES_DIR := transferable-lemmas
 SWITCH_DIR := $(NOTES_DIR)/switch_blocks
 PACKING_DIR := cover-extrema/diagonal-packing
+DIVISIBILITY_DIR := transversal-divisibility
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
-.PHONY: check-switch-core check-switches check-packing
-.PHONY: docs paper notes cover cover-update rectangular switches packing clean
+.PHONY: check-switch-core check-switches check-packing check-divisibility
+.PHONY: docs paper notes cover cover-update rectangular switches packing divisibility clean
 
-check: check-pancake check-notes check-cover check-cover-update
+check: check-pancake check-notes check-cover check-cover-update check-divisibility
 
 check-pancake: formal finite
 
@@ -31,6 +32,12 @@ check-switches: check-switch-core
 	PYTHONPATH=$(NOTES_DIR) $(PYTHON) -B cover-extrema/check_switches.py > build/cover-switches-check.txt
 	diff -u cover-extrema/switches.txt build/cover-switches-check.txt
 	cat build/cover-switches-check.txt
+
+check-divisibility:
+	mkdir -p build
+	PYTHONPATH=$(NOTES_DIR) $(PYTHON) -B $(DIVISIBILITY_DIR)/check.py > build/divisibility-check.txt
+	diff -u $(DIVISIBILITY_DIR)/checked.txt build/divisibility-check.txt
+	cat build/divisibility-check.txt
 
 check-packing:
 	mkdir -p build
@@ -63,7 +70,13 @@ check-cover-update:
 	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
 	cat build/cover-update-check.txt
 
-docs: paper notes cover cover-update rectangular packing
+docs: paper notes cover cover-update rectangular packing divisibility
+
+divisibility:
+	mkdir -p build
+	$(XELATEX) $(TEXFLAGS) -jobname=$(DIVISIBILITY_DIR) $(DIVISIBILITY_DIR)/main.tex
+	$(XELATEX) $(TEXFLAGS) -jobname=$(DIVISIBILITY_DIR) $(DIVISIBILITY_DIR)/main.tex
+	cp build/$(DIVISIBILITY_DIR).pdf $(DIVISIBILITY_DIR)/$(DIVISIBILITY_DIR).pdf
 
 packing:
 	mkdir -p build

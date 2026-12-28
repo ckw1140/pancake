@@ -4,6 +4,22 @@
 
 팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 원고와 연구별 상세 안내는 영어로 작성되어 있습니다.
 
+## 주 연구 문제 · 덧셈표의 횡단선 수는 어떤 수로 나누어떨어질까?
+
+행과 열에 같은 길이의 이진 벡터를 붙이고, 각 자리에서 두 비트를 더해 2로 나눈 나머지를 칸에 적습니다. 모든 행·열·기호를 정확히 한 번씩 쓰도록 칸을 고른 것이 **횡단선**입니다.
+
+Davis, Jedwab, Wanless, Wiebe는 [논문 9절 질문 2](https://arxiv.org/pdf/2610.35611v2#page=17)에서 횡단선 수에 대해 이미 증명한 약수보다 더 큰 약수를 보장할 수 있는지 물었습니다. 이번 [독립 논문](transversal-divisibility/README.md)은 **8차 이상인 모든 초등 아벨 2군의 덧셈표**에서 더 큰 약수를 보장합니다. 원 논문의 분류에 따라 순환 유형별로 횡단선을 따로 세어도 각각의 개수가 이 약수로 나누어떨어집니다.
+
+| 덧셈표 차수 | 기존 정리가 보장한 약수 | 이번 정리 1.1 |
+| ---: | ---: | ---: |
+| 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
+| 64 | $2^{37}\cdot31$ | **$2^{45}\cdot31$** |
+| 128 | $2^{70}\cdot63$ | **$2^{81}\cdot1323$** |
+
+32차에서는 보장하는 약수가 **192배** 커집니다. 원 논문 표의 실제 최대공약수 $2^{31}\cdot45$까지는 $2^5$가 더 남습니다. 3쪽에서 원 질문에 대한 짧은 증명을 읽을 수 있고, 4–7쪽에서 더 강한 일반식을 증명합니다. 독립 검토가 남은 연구 초안입니다.
+
+[7쪽 논문](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [선행 연구와 후속 문헌 조사](transversal-divisibility/literature.md) · [검증 결과](transversal-divisibility/checked.txt)
+
 ## 주요 연구 성과 · 직사각 행렬의 퍼머넌트
 
 **열을 하나 더 쓸 수 있으면 최댓값이 얼마나 커질까?** 모든 성분이 0 이상 1 이하이고 각 행의 합이 2일 때, 퍼머넌트의 최댓값은 $6\times 6$ 행렬에서 **8**, $6\times 7$ 행렬에서 **12**입니다. 두 행씩 두 쌍을 만들고 나머지 두 행이 여분의 열 하나를 공유하면 $2\times 2\times 3=12$를 얻습니다.
@@ -21,6 +37,7 @@
 
 | 연구 | 핵심 질문 | 원고 |
 | --- | --- | --- |
+| [초등 아벨 2군 덧셈표의 횡단선 수와 약수](transversal-divisibility/README.md) | 순환 유형별 횡단선 수에서 2의 거듭제곱과 홀수 인수를 얼마나 보장할 수 있을까? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [단면의 합을 지정한 직사각 배열의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [가중 정확 덮개 부록](cover-extrema/addendum/README.md) | 덧셈표의 대각선을 보존하면 횡단선 수의 상한이 어떻게 달라질까? 정점이 6개인 그래프에서는 어떤 간선 색칠이 최적일까? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
@@ -59,6 +76,8 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 같은 조건을 만족하면 장애 시 대체 배치, 시험 시간표, 함께 배포하거나 되돌릴 변경 묶음에도 적용할 수 있습니다. 여분이 하나만 있어도 독립성이 깨질 수 있습니다. 예를 들어 두 사람이 같은 빈 시간대를 대체안으로 갖는다면, 한 명씩은 옮길 수 있지만 동시에 옮길 수는 없습니다. 원래 배치까지 가능한 근무표는 세 개입니다.
 
 ## 한 문제에서 다음 문제로
+
+**[횡단선 수의 약수](transversal-divisibility/README.md)**를 구할 때는 각 행의 한 비트를 정해 놓으면 열과 기호가 만드는 순환 하나가 전환 블록 하나가 됩니다. 행 조건을 다시 연결하면 여러 블록이 한 연결 성분으로 묶입니다. 성분이 많으면 독립적인 선택에서 2의 인수가 많이 생깁니다. 성분이 적으면 큰 성분 하나의 칸에 표시를 해 두고, 그 표시를 보존하는 대칭을 세어 추가 인수를 얻습니다.
 
 **팬케이크 정렬 원고 7절**에서는 세 가지 변경이 각각 가능한 위상 세 개 중 많아야 하나를 배제합니다. 모든 선택을 막으려면 세 제약이 같은 선에 작용하면서 서로 다른 위상을 하나씩 배제해야 합니다.
 
@@ -109,6 +128,7 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |
+| 횡단선 수의 약수 | `make check-divisibility` | `make divisibility` | [검증 코드](transversal-divisibility/check.py) · [32차 자료](transversal-divisibility/order32.tsv) · [기대 출력](transversal-divisibility/checked.txt) |
 | 직사각 행렬의 퍼머넌트 | `make check-rectangular` | `make rectangular` | [계산기](rectangular-permanents/one_spare.py) · [기대 출력](rectangular-permanents/checked.txt) |
 | 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |
 | 보조정리 | `make check-notes` | `make notes` | [기존 검사](transferable-lemmas/sample-output.txt) · [전환 블록 검사](transferable-lemmas/switch_blocks/checked.txt) |

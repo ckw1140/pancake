@@ -4,6 +4,22 @@
 
 This collection follows a question about pancake sorting into extremal combinatorics. Each study includes a reading guide, proofs and reproducible computations.
 
+## Main problem · Divisibility of transversal counts
+
+**What always divides the number of transversals in a binary addition table?** A transversal selects one cell in every row and uses each column and each symbol once. The labels here are binary vectors, added bit by bit modulo two.
+
+In [§9, Question 2](https://arxiv.org/pdf/2610.35611v2#page=17), Davis, Jedwab, Wanless and Wiebe ask whether their divisibility theorem can be strengthened. Our [standalone paper](transversal-divisibility/README.md) gives a strictly larger divisor at every order $2^{d+1}$ with $d\ge2$. It works separately for every cycle type in their counting formula.
+
+| Order | Earlier guarantee | Theorem 1.1 |
+| ---: | ---: | ---: |
+| 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
+| 64 | $2^{37}\cdot31$ | **$2^{45}\cdot31$** |
+| 128 | $2^{70}\cdot63$ | **$2^{81}\cdot1323$** |
+
+At order 32 the divisor grows by a factor of **192**. The published counts have a common factor of $2^5$ beyond this bound. The proof uses independent switches and the symmetries of a marked cell. It awaits independent review.
+
+[Seven-page paper](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [Prior work and search](transversal-divisibility/literature.md) · [Reproduce the checks](transversal-divisibility/README.md#reproduce)
+
 ## Featured result · Rectangular permanents
 
 **What is one extra column worth?** With six rows, entries in $[0,1]$ and every row sum equal to two, the largest permanent rises from **8** for a $6\times 6$ matrix to **12** for a $6\times 7$ matrix. Two pairs of rows and two rows sharing the spare column give $2\cdot 2\cdot 3=12$.
@@ -21,6 +37,7 @@ The [six-page preprint](rectangular-permanents/rectangular-permanents.pdf) expan
 
 | Study | Central question | Manuscript |
 | --- | --- | --- |
+| [Divisibility of transversal counts in elementary abelian 2-groups](transversal-divisibility/README.md) | Which powers of two and odd factors divide the contribution from each cycle type? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [Sharp bounds for rectangular permanents with prescribed slice sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
 | [Addendum to the cover study](cover-extrema/addendum/README.md) | How do balanced sets sharpen the diagonal bound, and how many independent color switches fit on six vertices? | [PDF](cover-extrema/addendum/cover-update.pdf) · [TeX](cover-extrema/addendum/addendum.tex) |
@@ -37,6 +54,7 @@ These manuscripts are research drafts. The proposed pancake bound remains open t
 2. **[Transferable lemmas, §§1–4](transferable-lemmas/README.md#switch-blocks-in-section-3).** With two options per row in an exact cover, Lemma 3.2 identifies the groups that must switch together. Corollary 3.3 turns a minimum change size into count and probability bounds. Section 4 applies the result to multidimensional permanents.
 3. **[Cover extrema, §§2–3](cover-extrema/README.md#from-exact-covers-to-transversals).** The same proofs appear as Lemma 2.1 and Corollary 2.2. A cell in a Latin square supplies its column and its symbol. A switch between transversals must change at least three rows, giving an upper bound across menus.
 4. **[Rectangular permanents, §§5–6 of the cover study](rectangular-permanents/README.md).** If resources may go unused, switches can also follow paths ending at spare resources. Each spare allows a group of rows to share a new option.
+5. **[Transversal divisibility, §§2–3](transversal-divisibility/README.md).** With the row bits fixed, each cycle of column and symbol constraints is a switch block. Restoring the row constraints joins cycles into components. Marking one cell fixes its whole component under any symmetry that preserves the mark and the three roles.
 
 For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
 
@@ -50,6 +68,7 @@ Run these commands from the repository root. The Python scripts use the standard
 
 | Study | Run checks | Inspect the evidence | Rebuild PDF |
 | --- | --- | --- | --- |
+| Transversal divisibility | `make check-divisibility` | [Enumeration](transversal-divisibility/check.py) · [Order-32 data](transversal-divisibility/order32.tsv) · [Expected output](transversal-divisibility/checked.txt) | `make divisibility` |
 | Rectangular permanents | `make check-rectangular` | [Optimizer](rectangular-permanents/one_spare.py) · [Expected output](rectangular-permanents/checked.txt) | `make rectangular` |
 | Pancake sorting | `make check-pancake` | [Verification guide](pancake-sorting/VERIFICATION.md) · [134 exceptional families](pancake-sorting/verification/exceptions.tsv) | `make paper` |
 | Transferable lemmas | `make check-notes` | [Tests](transferable-lemmas/check.py) · [Expected output](transferable-lemmas/sample-output.txt) | `make notes` |

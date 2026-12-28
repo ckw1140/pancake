@@ -13,6 +13,8 @@ The [companion notes](../lemmas.tex) give the general results in Section 3. The 
 
 The [rectangular permanent preprint](../../rectangular-permanents/main.tex) treats unused resources separately in §2. Its Lemma 2.1 bounds the total weight of paths ending at one unused resource.
 
+The [transversal divisibility paper](../../transversal-divisibility/README.md) uses this module to check binary lifts of 2-plexes. With row bits fixed, each alternating column-symbol cycle is one switch block. Restoring the row edges gives the components used in the marked-cell argument.
+
 ## Decompose a fixed menu
 
 Run the examples from `transferable-lemmas/` with Python 3.10 or later.
