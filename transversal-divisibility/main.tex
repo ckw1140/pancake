@@ -1,6 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm,headheight=15pt]{geometry}
-\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage{xcolor,tikz,fancyhdr,titlesec}
 \usepackage[unicode,bookmarksnumbered]{hyperref}
 \definecolor{ink}{HTML}{142F43}
@@ -9,11 +17,12 @@
 \definecolor{copper}{HTML}{9D491F}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
   pdftitle={Divisibility of transversal counts in elementary abelian 2-groups},
+  pdfauthor={Kiwon Choi},
   pdfsubject={An answer to Question 2 of Davis, Jedwab, Wanless and Wiebe},
   pdfkeywords={Latin squares, transversals, complete mappings, 2-plexes, divisibility}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink}Divisibility of transversal counts}
-\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\quad 28 DEC 2026}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}VERSION 2\quad 28 DEC 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}Latin squares\quad / \quad Elementary abelian 2-groups}
 \fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -44,7 +53,7 @@
 
 \begin{document}
 \thispagestyle{opening}
-\noindent{\sffamily\bfseries\small\color{teal}ENUMERATIVE COMBINATORICS\quad / \quad RESEARCH DRAFT
+\noindent{\sffamily\bfseries\small\color{teal}ENUMERATIVE COMBINATORICS\quad / \quad VERSION 2
 \hfill 28 DECEMBER 2026}\par
 \vspace{3pt}
 \noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{9pt}
@@ -52,27 +61,27 @@
 Divisibility of transversal counts in\\
 elementary abelian 2-groups\par}
 \medskip
+\noindent{\sffamily\color{teal}Contributed by Kiwon Choi}\par
+\medskip
 \noindent\textbf{Abstract.}
-We strengthen the divisibility theorem of Davis, Jedwab, Wanless and
-Wiebe for transversals in the addition table of a binary vector space.
-For order \(2^{d+1}\), their lower bound on the exponent of two is \(2^d+d\).
-We give a uniform exponent
-\(2^d+\tfrac12d^2-\tfrac12d\log_2 d+O(d)\)
-and prove divisibility by \((2^e-1)^{d/e}\) for every \(e\mid d\).
-Both bounds hold separately for each cycle type of the projected
-2-plex. At order 32 the guaranteed divisor increases from
-\(2^{20}\cdot15\) to \(2^{26}\cdot45\).
-We bound a Sylow 2-subgroup of a marked-cell stabilizer by extending
-its fixed space. Odd-order symmetries separate the labels into sets
-that can be counted independently.
+We study transversals in the addition table of an elementary abelian
+2-group of order \(2^{d+1}\). Davis, Jedwab, Wanless and Wiebe asked
+whether their divisibility bound could be strengthened. We raise the
+guaranteed exponent of two from \(2^d+d\) to \(2^d+d(d+1)/2\) and
+obtain the odd factor \((2^e-1)^{d/e}\) for each divisor \(e\) of \(d\).
+Both conclusions hold separately for each cycle type of the projected
+2-plex. To handle disconnected 2-plexes, we decompose them into closed
+blocks, count the ways to fill the resulting regions independently and
+bound the symmetries of the remaining data. At order 32 the guaranteed
+divisor increases from \(2^{20}\cdot15\) to \(2^{26}\cdot45\).
 
 \section{The question and the result}
 Let \(d\ge1\), \(q=2^d\) and \(V=\F_2^d\). Let \(T_{d+1}\) count
 transversals of the addition table of \(\F_2\times V\).
 A transversal selects one cell in each row and uses every column
-and symbol once. Equivalently, it is a permutation \(f\) of this group
-for which \(x\mapsto x+f(x)\) is also a permutation.
-Such an \(f\) is called a complete mapping.
+and symbol once. Equivalently, it is a permutation \(\pi\) of this group
+for which \(x\mapsto x+\pi(x)\) is also a permutation.
+Such a permutation is called a complete mapping.
 
 McKay, McLeod and Wanless \cite[\S3]{mmw} observed that the
 transversal count of each 2-group of order \(n\le16\) is divisible
@@ -85,32 +94,29 @@ cycle type \cite[Table~1]{djww}.
 Davis, Jedwab, Wanless and Wiebe (DJWW) \cite[Cor.~8.3]{djww}
 proved \(2^{q+d}(q-1)\mid T_{d+1}\) and asked in
 \cite[\S9, Question~2]{djww} whether this can be strengthened.
-We answer affirmatively for all \(d\ge2\). Define
-\begin{align*}
- \Delta_d&=\max\left(\{0\}\cup
- \left\{p(d-p)-4^p-1:1\le p\le\lfloor(d-2)/2\rfloor\right\}\right),\\
- E_d&=q+\binom{d+1}{2}-\Delta_d,\qquad
+We answer affirmatively for every \(d\ge2\). Put
+\[
+ b(d)=\binom d2,\qquad f(d)=d+b(d)=\binom{d+1}{2},\qquad
  O_d=\lcm_{e\mid d}\bigl\{(2^e-1)^{d/e}\bigr\}.
-\end{align*}
-Here \(p\) is integral. The second set is empty for \(d<4\).
-
+\]
 \begin{thm}\label{thm:main}
-For every \(d\ge1\),
+For every \(d\ge1\), with \(E_d=2^d+f(d)\),
 \[
  \boxed{\displaystyle 2^{E_d}O_d\ \mid\ T_{d+1}.}
 \]
-The divisibility holds term by term in the cycle-type expansion
-\eqref{eq:lift}.
+The same divisor applies to every term of the cycle-type
+expansion \eqref{eq:lift}.
 \end{thm}
-The exponent \(q+\binom{d+1}{2}\) comes from marking one cell in a
-connected 2-plex. The loss \(\Delta_d\) accounts for disconnected types.
-It vanishes through \(d=6\), giving exponents \(47\) and \(85\) at
-orders 64 and 128. Since \(p(d-p)\le d^2/4<\binom d2\) for \(d>2\),
-\(E_d>q+d\) for \(d\ge2\), and \(q-1\mid O_d\). At \(d=1\) the count is eight.
+Taking \(e=d\) recovers \(q-1\). The additional power of two is
+\(2^{\binom d2}\). For \(d=1\) the count is eight.
+The short proof in Section~\ref{sec:mark} already gives a strict
+gain for \(d\ge2\).
 
-Section~\ref{sec:mark} gives a short proof of a strict gain.
-Sections~\ref{sec:power}--\ref{sec:comparison} establish the full
-divisor without enumeration. The numerical checks are separate.
+The main question in the proof is why disconnected types retain the
+full exponent obtained for connected ones. Sections~\ref{sec:power}--\ref{sec:global}
+prove this without enumeration. Sections~\ref{sec:odd}--\ref{sec:comparison}
+supply the odd factors. Section~\ref{sec:checks} gives numerical checks
+and compares the two versions.
 
 \pg{Quotient cells and binary choices}\label{sec:lift}
 Write a cell of the quotient table as \((x,y,z)\) with \(z=x+y\) in \(V\).
@@ -190,9 +196,9 @@ exponent and in the estimates that follow.
 
 \caseof{Direct check}
 At order \(n=2q\), label vectors by binary integers. Translate columns
-to set \(f(0)=0\). Then \(f(1)\notin\{0,1\}\). Simultaneous linear
+to set \(\pi(0)=0\). Then \(\pi(1)\notin\{0,1\}\). Simultaneous linear
 changes of basis fixing \(1\) act transitively on the \(n-2\) choices
-for \(f(1)\). Set \(f(1)=2\), count row by row tracking used columns
+for \(\pi(1)\). Set \(\pi(1)=2\), count row by row tracking used columns
 and symbols, and multiply by \(n(n-2)\). This recovers the totals in
 \eqref{eq:lift} at orders 4, 8 and 16, namely \(8\), \(384\) and \(244\,744\,192\).
 
@@ -271,173 +277,363 @@ Fixing a marked 2-plex fixes every cell, hence every row and column.
 The action on marked objects is free, so divide the group order
 \(n^2|\operatorname{Aut}(H)|\) by the \(2n\) possible marks.
 
-\pg{The power of two in a marked orbit}\label{sec:power}
-The stabilizer in Lemma~\ref{lem:mark} fixes a component pointwise.
-Its action on the other cells is constrained by the two occurrences
-of every label. We use both facts to bound its 2-part.
-
-\begin{lem}[Large components]\label{lem:hyper}
-A component of \(2m\) cells with \(m>q/4\) has \(t_C=d\).
-\end{lem}
-\begin{proof}
-For a nonzero linear functional \(u\) on \(V\), the four classes
-of cells defined by \((u(x),u(y))\) have \(q/2\) cells each by
-DJWW \cite[Prop.~7.1]{djww}. Indeed, in the \(2\times2\) table
-of counts each row, column and diagonal has sum \(q\), the last
-condition coming from \(u(z)=u(x)+u(y)\).
-If \(U_C\) were proper, a nonzero \(u\) vanishing on \(U_C\)
-would put all \(2m>q/2\) cells in one class.
-\end{proof}
-
-For \(1\le s\le d\) write \(d-s=2p+\delta\), with
-\(\delta\in\{0,1\}\), and put \(L_d(s)=p(d-p)+\delta\).
-
-\begin{lem}[Extending a fixed subspace]\label{lem:sylow}
-A 2-subgroup \(S\le\GL(d,2)\) preserving a 2-plex and fixing
-an \(s\)-dimensional subspace \(X\) pointwise satisfies
-\(\log_2|S|\le L_d(s)\).
-\end{lem}
-\begin{proof}
-Induct downwards on \(s\). For \(s=d\) the group is trivial.
-Otherwise \(S\) fixes some nonzero coset \(x+X\) in \(V/X\).
-Indeed, there are \(2^{d-s}-1\) nonzero cosets and every orbit
-has size a power of two. Choose a cell \(v=(x,y,z)\) in row \(x\).
-Its stabilizer \(S_v\) fixes \(X'=X+\langle x,y\rangle\) pointwise.
-
-\caseof{One new dimension}
-If \(\dim X'=s+1\), then \(y\in X\) or \(y\in x+X\).
-In the latter case \(z=x+y\in X\). Thus \(S\) fixes a column
-or symbol label of \(v\). Only two cells carry that label in that
-role, so \([S:S_v]\le2\).
-
-\caseof{Two new dimensions}
-If \(\dim X'=s+2\), the row of an image of \(v\) lies in \(x+X\).
-Each of these \(2^s\) rows contains two cells, so \([S:S_v]\le2^{s+1}\).
-
-For \(s<d\), direct substitution gives
+\pg{Closed blocks and marked cells}\label{sec:power}
+The following estimate will give the full power of two in
+Theorem~\ref{thm:main}. It also applies to types that have no lifts.
+\begin{prp}\label{prp:two}
+For every type \(\lambda\) with \(k\) components,
 \[
- L_d(s)-L_d(s+1)=
- \begin{cases}s & d-s\ \text{even},\\ 1 & d-s\ \text{odd},\end{cases}
- \qquad L_d(s)-L_d(s+2)=s+1\quad(s+2\le d).
+                 k+\vv(\N)\ \ge\ f(d).
 \]
-Since \(s\ge1\), in either case
-\(\log_2[S:S_v]\le L_d(s)-L_d(\dim X')\).
-Adding the induction bound for \(\log_2|S_v|\) proves the claim.
+\end{prp}
+Write \(G\) for the group in \eqref{eq:affine}. Its order has
+valuation \(2d+b(d)\). In dimension \(h\), the subgroup of
+\(\GL(h,2)\) fixing a \(y\)-space pointwise has order of valuation
+\(b(h)-b(y)\), by the ordered-tuple calculation in Lemma~\ref{lem:mark}.
+
+We first isolate parts of the table on which cells can be chosen
+independently. A local estimate counts fillings within each part.
+A second estimate counts placements of the parts by bounding the
+group preserving their arrangement. The same weights occur in both
+estimates and cancel in their product.
+
+\subsection{Blocks and closure}
+Keep the three roles distinct. A \emph{block} of direction \(W\le V\)
+is the triple of label sets
+\[
+                 (x+W,\ y+W,\ x+y+W).
+\]
+Its dimension is \(\dim W\). We use \(W_A\) for the direction of
+a block \(A\), and write \(V\) also for the full block.
+Containment and set operations on labels are role by role.
+A cell belongs to a block if all its labels do. Any two labels of
+a cell in a block force the third to lie there.
+
+The smallest block containing a nonempty collection of cells is
+obtained by taking one as origin and spanning the row and column
+differences. More generally, the \emph{hull} of two blocks has
+direction generated by their two directions and the differences of
+their row and column origins. Indeed, any containing block must
+include these vectors in its direction, and they suffice.
+
+A block is \emph{closed} in \(D\) if every cell of \(D\) with a label
+in the block belongs to it. It supports a union of whole components,
+with every label used twice. In particular a closed block has positive
+dimension, since a single cell cannot occur twice. Two closed blocks
+sharing a label contain the same two cells carrying it. Their intersection
+is therefore a block, with the intersection of their directions,
+and is closed. Otherwise they are disjoint in every role. Adjoin the
+empty set as a bottom element. The least closed block containing a
+cell \(c\) is its \emph{closure}. All cells of its component have the
+same closure.
+
+\begin{lem}[Extending a fixed block]\label{lem:grow}
+Let a subgroup of \(G\) preserve a set \(X\) of cells with each
+label used at most twice in its role. Suppose the subgroup fixes
+every label of a block \(Z\). If a cell of \(X\) has a label in \(Z\)
+but lies outside \(Z\), a subgroup of index at most two fixes
+pointwise a block of dimension \(\dim Z+1\) containing both.
+\end{lem}
+\begin{proof}
+The orbit of the cell has size at most two, by the fixed label.
+Take its stabilizer. Using a triple of \(Z\) as origin makes all
+three actions linear with the same linear part. Of the three new
+coordinates one belongs to \(W_Z\) and the other two represent the
+same nonzero coset modulo \(W_Z\). Adjoining one of these to \(W_Z\)
+gives the required fixed direction.
 \end{proof}
 
-\begin{cor}[Marked orbits]\label{cor:sylow}
-Under the hypotheses of Lemma~\ref{lem:mark}, with \(1\le t\le d\),
-\begin{equation}\label{eq:refined}
- \vv(N)\ \ge\ 2d+\binom d2-L_d(t)-\vv(M).
-\end{equation}
+\caseof{Where the argument can stop}
+If the extension stops early, the fixed block already contains every
+cell incident with any of its labels. The group may still act on the
+complement. We account for that action by keeping track of the closed
+blocks and counting the ways to fill the regions between them.
+
+\pg{From components to a chain of blocks}\label{sec:layers}
+\begin{lem}[Full closure]\label{lem:full}
+If the closure of a marked cell in a component \(C\) is \(V\),
+then the order of its stabilizer in the group preserving \(D\)
+divides \(2^{d-t_C}\).
+\end{lem}
+\begin{proof}
+By Lemma~\ref{lem:mark} the stabilizer fixes the component pointwise,
+hence also its hull of dimension \(t_C\). Until the block is full it
+cannot be closed. Apply Lemma~\ref{lem:grow} with \(X=D\) at each step.
+After \(d-t_C\) steps the subgroup fixes every label, hence is trivial.
+\end{proof}
+
+\begin{cor}\label{cor:atom}
+Let \(\mathcal A\) be a \(G\)-invariant family of 2-plexes of a fixed
+type with \(k\) components and no proper nonempty closed block.
+Then \(k+\vv(|\mathcal A|)\ge f(d)\).
 \end{cor}
 \begin{proof}
-Translate the marked cell to \((0,0,0)\). Its stabilizer in the
-group preserving the translated 2-plex acts linearly and fixes
-a \(t\)-space in \(U_C\) pointwise. Lemma~\ref{lem:sylow} bounds
-the order of a Sylow 2-subgroup of this stabilizer by \(2^{L_d(t)}\).
-The group in \eqref{eq:affine} has order of valuation \(2d+\binom d2\).
-Thus every marked orbit has size divisible by \(2^{2d+\binom d2-L_d(t)}\).
-Sum the orbit sizes to get \(MN\) and subtract \(\vv(M)\).
+Choose a half-size \(m\) of multiplicity \(a\) and allow all \(2ma\)
+marks in these components. Every such component has
+\(t_C\ge\vv(m)\), since \(m\le2^{t_C}\).
+By Lemma~\ref{lem:full} each marked orbit has size divisible by
+\(2^{2d+b(d)-d+\vv(m)}\). Thus
+\[
+ \vv(|\mathcal A|)\ge f(d)-1-\vv(a)\ge f(d)-k,
+ \qquad 1+\vv(a)\le a\le k .
+\]
 \end{proof}
+
+\subsection{Regions}
+Put \(K_0=\varnothing\). While \(K_i\ne V\), take all closed blocks
+minimal among those strictly containing \(K_i\). Call this set
+\(\mathcal E_i\) and let \(K_{i+1}\) be the least closed block
+containing its members. It exists by intersection, and the chain
+strictly increases to \(K_{r+1}=V\). These data are canonical under \(G\).
+
+The members of \(\mathcal E_0\) are the \emph{atoms}. They are
+pairwise disjoint. For \(i>0\) call the members of \(\mathcal E_i\)
+\emph{petals} over the core \(K_i\). Two distinct ones intersect
+exactly in \(K_i\), by minimality. For \(E\in\mathcal E_i\) its
+\emph{region} consists of the labels in \(E\setminus K_i\).
+A cell of \(D\) touching this region lies wholly in it, by closedness of
+both blocks. Regions at different levels are disjoint since all
+earlier regions lie in \(K_i\).
+
+The \emph{skeleton} \(\sigma\) records the chain, its sets
+\(\mathcal E_i\), the multiset of component sizes in each region,
+and every cell outside the regions, called a \emph{free cell}.
+A free cell is recorded with all three labels. The skeleton omits
+the cells inside the regions.
 
 \caseof{Example}
-Take \(d=6\) and \(t=4\). The pointwise stabilizer of a 4-space in
-\(\GL(6,2)\) has order of valuation \(\binom62-\binom42=9\).
-Preserving the 2-plex reduces this upper bound to \(L_6(4)=5\).
-Two steps of dimension one give a combined index at most \(2^2\),
-and a single step of dimension two gives at most \(2^5\).
-Thus \eqref{eq:refined} gains four powers of two over \eqref{eq:v2}.
-
-\caseof{Orbit check}
-After translating the mark to zero, we checked the stabilizer bound
-on all 702 linear orbits at \(q=8\) and all 11 orbits of the type
-with eight four-cell components at \(q=16\).
-
-\clearpage
-\subsection*{A uniform bound over cycle types}
-\begin{prp}\label{prp:two}
-For every cycle type with \(k\) components,
-\(q+k+\vv(\N)\ge E_d\).
-\end{prp}
-\begin{proof}
-Suppose \(\N>0\). For a subfamily of size \(N\) put
-\(R(N)=\binom{d+1}{2}-k-\vv(N)\).
-We need \(R(\N)\le\Delta_d\). It suffices to prove the same bound
-on each part of a partition, since divisibility survives addition.
-
-Let \(m\) be the largest half-size, attained \(c\) times.
-We have \(m\ge q/k\) and \(1\le k\le q/2\).
-For \(k\le3\), Lemma~\ref{lem:hyper} and \eqref{eq:v2} give
-\(R(\N)\le1-k\). For \(k=q/2\), use \(\vv(\N)\ge d-1\) and
-\(2^{d-1}\ge1+\binom d2\), by the first three terms of the
-binomial expansion.
-
-Now \(4\le k<q/2\). Set \(j=\lfloor\log_2 k\rfloor\),
-\(t=d-j\), \(p=\lfloor j/2\rfloor\). Then \(t\ge2\) and
-\(1\le p\le\lfloor(d-2)/2\rfloor\).
-Since \(m>2^{t-1}\), each largest component spans at least
-\(t\) dimensions. Mark all \(M=2mc\le2q\) cells in these components.
-The first bound follows from \eqref{eq:refined}. We will prove the second.
-\[
- R(\N)\le 1+L_d(t)-k,\qquad
- R(\N)\le\max\{0,p(d-p)-4^p-1\}.
-\]
-
-\caseof{Odd \(j=2p+1\)}
-Here \(k\ge2\cdot4^p\), so
-\(R(\N)\le p(d-p)+2-2\cdot4^p\le p(d-p)-4^p-1\).
-
-\caseof{Even \(j=2p\) with \(k>4^p\)}
-We have \(mc<q\), since equality would give \(mk=q\) and
-force \(k\) to be a power of two. Hence \(\vv(M)\le d\).
-This saves one in \eqref{eq:refined}, giving
-\(R(\N)\le p(d-p)-k\le p(d-p)-4^p-1\).
-
-\caseof{Exactly \(k=4^p\) components}
-Partition the family by the total number \(M'\) of cells in
-components of dimension greater than \(t\). In any part of size \(N\)
-with \(M'>0\), use these cells as marks. As \(M'\le2q\) and
-\(L_d(t)-L_d(t+1)=t\ge2\), \eqref{eq:refined} gives
-\(R(N)\le1+p(d-p)-t-4^p\).
-
-If \(M'=0\), all half-sizes are at most \(2^t\) and average \(2^t\).
-Thus every component has \(2^t\) labels in each role and \(t_C=t\).
-Its label sets are the cosets \(x_0+U_C,y_0+U_C,x_0+y_0+U_C\).
-Fix the unordered collection of these triples of label sets.
-The row sets distinguish the components. Translating each triple
-to \(U_C\) identifies its fillings with connected 2-plexes in
-dimension \(t\). Any such filling has full span there, and the
-choices are independent because the label sets in each role are
-disjoint. By \eqref{eq:v2} each count has valuation at least
-\(t-1+\binom t2\). Thus for the product \(N\),
-\[
- k+\vv(N)\ \ge\ 2^j\binom{t+1}{2}\ \ge\ \binom{d+1}{2},
-\]
-since \(\binom{u+2}{2}/\binom{u+1}{2}\le2\) for \(u\ge2\).
-This gives \(R(N)\le0\) and completes the partition.
-\end{proof}
-
-\caseof{Growth}
-Taking \(p=\lfloor\log_4 d\rfloor\) for large \(d\) gives
-\(\Delta_d\ge d\log_4 d-O(d)\). Conversely for \(x=p-\log_4 d\),
-\(pd-4^p=d\log_4 d+d(x-4^x)\), and \(x-4^x\) is bounded above.
-Thus \(E_d=2^d+\tfrac12d^2-\tfrac12d\log_2 d+O(d)\).
-The accompanying code checks the index recurrence and the case
-inequalities for \(1\le d\le512\).
+In dimension three a closed line uses two labels per role and
+supports one intercalate. If the remaining twelve cells are connected,
+the line is the only atom, and the full table is the only petal.
+Section~\ref{sec:checks} counts the fillings of this petal.
 
 \begin{center}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
-\toprule
-Order \(2q\)&4&8&16&32&64&128&256&512\\
-\midrule
-DJWW exponent \(q+d\)&3&6&11&20&37&70&135&264\\
-Loss \(\Delta_d\)&0&0&0&0&0&0&1&2\\
-Exponent \(E_d\)&3&7&14&26&47&85&155&290\\
-Odd divisor \(O_d\) (Section~\ref{sec:odd})&1&3&7&45&31&1323&127&34425\\
-\bottomrule
-\end{tabular*}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small\sffamily}]
+\foreach \name/\yy in {Rows/1.25,Columns/.625,Symbols/0}{
+ \node[anchor=east,text=ink] at (-.18,\yy){\name};
+ \foreach \xx in {0,1}{
+  \filldraw[fill=copper!12,draw=copper] (\xx,\yy) rectangle ++(.95,.5);
+  \node[text=ink] at (\xx+.475,\yy+.25){\xx};}
+ \foreach \xx in {2,3,...,7}{
+  \filldraw[fill=teal!9,draw=teal] (\xx+.25,\yy) rectangle ++(.95,.5);
+  \node[text=ink] at (\xx+.725,\yy+.25){\xx};}}
+\node[text=copper] at (.975,2.1){\(K_1\)};
+\node[text=teal] at (5.225,2.1){\(K_2\setminus K_1\)};
+\end{tikzpicture}
+
+\small\textbf{Figure 2.} In coordinates with \(K_1\) on the line
+\(\{0,1\}\), the atom uses four cells and the outer region uses twelve.
+The petal \(K_2\) includes the core.
 \end{center}
+
+\pg{Why the fillings are independent}\label{sec:refill}
+For \(E\in\mathcal E_i\) a filling \(X_E\) uses only labels of
+its region, each twice in its role, with the prescribed component
+sizes. Let \(B\) denote the three label sets of any nonempty union
+of its components. We require
+\begin{equation}\label{eq:test}
+ \text{if } K_j\cup B \text{ is a block for } 0\le j\le i,
+ \quad\text{then } j=i \text{ and } K_i\cup B=E .
+\end{equation}
+For an atom this means that it has no proper nonempty closed block.
+For a petal, the test uses only the given flag and the local filling.
+
+The original filling passes. Indeed, \(K_j\cup B\), when a block,
+is closed, since all its labels are exhausted by the cells in
+\(K_j\) and the chosen components. For \(j=i\) use minimality of
+\(E\). For \(j<i\) this block would have to contain a member of
+\(\mathcal E_j\). That member lies in \(K_{j+1}\subseteq K_i\)
+and strictly contains \(K_j\), whereas the intersection of
+\(K_j\cup B\) with \(K_i\) is just \(K_j\).
+
+\begin{lem}[Independent fillings]\label{lem:refill}
+The 2-plexes with skeleton \(\sigma\) correspond bijectively to
+independent choices of fillings satisfying \eqref{eq:test}.
+\end{lem}
+\begin{proof}
+Make these choices and retain all free cells. The result \(D'\)
+is a 2-plex with unchanged type. The recorded \(K_i\) and \(E\)'s
+remain closed, since each region is wholly inside or wholly outside
+any one of them, and no free cell has changed. Components cannot cross between regions.
+
+Fix \(j\). We prove that every block \(F\) closed in \(D'\) strictly
+above \(K_j\) contains some member of \(\mathcal E_j\). Induct on
+the least \(l\ge j\) for which \(F\subseteq K_{l+1}\).
+If \(F\cap K_l\) strictly contains \(K_j\), apply the assertion
+to that intersection at a smaller level. Otherwise
+\(F\cap K_l=K_j\), also covering the base case \(l=j\).
+
+If \(F\) meets the region of \(E\in\mathcal E_l\), then
+\(F\cap E\) is a block. Its labels consist of \(K_j\) together with
+the labels of a nonempty union of components of \(X_E\), since
+the intersection is closed in \(D'\). By \eqref{eq:test} we have
+\(l=j\) and \(E\subseteq F\). If \(F\) meets no such region, all
+its labels outside \(K_j\) are used by free cells. Thus \(F\) was
+closed in \(D\) as well, and the assertion follows there.
+
+Consequently the minimal extensions of \(K_j\) are exactly the
+recorded ones. Their least closed upper bound in \(D'\) lies in
+\(K_{j+1}\). It contains all the extensions, and its other labels
+are used only by free cells. It was therefore closed in \(D\), so
+equals \(K_{j+1}\). This recovers the entire skeleton. Restriction
+to the regions recovers the unique choices.
+\end{proof}
+
+Let \(J_E\) count the allowed fillings and \(k_E\) their components.
+The number of objects with skeleton in the orbit of \(\sigma\) is
+\begin{equation}\label{eq:product}
+                         |G\sigma|\prod_{i=0}^r\prod_{E\in\mathcal E_i}J_E.
+\end{equation}
+The group transports fillings bijectively between skeletons in an orbit.
+The type is determined by the recorded multisets together with the
+components formed by the free cells.
+
+\caseof{Why all earlier cores matter}
+Suppose \(K_1\subsetneq K_2\subsetneq V\). A collection of components
+outside \(K_2\) might form a block together with \(K_1\), introducing
+a new minimal extension of \(K_1\). Checking only for a disjoint
+block or an extension of \(K_2\) would miss it.
+Section~\ref{sec:checks} gives a concrete example.
+
+\pg{The local divisibility estimate}\label{sec:local}
+Write \(e=\dim E\) and set
+\[
+ w(E)=
+ \begin{cases}
+ f(e),&E\in\mathcal E_0,\\
+ b(e)-b(\kappa)-(e-\kappa)+1,&
+ E\in\mathcal E_i,\ i>0,\ \kappa=\dim K_i .
+ \end{cases}
+\]
+In the second case \(\kappa\ge1\), so \(w(E)\ge1\).
+\begin{lem}\label{lem:local}
+Every region satisfies \(k_E+\vv(J_E)\ge w(E)\).
+\end{lem}
+\begin{proof}
+For an atom use Corollary~\ref{cor:atom} in dimension \(e\).
+For a petal put \(K=K_i\), \(\kappa_1=\dim K_1\), and identify
+\(E\) with the full table on \(W_E\) by choosing a triple in
+\(K_1\) as origin. The group \(H\) of maps of the form
+\eqref{eq:affine} on \(E\) preserving \(K_1,\ldots,K_i\) acts on
+the allowed fillings by \eqref{eq:test}. Its translations are two
+arbitrary vectors in \(W_{K_1}\). In a basis adapted to the flag,
+the linear parts contain the upper unitriangular group, whose
+order \(2^{b(e)}\) accounts for the whole 2-part of \(\GL(e,2)\).
+Thus \(\vv(|H|)=2\kappa_1+b(e)\).
+
+Choose a half-size \(m\) of multiplicity \(a\) and mark any of
+the \(2ma\) corresponding cells. Let \(Q\) stabilize a marked
+filling. As in Lemma~\ref{lem:mark}, it fixes the hull of the
+marked component pointwise. Write \(t\) for its dimension.
+If \(m=2^t\), the component would exhaust that block in all
+three roles, violating \eqref{eq:test} with \(j=0\).
+Thus \(t\ge1+\vv(m)\).
+
+\caseof{Reaching the core}
+Starting at this hull, apply Lemma~\ref{lem:grow} to \(X_E\)
+until a block \(Z\) shares a label with \(K\). This must happen.
+Otherwise a terminal block would be disjoint from \(K\) and
+exhausted by components of \(X_E\), again violating the test
+with \(j=0\). After \(s\) steps the index divides \(2^s\)
+and \(\dim Z=t+s\).
+
+\caseof{Fixing the core}
+Put \(y=\dim(W_Z\cap W_K)\). On \(K\) the remaining subgroup
+has linear parts fixing this intersection pointwise, contributing
+at most \(b(\kappa)-b(y)\) to the valuation. In the induced group on \(K\),
+the kernel of the map to linear parts consists of translations.
+The shared label forces one of the two translations or their sum
+to vanish. Both belong to \(W_{K_1}\), leaving at most
+\(2^{\kappa_1}\) choices. Thus the image on \(K\) has order of
+valuation at most \(\kappa_1+b(\kappa)-b(y)\). Pass to the kernel
+of the entire action on \(K\).
+
+This kernel fixes the hull of \(Z\) and \(K\), of dimension at least
+\(t+s+\kappa-y\). Now \eqref{eq:test} with \(j=i\) ensures that
+successive extensions reach \(E\), since the hull contains \(K\)
+and a marked cell. Using \(y-b(y)\le1\) gives
+\[
+ \vv(|Q|)\le s+\kappa_1+b(\kappa)-b(y)+e-(t+s+\kappa-y)
+ \le e-t-\kappa+\kappa_1+b(\kappa)+1 .
+\]
+Using \(t\ge1+\vv(m)\), each marked orbit has size of valuation
+at least \(\kappa_1+b(e)-b(\kappa)-(e-\kappa)+\vv(m)\).
+Sum the sizes to obtain \(2maJ_E\) and subtract \(\vv(2ma)\).
+Since \(k_E\ge1+\vv(a)\), this gives
+\[
+ k_E+\vv(J_E)\ge b(e)-b(\kappa)-(e-\kappa)+\kappa_1\ge w(E).
+ \qedhere
+\]
+\end{proof}
+
+\pg{The symmetries of the skeleton}\label{sec:global}
+\begin{lem}\label{lem:global}
+For \(H=\operatorname{Stab}_G(\sigma)\) we have
+\(\vv(|H|)\le d+\sum_{i,E}w(E)\).
+\end{lem}
+\begin{proof}
+Let \(n_i=|\mathcal E_i|\). Pass first to the kernel of the
+action on the sets \(\mathcal E_i\). The quotient of \(H\) embeds in
+\(\prod_i\mathrm{Sym}(\mathcal E_i)\). The valuation of the index
+is at most \(\sum_i\vv(n_i!)\le\sum_i(n_i-1)\), by counting multiples
+of \(2,4,\ldots\) in each factorial.
+We now fix the blocks pointwise, calling the valuation of each
+successive index its cost. If two blocks are fixed pointwise,
+so is their hull, by the common linear part in \eqref{eq:affine}.
+
+\caseof{Atoms}
+Fix one atom of dimension \(e\) pointwise. Its cost is at most
+\(2e+b(e)=e+w(E)\), by restricting the action to it. Write \(Z\)
+for the fixed block so obtained. Adjoin the other atoms in any order,
+each time replacing \(Z\) by the hull. For the next atom \(E\) put
+\(y=\dim(W_Z\cap W_E)\). In \(V/(W_Z+W_E)\), let \(h\) be the
+rank of the two differences of row and column origins. The dimension
+increases by \(e-y+h\).
+
+On \(E\), linear parts fix the intersection of directions pointwise.
+Translations in the induced group contribute at most \(he\) to the valuation.
+Indeed, for \(h=0\) both row and column cosets meet those of \(Z\),
+so both translations vanish. For \(h=1\), one of the two differences
+or their sum vanishes in the quotient, giving a shared label in at
+least one role and at most \(2^e\) translations. For \(h=2\) use
+all \(2^{2e}\) choices. Thus the cost satisfies
+\[
+ b(e)-b(y)+he\le (e-y+h)+w(E)-1,
+\]
+since \(y-b(y)\le1\), \(h\le2\) and \(e\ge1\). This includes
+atoms already contained in \(Z\).
+
+\caseof{Petals}
+At level \(i>0\) start with \(Z=K_i\), already fixed pointwise.
+Each petal \(E\) can be adjoined in turn with \(h=0\) and
+\(y\ge\kappa=\dim K_i\ge1\). Its cost is at most
+\[
+ b(e)-b(y)\le(e-y)+w(E)-1,
+\]
+since \(b(y)-b(\kappa)\ge y-\kappa\).
+
+\caseof{Completing each level}
+Once all members of a level lie in \(Z\subseteq K_{i+1}\), a proper
+inclusion means \(Z\) is not closed, by minimality of \(K_{i+1}\).
+A cell witnessing this lies in \(K_{i+1}\) and must be free, since
+all regions up to this level lie in \(Z\). Apply Lemma~\ref{lem:grow}
+to the recorded set of free cells, at cost at most one per extra
+dimension, until \(Z=K_{i+1}\). This also completes the atom level.
+
+At \(V\) the remaining group is trivial. Dimension increases total
+\(d\). Every member except the first atom saves one, so
+\[
+ \vv(|H|)\le\sum_i(n_i-1)+d+\sum_{i,E}w(E)-\Big(\sum_i n_i-1\Big)
+ \le d+\sum_{i,E}w(E).
+ \qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prp:two}]
+By Lemma~\ref{lem:global}, \(\vv(|G\sigma|)\ge f(d)-\sum_{i,E}w(E)\).
+Apply Lemma~\ref{lem:local} in \eqref{eq:product} and use
+\(\sum_{i,E}k_E\le k\). Each orbit contribution multiplied by
+\(2^k\) is divisible by \(2^{f(d)}\). Sum over skeleton orbits of the type.
+\end{proof}
 
 \pg{Odd divisors and fixed labels}\label{sec:odd}
 The order-32 example suggests a further question. The scalar action
@@ -627,12 +823,76 @@ since just one of its blocks covers that row. The search gives
   2^{24}\cdot351360=2^{31}\cdot45\cdot61.
 \]
 The other 20 counts come from DJWW. The general bound leaves a
-factor \(2^5\) unexplained at order 32. The question of \cite[\S3]{mmw}
-for arbitrary 2-groups remains beyond this result.
+factor \(2^5\) unexplained at order 32.
 
-\smallskip\noindent{\small\emph{Acknowledgement.} Feedback on the first draft
-suggested the Sylow argument in Section~\ref{sec:power} and the independent
-counts by used labels and by subsquares.}
+\subsection*{Scope of the exponent}
+For order \(n=2^{d+1}\), our guarantee is
+\[
+ E_d=\frac{n}{2}+\frac{\log_2 n\,(\log_2 n-1)}{2}.
+\]
+The proposed exponent \(n-1\) in \cite[\S3]{mmw} agrees with this for
+\(n=4,8\) and exceeds it for \(n\ge16\). Indeed,
+\(2^d-1-f(d)\) is one at \(d=3\) and increases by \(2^d-d-1\)
+when \(d\) increases by one. The result here concerns elementary abelian groups and leaves
+the question for arbitrary 2-groups unresolved.
+
+\pg{Checks and version comparison}\label{sec:checks}
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Order \(2q\)&4&8&16&32&64&128&256&512\\
+\midrule
+DJWW exponent \(q+d\)&3&6&11&20&37&70&135&264\\
+Version 1 exponent&3&7&14&26&47&85&155&290\\
+Theorem~\ref{thm:main} exponent \(E_d\)&3&7&14&26&47&85&156&292\\
+Odd divisor \(O_d\)&1&3&7&45&31&1323&127&34425\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The \href{https://hexagonmath.org/2612.10133v1}{first version}
+subtracted
+\(\max(\{0\}\cup\{p(d-p)-4^p-1:1\le p\le\lfloor(d-2)/2\rfloor\})\)
+from \(E_d\), with integral \(p\). This loss is zero through \(d=6\).
+Taking \(p=1\) shows that its removal adds at least \(d-6\) powers
+of two for \(d\ge7\). The odd divisor is unchanged.
+
+\caseof{Small quotients}
+The companion code enumerates all 2-plexes at \(q=2,4,8\).
+It identifies closed blocks by testing unions of components for
+three compatible affine cosets. For \(q=8\) the 465,976 objects
+give 116,494 containing the origin, in 702 linear orbits.
+Of these orbits 690 have full closure at the origin. For each,
+the stabilizer order divides the power in Lemma~\ref{lem:full}.
+The skeletons form four affine orbits with 170 labelled skeletons
+in total. Grouping marked orbits by skeleton agrees with
+\eqref{eq:product}. In particular the \(112\) choices of a line
+for type \(\{4,12\}\) each allow \(80\) connected fillings of the
+complement. The other two fillings each have three components
+of size four and introduce new atoms.
+
+\caseof{Refilling tests}
+In dimension five, identify the quotient by a line with
+\(\mathbb F_4^2\). Its five lines over \(\mathbb F_4\) partition
+the nonzero vectors. Their inverse images give five petals
+over this line. Each of the 80 fillings of each individual region
+preserves the skeleton when the other four stay fixed. Another
+example has successive core dimensions \(1,3,5\). Merging the four
+remaining petals of the first example over the dimension-three
+core would violate \eqref{eq:test} at the earlier line. Testing
+only disjointness and the current core would miss that violation.
+The code also enumerates the flag groups of orders \(96\) and
+\(36\,864\) in dimensions three and five, respectively, and checks
+the bound on \(\vv(|Q|)\) for 960 and 48 marked fillings.
+
+For all 50 quotient types in DJWW's Table~1 the minimum of
+\(k+\vv(\N)\) is 15, compared with \(f(4)=10\). These finite checks
+are separate from the proof.
+
+\smallskip\noindent{\small\emph{Provenance.} The closed-block method
+originated in the AI-generated working note \emph{A sharper uniform
+power of two} (28 December 2026), produced in response to prompts by
+Kiwon Choi. This revision develops the proof using the component test
+\eqref{eq:test} and a single permutation kernel.}
 
 \begingroup\small
 \begin{thebibliography}{9}

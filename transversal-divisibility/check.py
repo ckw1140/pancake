@@ -1,10 +1,21 @@
-"""Computational checks for main.tex. Run make check-divisibility from the root."""
+"""Reproduce the checks for Divisibility of transversal counts, version 2.
+
+Run make check-divisibility in the repository. In the Hexagon source ZIP
+run python3 -B anc/check.py and compare stdout with anc/checked.log.
+Use Python 3.10 or later with assertions enabled. The companion files
+closed_blocks.py and switch_blocks.py in the ZIP use the standard library.
+
+Table 1 of Davis, Jedwab, Wanless and Wiebe (arXiv:2610.35611v2) is the
+source of the 50 quotient counts in order32.tsv. Each size is in cells.
+The exact-cover enumeration independently recounts the all-four type.
+"""
 
 from collections import Counter, defaultdict
 from itertools import combinations, permutations
 from math import comb, gcd, lcm, prod
 from pathlib import Path
 
+from closed_blocks import check_fibres, check_indices, check_refillings, v2
 from switch_blocks import decompose
 
 
@@ -225,18 +236,6 @@ def intercalates(q):
     return sum(counts)
 
 
-def v2(a):
-    assert a > 0
-    return (a & -a).bit_length() - 1
-
-
-def loss(d, t):
-    """Lemma 4.2, the logarithmic bound for a 2-subgroup fixing a t-space."""
-    assert 1 <= t <= d
-    p, delta = divmod(d - t, 2)
-    return p * (d - p) + delta
-
-
 def marked_span(q, cells_at_origin):
     """Compute the span of the component of (0,0,0) directly by closure."""
     rows, cols, syms = {0}, {0}, {0}
@@ -253,11 +252,21 @@ def marked_span(q, cells_at_origin):
     span = {0}
     for x in rows | cols:
         span |= {x ^ v for v in span}
-    return len(span).bit_length() - 1
+    t = len(span).bit_length() - 1
+    # A block through the origin is (W,W,W). Find its least closed extension.
+    while True:
+        old = len(span)
+        for cell in cells_at_origin:
+            x, y = divmod(cell, q)
+            if x in span or y in span or (x ^ y) in span:
+                for u in (x, y):
+                    span |= {u ^ v for v in span}
+        if len(span) == old:
+            return t, len(span)
 
 
-def check_stabilizers(q, marked, total):
-    """Test Lemma 4.2 by orbit sizes, with the marked cell translated to zero.
+def check_stabilizers(q, marked, total, counts=None):
+    """Test the full-closure stabilizer bound by orbit sizes, with the marked cell translated to zero.
 
     Each object is a sorted byte string of cell indices q*x+y for q <= 16.
     Binary elementary row additions generate GL(d,2).
@@ -272,10 +281,11 @@ def check_stabilizers(q, marked, total):
         generators.append(bytes(q*x+y for x in A for y in A).ljust(256, b'\0'))
 
     remaining = marked.copy()
-    orbits = 0
+    reps = []
+    full = 0
     while remaining:
         representative = remaining.pop()
-        t = marked_span(q, representative)
+        t, closure = marked_span(q, representative)
         stack = [representative]
         size = 0
         while stack:
@@ -288,35 +298,24 @@ def check_stabilizers(q, marked, total):
                     remaining.remove(image)
                     stack.append(image)
         assert order % size == 0
-        assert v2(order // size) <= loss(d, t)
-        orbits += 1
-    print(f"q={q}, marked at origin={len(marked)}, GL orbits={orbits}")
-
-
-def exponent(d, sizes):
-    """Power of 2 in the marked-cell estimate, before lifting."""
-    q = 1 << d
-
-    def bound(size, multiplicity):
-        m = size // 2
-        t = d if 4*m > q else (m - 1).bit_length()
-        return 2*d + comb(d, 2) - loss(d, t) - v2(size * multiplicity)
-
-    return max(bound(s, a) for s, a in Counter(sizes).items())
+        if closure == q:
+            assert 2**(d-t) % (order // size) == 0
+            full += 1
+        reps.append((representative, size))
+    print(f"q={q}, marked at origin={len(marked)}, GL orbits={len(reps)}, "
+          f"full closure={full}")
+    if counts is not None:
+        check_fibres(q, reps, counts)
 
 
 def uniform(d):
-    """Theorem 1.1, including the loss from the connected exponent."""
+    return 2**d + comb(d+1, 2)
+
+
+def v1(d):
+    """The exponent in Hexagon v1, for comparison."""
     delta = max([0] + [p*(d-p) - 4**p - 1 for p in range(1, d//2)])
-    return 2**d + comb(d+1, 2) - delta
-
-
-def previous_uniform(d):
-    """The span-only bound in the first draft (7ead2a8), for comparison."""
-    q = 1 << d
-    terms = [1 + comb(d, 2), q // 2]
-    terms += [2**j + 2 + comb(d-j, 2) for j in range(2, d-1)]
-    return q + d - 1 + min(terms)
+    return uniform(d) - delta
 
 
 def odd(d):
@@ -325,45 +324,16 @@ def odd(d):
 
 
 def check_bounds():
+    check_indices()
     for d in range(1, 513):
-        # Maximize the sum of index bounds over all one/two-step paths.
-        cost = [0] * (d + 1)
-        for s in range(d-1, 0, -1):
-            cost[s] = 1 + cost[s+1]
-            if s + 2 <= d:
-                cost[s] = max(cost[s], s + 1 + cost[s+2])
-            assert cost[s] == loss(d, s), (d, s)
-
         q = 1 << d
-        target = uniform(d)
-        base = q + comb(d+1, 2) - 1
-        assert target >= previous_uniform(d) + (2 if d >= 5 else 0)
-        assert target >= q + d + (d >= 2)
+        assert uniform(d) == q + d + comb(d, 2)
+        assert uniform(d) >= v1(d) + max(0, d - 6)
+        assert (uniform(d) == v1(d)) == (d <= 6)
         assert odd(d) % (q-1) == 0
-
-        # Proposition 4.4. Beyond d=18 test the least k of each case in
-        # each dyadic interval. Within a case the estimate increases with k.
-        assert q + q//2 + d - 1 >= target
-        for j in range(d-1):
-            t = d - j
-            first = 1 << j
-            stop = 2*first if d <= 18 else min(2*first, first+2)
-            for k in range(first, stop):
-                if k <= 3:
-                    bound = base + k
-                elif j % 2:
-                    bound = base + k - cost[t]
-                elif k > first:
-                    bound = base + k + 1 - cost[t]
-                else:
-                    high_span = base + k - cost[t+1]
-                    saturated = q + k * comb(t+1, 2)
-                    bound = min(high_span, saturated)
-                assert bound >= target, (d, k, bound, target)
-    print("Index recurrence and case bounds verified through d=512 (all k through d=18)")
     for d in range(1, 9):
         print(f"order={2**(d+1)}, DJWW=2^{2**d+d} * {2**d-1}, "
-              f"previous exponent={previous_uniform(d)}, new=2^{uniform(d)} * {odd(d)}")
+              f"v1 exponent={v1(d)}, v2=2^{uniform(d)} * {odd(d)}")
 
 
 def check_rotation():
@@ -401,7 +371,7 @@ def check_small():
             counts[shape] += 1
             total += per
         assert not actual
-        check_stabilizers(q, marked, sum(counts.values()))
+        check_stabilizers(q, marked, sum(counts.values()), counts)
         assert direct_total(2*q) == total == {2: 8, 4: 384, 8: 244744192}[q]
         assert intercalates(q) == counts[(4,) * (q//2)]
         if q == 4:
@@ -409,7 +379,7 @@ def check_small():
         if q == 8:
             assert counts == {(4, 4, 4, 4): 56, (4, 12): 8960, (8, 8): 2688, (16,): 454272}
         for sizes, count in counts.items():
-            assert count % ((q-1) * 2**exponent(d, sizes)) == 0
+            assert len(sizes) + v2(count) >= comb(d+1, 2)
             contribution = count * 2**(q + len(sizes))
             assert contribution % (odd(d) * 2**uniform(d)) == 0
         assert total % (odd(d) * 2**uniform(d)) == 0
@@ -421,17 +391,26 @@ def check_published_data():
     all_four = intercalates(16)
     assert all_four == 351360
     terms = {}
+    data = {}
     path = Path(__file__).with_name("order32.tsv")
     for row in path.read_text(encoding="utf-8").splitlines()[1:]:
         parts, value = row.split("\t")
-        sizes = tuple(4 * int(x) for x in parts.split("+"))
+        sizes = tuple(map(int, parts.split("+")))
         count = int(value)
         assert sizes == tuple(sorted(sizes)) and sum(sizes) == 32
-        assert all(x > 0 for x in sizes) and sizes not in terms and count > 0
-        assert count % (15 * 2**exponent(4, sizes)) == 0
+        assert all(x >= 4 and x % 2 == 0 for x in sizes)
+        assert sizes not in data and count > 0
+        data[sizes] = count
+        assert len(sizes) + v2(count) >= comb(5, 2)
+        if any(x % 4 for x in sizes):
+            continue
         assert count % odd(4) == 0
         terms[sizes] = count * 2**(16 + len(sizes))
         assert terms[sizes] % (2**uniform(4) * odd(4)) == 0
+    assert len(data) == 50 and sum(data.values()) == 2**7 * 45 * 1234884058817597
+    least = min(len(ty) + v2(n) for ty, n in data.items())
+    assert least == 15
+    print(f"DJWW Table 1: {len(data)} types, minimum k+v2(N)={least}, bound=10")
     assert len(terms) == 21
     common = gcd(*terms.values())
     assert common == 2**31 * 45
@@ -447,6 +426,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     check_bounds()
+    check_refillings()
     check_small()
     check_rotation()
     check_published_data()

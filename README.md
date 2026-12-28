@@ -10,15 +10,19 @@ This collection follows a question about pancake sorting into extremal combinato
 
 In [§9, Question 2](https://arxiv.org/pdf/2610.35611v2#page=17), Davis, Jedwab, Wanless and Wiebe ask whether their divisibility theorem can be strengthened. Our [standalone paper](transversal-divisibility/README.md) gives a strictly larger divisor at every order $2^{d+1}$ with $d\ge2$. It works separately for every cycle type in their counting formula.
 
-| Order | Earlier guarantee | Theorem 1.1 |
-| ---: | ---: | ---: |
-| 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
-| 64 | $2^{37}\cdot31$ | **$2^{47}\cdot31$** |
-| 128 | $2^{70}\cdot63$ | **$2^{85}\cdot1323$** |
+| Order | DJWW | [Version 1](https://hexagonmath.org/2612.10133v1) | Version 2 |
+| ---: | ---: | ---: | ---: |
+| 32 | $2^{20}\cdot15$ | $2^{26}\cdot45$ | $2^{26}\cdot45$ |
+| 64 | $2^{37}\cdot31$ | $2^{47}\cdot31$ | $2^{47}\cdot31$ |
+| 128 | $2^{70}\cdot63$ | $2^{85}\cdot1323$ | $2^{85}\cdot1323$ |
+| 256 | $2^{135}\cdot127$ | $2^{155}\cdot127$ | **$2^{156}\cdot127$** |
+| 512 | $2^{264}\cdot255$ | $2^{290}\cdot34425$ | **$2^{292}\cdot34425$** |
 
-At order 32 the guaranteed divisor grows by a factor of **192**. The published contributions share a further factor of $2^5$. [Page 8](transversal-divisibility/transversal-divisibility.pdf#page=8) independently counts the only type attaining the minimum exponent 31. The revised proof bounds the symmetries fixing a marked cell and raises the first draft's exponents from 45 to 47 at order 64 and from 81 to 85 at order 128. This refinement awaits independent review.
+[Page 3](transversal-divisibility/transversal-divisibility.pdf#page=3) gives the short answer to DJWW. In version 2, [pages 4–8](transversal-divisibility/transversal-divisibility.pdf#page=4) decompose a 2-plex along closed blocks. This gives the exponent $2^d+\binom{d+1}{2}$ for every cycle-type contribution, including disconnected types. The guarantee improves on v1 at all orders from 256 onwards. The proof awaits human review.
 
-[Eight-page paper](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [Prior work and search](transversal-divisibility/literature.md) · [Reproduce the checks](transversal-divisibility/README.md#reproduce)
+At order 32 the guaranteed divisor is **192 times** the DJWW bound. The observed gcd contains another factor of $2^5$. [Page 11](transversal-divisibility/transversal-divisibility.pdf#page=11) independently counts the only type attaining the minimum exponent 31.
+
+[12-page paper](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [Prior work](transversal-divisibility/literature.md) · [Reproduce the checks](transversal-divisibility/README.md#reproduce)
 
 ## Featured result · Rectangular permanents
 

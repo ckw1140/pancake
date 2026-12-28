@@ -10,17 +10,19 @@
 
 Davis, Jedwab, Wanless, Wiebe는 [논문 9절 질문 2](https://arxiv.org/pdf/2610.35611v2#page=17)에서 횡단선 수에 대해 이미 증명한 약수보다 더 큰 약수를 보장할 수 있는지 물었습니다. 이번 [독립 논문](transversal-divisibility/README.md)은 **8차 이상인 모든 초등 아벨 2군의 덧셈표**에서 더 큰 약수를 보장합니다. 원 논문의 분류에 따라 순환 유형별로 횡단선을 따로 세어도 각각의 개수가 이 약수로 나누어떨어집니다.
 
-| 덧셈표 차수 | 기존 정리가 보장한 약수 | 이번 정리 1.1 |
-| ---: | ---: | ---: |
-| 32 | $2^{20}\cdot15$ | **$2^{26}\cdot45$** |
-| 64 | $2^{37}\cdot31$ | **$2^{47}\cdot31$** |
-| 128 | $2^{70}\cdot63$ | **$2^{85}\cdot1323$** |
+| 덧셈표 차수 | DJWW | [헥사곤 v1](https://hexagonmath.org/2612.10133v1) | 개정본 v2 |
+| ---: | ---: | ---: | ---: |
+| 32 | $2^{20}\cdot15$ | $2^{26}\cdot45$ | $2^{26}\cdot45$ |
+| 64 | $2^{37}\cdot31$ | $2^{47}\cdot31$ | $2^{47}\cdot31$ |
+| 128 | $2^{70}\cdot63$ | $2^{85}\cdot1323$ | $2^{85}\cdot1323$ |
+| 256 | $2^{135}\cdot127$ | $2^{155}\cdot127$ | **$2^{156}\cdot127$** |
+| 512 | $2^{264}\cdot255$ | $2^{290}\cdot34425$ | **$2^{292}\cdot34425$** |
 
-32차에서는 보장하는 약수가 **192배** 커집니다. 원 논문 표의 실제 최대공약수 $2^{31}\cdot45$까지는 $2^5$가 더 남습니다. [8쪽](transversal-divisibility/transversal-divisibility.pdf#page=8)에서는 2의 지수가 정확히 31인 유일한 유형을 따로 셌습니다.
+[3쪽](transversal-divisibility/transversal-divisibility.pdf#page=3)에서 원 질문에 대한 짧은 증명을 읽을 수 있습니다. 개정본 [4–8쪽](transversal-divisibility/transversal-divisibility.pdf#page=4)에서는 닫힌 블록을 기준으로 2-플렉스를 분해해 각 영역을 독립적으로 채울 수 있음을 보입니다. 이로써 연결 성분이 몇 개든 $2^d+\binom{d+1}{2}$만큼의 2의 지수를 보장합니다. 256차부터 모든 차수에서 v1보다 강해집니다. 사람에 의한 검토는 아직 남아 있습니다.
 
-[3쪽](transversal-divisibility/transversal-divisibility.pdf#page=3)에서 원 질문에 대한 짧은 증명을 읽을 수 있습니다. 개정한 4–5쪽에서는 표시한 칸을 고정하는 대칭이 다른 칸에서 어떻게 움직일 수 있는지 분석합니다. 이로써 초안보다 64차의 보장 지수는 45에서 47로, 128차는 81에서 85로 높아집니다. 보강한 증명은 독립 검토가 남아 있습니다.
+32차에서는 보장하는 약수가 DJWW의 **192배**입니다. 실제 최대공약수 $2^{31}\cdot45$까지는 $2^5$가 더 남습니다. [11쪽](transversal-divisibility/transversal-divisibility.pdf#page=11)에서는 2의 지수가 정확히 31인 유일한 유형을 따로 셌습니다.
 
-[8쪽 논문](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [선행 연구와 후속 문헌 조사](transversal-divisibility/literature.md) · [검증 결과](transversal-divisibility/checked.txt)
+[12쪽 논문](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) · [선행 연구](transversal-divisibility/literature.md) · [검증 결과](transversal-divisibility/checked.txt)
 
 ## 주요 연구 성과 · 직사각 행렬의 퍼머넌트
 

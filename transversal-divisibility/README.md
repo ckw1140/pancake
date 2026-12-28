@@ -1,89 +1,80 @@
 # Divisibility of transversal counts in elementary abelian 2-groups
 
-[Research index](../README.md) · [Eight-page paper](transversal-divisibility.pdf) · [Standalone TeX](main.tex) · [Literature comparison](literature.md) · [Checks](check.py) · [Expected output](checked.txt)
+[Research index](../README.md) · [Paper](transversal-divisibility.pdf) · [TeX](main.tex) · [Literature](literature.md) · [Enumeration](check.py) · [Closed blocks](closed_blocks.py) · [Expected output](checked.txt)
 
-**Revised research draft · 28 December 2026 · The strengthened bound awaits independent review**
+**Version 2 · 28 December 2026 · Research draft awaiting independent review**
 
-## The problem
+## The question
 
-In a binary addition table, the cell in row $x$ and column $y$ has symbol $x+y$, with addition coordinatewise modulo two. A transversal selects one cell in each row and uses every column and every symbol once. What divisor can we guarantee for the number of transversals?
+In the addition table of a binary vector space the symbol in row $x$ and column $y$ is $x+y$. A transversal chooses one cell in every row and uses every column and every symbol once. Let $T_{d+1}$ be the number of transversals at order $2^{d+1}$.
 
-Davis, Jedwab, Wanless and Wiebe (DJWW) ask in [§9, Question 2](https://arxiv.org/pdf/2610.35611v2#page=17) whether their Corollary 8.3 can be strengthened. Write $q=2^d$ and let $T_{d+1}$ count transversals at order $2q$. Their divisor is $2^{q+d}(q-1)$. **Corollary 3.2 on [page 3](transversal-divisibility.pdf#page=3) gives at least one additional factor of two for every $d\ge2$.**
+Davis, Jedwab, Wanless and Wiebe (DJWW) ask in [§9, Question 2](https://arxiv.org/pdf/2610.35611v2#page=17) whether one can strengthen their Corollary 8.3. With $q=2^d$, their divisor is $2^{q+d}(q-1)$. [Corollary 3.2, page 3](transversal-divisibility.pdf#page=3) gives a short argument for at least one extra factor of two at every $d\ge2$.
 
-## The stronger result
+## Theorem 1.1
 
-Theorem 1.1 gives $2^{E_d}O_d\mid T_{d+1}$ for every $d\ge1$, with
+For every $d\ge1$,
 
 $$
-\begin{aligned}
-\Delta_d &= \max\left(\left\lbrace 0\right\rbrace \cup
-\left\lbrace p(d-p)-4^p-1:1\le p\le\lfloor(d-2)/2\rfloor\right\rbrace\right),\\
-E_d &= 2^d+\binom{d+1}{2}-\Delta_d,\qquad
-O_d = \mathrm{lcm}_{e\mid d}(2^e-1)^{d/e}.
-\end{aligned}
+  2^{E_d}O_d\mid T_{d+1},\qquad
+  E_d=2^d+\binom{d+1}{2},\qquad
+  O_d=\mathrm{lcm}_{e\mid d}\left\lbrace(2^e-1)^{d/e}\right\rbrace.
 $$
 
-Here $p$ is integral and $e$ runs over the positive divisors of $d$. The connected case gives the exponent $2^d+\binom{d+1}{2}$. The loss $\Delta_d$ for a bound covering **every cycle type** vanishes through $d=6$. The proof requires no enumeration.
+The same divisor holds for each cycle-type contribution. A 2-plex uses each label twice in each role. Join its cells whenever they share a row, column or symbol. The multiset of component sizes is its cycle type. If $N_\lambda$ counts quotient 2-plexes with type $\lambda$ and $k$ components, [Proposition 4.1](transversal-divisibility.pdf#page=4) gives
 
-| Order | DJWW, Corollary 8.3 | Theorem 1.1 | Ratio of divisors |
+$$
+ k+\nu_2(N_\lambda)\ge \binom{d+1}{2}.
+$$
+
+This estimate includes types with no lifts. A type contributes $2^{q+k}N_\lambda$ when every component size is a multiple of four, and zero otherwise. The odd factor follows from [Proposition 9.2](transversal-divisibility.pdf#page=9) for the contributing types.
+
+| Order | DJWW, Corollary 8.3 | [Version 1](https://hexagonmath.org/2612.10133v1) | Version 2 |
 | ---: | ---: | ---: | ---: |
-| 4 | $2^3$ | $2^3$ | 1 |
-| 8 | $2^6\cdot3$ | $2^7\cdot3$ | 2 |
-| 16 | $2^{11}\cdot7$ | $2^{14}\cdot7$ | 8 |
-| 32 | $2^{20}\cdot15$ | $2^{26}\cdot45$ | 192 |
-| 64 | $2^{37}\cdot31$ | $2^{47}\cdot31$ | 1,024 |
-| 128 | $2^{70}\cdot63$ | $2^{85}\cdot1323$ | 688,128 |
-| 256 | $2^{135}\cdot127$ | $2^{155}\cdot127$ | 1,048,576 |
-| 512 | $2^{264}\cdot255$ | $2^{290}\cdot34425$ | 9,059,696,640 |
+| 4 | $2^3$ | $2^3$ | $2^3$ |
+| 8 | $2^6\cdot3$ | $2^7\cdot3$ | $2^7\cdot3$ |
+| 16 | $2^{11}\cdot7$ | $2^{14}\cdot7$ | $2^{14}\cdot7$ |
+| 32 | $2^{20}\cdot15$ | $2^{26}\cdot45$ | $2^{26}\cdot45$ |
+| 64 | $2^{37}\cdot31$ | $2^{47}\cdot31$ | $2^{47}\cdot31$ |
+| 128 | $2^{70}\cdot63$ | $2^{85}\cdot1323$ | $2^{85}\cdot1323$ |
+| 256 | $2^{135}\cdot127$ | $2^{155}\cdot127$ | **$2^{156}\cdot127$** |
+| 512 | $2^{264}\cdot255$ | $2^{290}\cdot34425$ | **$2^{292}\cdot34425$** |
 
-### What changed after the first draft?
+## What changed in version 2?
 
-The [first draft](https://github.com/ckw1140/pancake/tree/7ead2a8d04a712dbd7aaed89b1131a9bf4c4ea97/transversal-divisibility) used only the span of a marked component. Feedback suggested tracking a Sylow 2-subgroup on the remaining labels. At orders 64, 128, 256 and 512 the guaranteed exponents rise from 45, 81, 150 and 283 to **47, 85, 155 and 290**. The odd divisor is unchanged.
+[Version 1](https://github.com/ckw1140/pancake/tree/659e091bc51cc269646eb0141e1d3c5dd12be6ce/transversal-divisibility) subtracted a loss $\Delta_d$ to handle disconnected types. Version 2 removes that loss. Substituting $p=1$ in the [old formula](transversal-divisibility.pdf#page=12) shows a gain of at least $d-6$ powers of two for every $d\ge7$. The odd divisor is unchanged.
 
-The gain is at least two powers of two for every $d\ge5$. To compare the minima, write the new exponent as the minimum of the connected exponent and the candidates obtained by subtracting $p(d-p)-4^p-1$ from it. Each candidate exceeds the old $j=2p$ candidate by $p(d-p-1)\ge2$. The connected exponent exceeds the old $j=2$ candidate by $2d-8\ge2$. The new growth estimate is
+- **[Pages 2–3](transversal-divisibility.pdf#page=2).** Once the row bits are fixed, alternating column-symbol cycles are independent [switch blocks](../transferable-lemmas/switch_blocks/README.md). Restoring row edges recovers [DJWW's lift count](https://arxiv.org/pdf/2610.35611v2#page=11). A symmetry fixing one cell fixes the whole component by following neighbours of each colour.
+- **[Pages 4–5](transversal-divisibility.pdf#page=4).** A closed block consists of three compatible affine cosets with a common direction. Every cell touching one of its label sets stays inside it. Until the fixed block is closed, each extra dimension requires a subgroup of index at most two.
+- **[Page 6](transversal-divisibility.pdf#page=6).** Record the minimal closed extensions of successive cores, the component sizes in each region, and the cells outside the regions. A local filling must pass test (4) for every earlier core. This keeps all minimal extensions and their least closed upper bounds unchanged, so the filling counts multiply.
+- **[Pages 7–8](transversal-divisibility.pdf#page=7).** Mark a cell in each local counting problem. For the global count, first pass to the kernel of the permutations of the blocks at all levels. The estimates for adjoining blocks cover the index of this kernel. The local and global estimates add to the required exponent.
+- **[Pages 9–11](transversal-divisibility.pdf#page=9).** Odd-order symmetries separate labels according to their stabilizers. Splitting the coordinates into $d/e$ groups of size $e$ supplies the factor $(2^e-1)^{d/e}$.
 
-$$
-E_d=2^d+\frac{1}{2}d^2-\frac{1}{2}d\log_2 d+O(d).
-$$
+## How far is this from the observed divisor?
 
-### What remains at order 32?
-
-The 21 nonzero contributions in [DJWW, Table 1](https://arxiv.org/pdf/2610.35611v2#page=19) have gcd $2^{31}\cdot45$. Only the type with eight four-cell components has exponent exactly 31. [Page 8](transversal-divisibility.pdf#page=8) recounts this type as an exact cover by eight disjoint $2\times2$ subsquares. The 120 first blocks through row zero each give 2,928 completions, yielding $351360\cdot2^{24}=2^{31}\cdot45\cdot61$ after lifting.
-
-The general theorem still leaves a factor of $2^5$ unexplained at this order. The [broader question for all 2-groups](https://doi.org/10.1007/s10623-006-0012-8) remains outside the result.
-
-## How the proof works
-
-- **Page 2.** Project away one bit from each label. Join cells sharing a row, column or symbol in the resulting 2-plex. Once row bits are fixed, the alternating column-symbol cycles are the [switch blocks](../transferable-lemmas/switch_blocks/README.md). Restoring row edges gives $k$ components and either zero or $2^{q+k}$ lifts by [DJWW, Corollary 5.7](https://arxiv.org/pdf/2610.35611v2#page=11).
-- **Page 3.** A symmetry preserving a marked cell fixes its unique neighbour of each colour. This fixes the entire component and the space spanned by its label differences.
-- **Pages 4–5.** The four equal quadrant counts in [DJWW, Proposition 7.1](https://arxiv.org/pdf/2610.35611v2#page=16) imply that a component with more than $q/2$ cells spans the entire space. For smaller spans, a 2-subgroup fixing $X$ pointwise fixes a nonzero coset in $V/X$ when $X$ is proper. Marking another cell extends $X$ by one or two dimensions. Bounding the two possible orbit sizes gives Lemma 4.2 and the uniform estimate in Proposition 4.4.
-- **Pages 6–8.** An odd-order symmetry fixing a label fixes both cells that carry it. Separation into label sets allows independent counts. Splitting $d$ coordinates into $d/e$ groups of $e$ coordinates gives the factor $(2^e-1)^{d/e}$.
+The 21 nonzero contributions in [DJWW, Table 1](https://arxiv.org/pdf/2610.35611v2#page=19) have gcd $2^{31}\cdot45$. Theorem 1.1 gives $2^{26}\cdot45$ at order 32, 192 times the guarantee in Corollary 8.3. A factor of $2^5$ remains unexplained. [Page 11](transversal-divisibility.pdf#page=11) counts the only type of valuation 31 by exact cover. The [question for arbitrary 2-groups](https://doi.org/10.1007/s10623-006-0012-8) remains outside the result.
 
 ## Reproduce
 
-Run these commands at the repository root with Python 3.10 or later, assertions enabled, and XeLaTeX for the paper.
+Run from the repository root with Python 3.10 or later, assertions enabled, and XeLaTeX for the paper.
 
-```sh
+~~~sh
 make check-divisibility
 make divisibility
-```
+~~~
 
-The first target runs [check.py](check.py) against the archived [checked.txt](checked.txt). The second typesets [main.tex](main.tex) twice. The source is self-contained and can also be compiled from this directory with `xelatex -jobname=transversal-divisibility main.tex`.
+The first target compares [check.py](check.py) and [closed_blocks.py](closed_blocks.py) output with [checked.txt](checked.txt). The second typesets the paper twice. The same TeX source also compiles with pdfLaTeX. In the Hexagon source package run `python3 -B anc/check.py` and compare the output with [checked.txt](checked.txt), distributed there as `anc/checked.log`.
 
 | Check | Scope |
 | --- | --- |
-| Direct permutation enumeration | Every transversal of orders 4 and 8, grouped by projection |
-| Direct counts by used labels | Track occupied columns and symbols at orders 4, 8 and 16, independently of the lift formula |
-| Quotient enumeration | All 2-plexes at $q=2,4,8$, giving the counts at orders 4, 8 and 16 |
-| Switch engine | Every row-bit assignment for every 2-plex at $q=2,4$ and one representative per observed type at $q=8$ |
-| Rotation at $q=16$ | All 49,248 objects fixed by one specified order-three rotation, of which 36,864 lift |
-| Exact covers by intercalates | Count the type with every component of size four at $q=2,4,8,16$, checking every possible first block |
-| Marked stabilizers | Translate the marked cell to zero, generate the linear orbits and test Lemma 4.2 against their sizes. This covers all types for $q=2,4,8$ and the all-intercalate type for $q=16$ |
-| Published comparison | Check the total, gcd, termwise divisibility and unique minimum exponent among the 21 nonzero terms in [order32.tsv](order32.tsv) |
-| Bound arithmetic | Test every component count through $d=18$, then each case at its minimum through $d=512$. Verify the subgroup index recurrence and compare the draft exponents through $d=512$ |
+| Direct counts | Permutations at orders 4 and 8, then used-label counts at orders 4, 8 and 16 |
+| Lift counts | All quotient 2-plexes for $q=2,4,8$. Test individual switches on all objects for $q=2,4$ and one representative per type for $q=8$ |
+| Marked orbits | At $q=8$, 116,494 objects through zero in 702 linear orbits. Check the full-closure bound on all 690 applicable orbits. At $q=16$, classify the 43,920 objects through zero of the all-four type |
+| Skeletons | For $q\le8$, find closed blocks from unions of components. At $q=8$, group all 465,976 objects into four orbits of skeletons and check their multiplicities. Single-atom counts use the type totals |
+| Independent fillings | Enumerate 82 fillings outside a line in dimension three. Test all 80 connected choices in each of five regions and in a nested example. Check failures at an earlier and at the current core, and a case with 24 free cells |
+| Local stabilizers | Enumerate flag groups of orders 96 and 36,864 and check 960 and 48 marked fillings, respectively. Test index inequalities through dimension 64 and the factorial estimate through 512 |
+| Rotation and exact covers | At $q=16$, count 49,248 objects fixed by a specified plane rotation and 351,360 objects made of intercalates. Check all first blocks for $q=2,4,8,16$ |
+| Published data | Check $k+\nu_2(N_\lambda)$ on all 50 types, then the divisor, sum, gcd and unique minimum valuation on the 21 types that lift |
 
-For the marked stabilizer check, each binary elementary row addition acts on both the row and the column labels. These maps generate $\mathrm{GL}(d,2)$. The 116,494 objects containing the origin at $q=8$ form 702 orbits. At $q=16$ the 43,920 such objects of the all-intercalate type form 11 orbits. For each orbit, the script computes the span of the component containing zero and divides the group order by the orbit size to obtain the stabilizer order.
+[order32.tsv](order32.tsv) records the quotient counts in DJWW's Table 1 as decimal integers. Version 2 uses **actual component sizes in cells** in the first column. The previous file divided sizes by four and included only the 21 types that lift. The full enumeration belongs to DJWW.
 
-The TSV converts the quotient counts in [DJWW, Table 1](https://arxiv.org/pdf/2610.35611v2#page=19) to decimal integers. Its first column gives the component sizes divided by four, so `2+6` denotes type $\lbrace 8,24\rbrace$. The script multiplies each quotient count by $2^{16+k}$. The full order-32 enumeration belongs to DJWW.
-
-This draft was prepared with AI assistance. The [source comparison](literature.md) records the limits of the search.
+The closed-block argument originated in *A sharper uniform power of two* (28 December 2026), an AI-generated working note prompted by Kiwon Choi. The [literature comparison](literature.md) records the scope of the search. The computational checks are finite and the proof awaits human review.
