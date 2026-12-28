@@ -19,7 +19,7 @@ $$
 B_d &= \min\left(\left\{1+\binom d2,2^{d-1}\right\}\cup
 \left\{2^j+2+\binom{d-j}2:2\le j\le d-2\right\}\right),\\
 E_d &= 2^d+d-1+B_d,\qquad
-O_d = \operatorname{lcm}_{e\mid d}(2^e-1)^{d/e}.
+O_d = \mathrm{lcm}_{e\mid d}(2^e-1)^{d/e}.
 \end{aligned}
 $$
 
