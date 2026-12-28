@@ -16,8 +16,8 @@ Theorem 1.1 gives $2^{E_d}O_d\mid T_{d+1}$, where
 
 $$
 \begin{aligned}
-B_d &= \min\left(\left\{1+\binom d2,2^{d-1}\right\}\cup
-\left\{2^j+2+\binom{d-j}2:2\le j\le d-2\right\}\right),\\
+B_d &= \min\left(\left\lbrace 1+\binom{d}{2},2^{d-1}\right\rbrace\cup
+\left\lbrace 2^j+2+\binom{d-j}{2}:2\le j\le d-2\right\rbrace\right),\\
 E_d &= 2^d+d-1+B_d,\qquad
 O_d = \mathrm{lcm}_{e\mid d}(2^e-1)^{d/e}.
 \end{aligned}
