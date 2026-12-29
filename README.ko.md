@@ -2,7 +2,7 @@
 
 [English](README.md) · [검증 방법](#검증과-빌드) · [GitHub Actions](https://github.com/ckw1140/pancake/actions/workflows/check.yml)
 
-팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 원고와 연구별 상세 안내는 영어로 작성되어 있습니다.
+팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 에르되시 811번 연구 노트는 한국어로, 나머지 원고는 영어로 작성되어 있습니다.
 
 ## 주 연구 문제 · 덧셈표의 횡단선 수는 어떤 수로 나누어떨어질까?
 
@@ -41,6 +41,7 @@ Davis, Jedwab, Wanless, Wiebe는 [논문 9절 질문 2](https://arxiv.org/pdf/26
 
 | 연구 | 핵심 질문 | 원고 |
 | --- | --- | --- |
+| [에르되시 811번 · 한 꼭짓점을 공유하는 삼각형과 사각형](erdos-811/README.ko.md) | 충분히 큰 완전그래프를 일곱 색으로 균형 있게 칠하면 두 도형을 이루는 일곱 간선의 색이 모두 다른 경우가 반드시 있을까? | [한국어 PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) · [검증 기록](erdos-811/README.ko.md) |
 | [초등 아벨 2군 덧셈표의 횡단선 수와 약수](transversal-divisibility/README.md) | 순환 유형별 횡단선 수에서 2의 거듭제곱과 홀수 인수를 얼마나 보장할 수 있을까? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [단면의 합을 지정한 직사각 배열의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
@@ -80,6 +81,8 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 같은 조건을 만족하면 장애 시 대체 배치, 시험 시간표, 함께 배포하거나 되돌릴 변경 묶음에도 적용할 수 있습니다. 여분이 하나만 있어도 독립성이 깨질 수 있습니다. 예를 들어 두 사람이 같은 빈 시간대를 대체안으로 갖는다면, 한 명씩은 옮길 수 있지만 동시에 옮길 수는 없습니다. 원래 배치까지 가능한 근무표는 세 개입니다.
 
 ## 한 문제에서 다음 문제로
+
+**[에르되시 811번의 일곱 색 사례](erdos-811/README.ko.md)**에서는 순열의 순환 방향을 뒤집어도 삼각형에 필요한 색과 금지되는 색의 목록이 같습니다. 전환 블록을 이용해 각 순환에서 두 방향 중 작은 값을 더하고, 모든 방향을 직접 대입한 결과와 대조합니다.
 
 **[횡단선 수의 약수](transversal-divisibility/README.md)**를 구할 때는 각 행의 한 비트를 정해 놓으면 열과 기호가 만드는 순환 하나가 전환 블록 하나가 됩니다. 행 조건을 다시 연결하면 여러 블록이 한 연결 성분으로 묶입니다. 성분이 많으면 독립적인 선택에서 2의 인수가 많이 생깁니다. 성분이 적으면 큰 성분 하나의 칸에 표시를 해 두고, 그 표시를 보존하는 대칭을 세어 추가 인수를 얻습니다.
 
@@ -128,10 +131,11 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 
 ## 검증과 빌드
 
-저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드하며, 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
+저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 에르되시 811번 원고는 제공된 PDF를 그대로 보존합니다. 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드하며, 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |
+| 에르되시 811번 · Core6_222224 | `make check-811` | [원본 PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) | [정수 검증기](erdos-811/verify_811_c3_c4.py) · [수치 검증](erdos-811/check_bounds.py) · [기대 출력](erdos-811/checked.txt) |
 | 횡단선 수의 약수 | `make check-divisibility` | `make divisibility` | [검증 코드](transversal-divisibility/check.py) · [32차 자료](transversal-divisibility/order32.tsv) · [기대 출력](transversal-divisibility/checked.txt) |
 | 직사각 행렬의 퍼머넌트 | `make check-rectangular` | `make rectangular` | [계산기](rectangular-permanents/one_spare.py) · [기대 출력](rectangular-permanents/checked.txt) |
 | 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |

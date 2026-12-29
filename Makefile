@@ -7,12 +7,13 @@ NOTES_DIR := transferable-lemmas
 SWITCH_DIR := $(NOTES_DIR)/switch_blocks
 PACKING_DIR := cover-extrema/diagonal-packing
 DIVISIBILITY_DIR := transversal-divisibility
+ERDOS811_DIR := erdos-811
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
-.PHONY: check-switch-core check-switches check-packing check-divisibility
+.PHONY: check-switch-core check-switches check-packing check-divisibility check-811
 .PHONY: docs paper notes cover cover-update rectangular switches packing divisibility clean
 
-check: check-pancake check-notes check-cover check-cover-update check-divisibility
+check: check-pancake check-notes check-cover check-cover-update check-divisibility check-811
 
 check-pancake: formal finite
 
@@ -38,6 +39,13 @@ check-divisibility:
 	PYTHONPATH=$(NOTES_DIR) $(PYTHON) -B $(DIVISIBILITY_DIR)/check.py > build/divisibility-check.txt
 	diff -u $(DIVISIBILITY_DIR)/checked.txt build/divisibility-check.txt
 	cat build/divisibility-check.txt
+
+check-811:
+	mkdir -p build
+	$(PYTHON) -I -B $(ERDOS811_DIR)/verify_811_c3_c4.py > build/erdos-811-check.txt
+	$(PYTHON) -I -B $(ERDOS811_DIR)/check_bounds.py >> build/erdos-811-check.txt
+	diff -u $(ERDOS811_DIR)/checked.txt build/erdos-811-check.txt
+	cat build/erdos-811-check.txt
 
 check-packing:
 	mkdir -p build
