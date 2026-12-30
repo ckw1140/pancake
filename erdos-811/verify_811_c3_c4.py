@@ -1,4 +1,4 @@
-"""Check Lemma 1 of Core6_222224, also Lemma 2 of Rainbow Cycles."""
+"""Check Lemma 2.1 of the nearly balanced paper, also Lemma 2 of Rainbow Cycles."""
 
 from collections import defaultdict
 from dataclasses import dataclass

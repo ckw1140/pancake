@@ -42,7 +42,7 @@ The [six-page preprint](rectangular-permanents/rectangular-permanents.pdf) expan
 | Study | Central question | Manuscript |
 | --- | --- | --- |
 | [Erdős #811 · Rainbow triangles and four-cycles](erdos-811/rainbow-cycles.md) | How many vertices can be the common centre of a rainbow triangle and four-cycle? When can the cycles be disjoint? | [12-page paper](erdos-811/rainbow-cycles.pdf) · [TeX](erdos-811/rainbow-cycles.tex) · [Verification](erdos-811/rainbow-cycles.md#reproduce) |
-| [Erdős #811 · Nearly balanced seven-colourings](erdos-811/README.md) | How many copies sharing one vertex survive a small relaxation of the degree condition? | [Korean PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) · [Certificate and checks](erdos-811/README.md#reproduce) |
+| [Erdős #811 · Nearly balanced seven-colourings](erdos-811/README.md) | How many copies sharing one vertex survive a small relaxation of the degree condition? | [10-page paper](erdos-811/nearly-balanced.pdf) · [TeX](erdos-811/nearly-balanced.tex) · [Certificate and checks](erdos-811/README.md#reproduce) |
 | [Divisibility of transversal counts in elementary abelian 2-groups](transversal-divisibility/README.md) | Which powers of two and odd factors divide the contribution from each cycle type? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [Sharp bounds for rectangular permanents with prescribed slice sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
@@ -76,7 +76,7 @@ Run these commands from the repository root. The Python checks use the standard 
 | Study | Run checks | Inspect the evidence | Rebuild PDF |
 | --- | --- | --- | --- |
 | Erdős #811 · Rainbow cycles | `make check-811` | [Exceptional vertices](erdos-811/verify_811_fan_59.py) · [Replay](erdos-811/replay.py) · [Expected output](erdos-811/cycles-checked.txt) | `make rainbow-cycles` |
-| Erdős #811 · Core6_222224 | `make check-811` | [Integer verifier](erdos-811/verify_811_c3_c4.py) · [Numerical bounds](erdos-811/check_bounds.py) · [Expected output](erdos-811/checked.txt) | [Archived PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) |
+| Erdős #811 · Core6_222224 | `make check-811` | [Integer verifier](erdos-811/verify_811_c3_c4.py) · [Numerical bounds](erdos-811/check_bounds.py) · [Expected output](erdos-811/checked.txt) | `make nearly-balanced` |
 | Transversal divisibility | `make check-divisibility` | [Enumeration](transversal-divisibility/check.py) · [Order-32 data](transversal-divisibility/order32.tsv) · [Expected output](transversal-divisibility/checked.txt) | `make divisibility` |
 | Rectangular permanents | `make check-rectangular` | [Optimizer](rectangular-permanents/one_spare.py) · [Expected output](rectangular-permanents/checked.txt) | `make rectangular` |
 | Pancake sorting | `make check-pancake` | [Verification guide](pancake-sorting/VERIFICATION.md) · [134 exceptional families](pancake-sorting/verification/exceptions.tsv) | `make paper` |
@@ -95,7 +95,7 @@ The tests check finite instances and selected implications. Each manuscript expl
 
 ### Build the manuscripts
 
-The PDFs are included. Both Korean Erdős #811 notes are archived as supplied. The English rainbow cycles paper and the rectangular permanent preprint use pdfLaTeX. The other sources use XeLaTeX. To rebuild the available sources and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
+All papers are available in English as PDFs with TeX sources. Both Erdős #811 papers and the rectangular permanent preprint use pdfLaTeX. The other sources use XeLaTeX. To rebuild the available sources and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
 
 ```sh
 sudo apt-get update

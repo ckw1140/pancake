@@ -1,4 +1,4 @@
-"""Rational checks of the numerical margins in §§2–6, not a proof of the reductions."""
+"""Rational checks of the numerical margins in §§3–9 of the nearly balanced paper."""
 
 from fractions import Fraction as Q
 from math import factorial
@@ -16,13 +16,13 @@ def check():
     tau = e(90)
     deg, marginal = e(148), e(145)
 
-    # §2. If no derangement has positive weight, discard f >= 2.
+    # §§3–4. If no derangement has positive weight, discard f >= 2.
     loss = 49 * e(79)
     assert loss <= 5 * e(78)
     assert e(79) + 2 * loss <= e(76)
     assert e(56) - loss >= e(57) > 147 * 10**5 * e(76)
 
-    # §3. Degree and pair marginals, including deleted diagonal entries.
+    # §5. Degree and pair marginals, including deleted diagonal entries.
     assert 6 * e(150) <= deg
     assert (1 + deg) * (deg + inv_d) + deg < marginal
     assert deg + inv_d <= e(147)
@@ -39,7 +39,7 @@ def check():
     assert (1 - inv_b) * (1 - 2 * inv_b) > Q(1, 2)
     assert e(16)**2 / (2 * 10**15) > e(54) / 49
 
-    # Surviving terms force R and exclude F, even after avoiding three vertices.
+    # §6. Surviving terms force R and exclude F, even after avoiding three vertices.
     assert 7 * factorial(7) * 2 * tau < e(85)
     assert 2 * tau - e(143) > tau
     assert 2 * tau - (1 + deg) * e(145) > tau
@@ -47,9 +47,9 @@ def check():
     assert tau**3 / 4 > e(280)
     assert 2 * (e(85) + e(143)) < e(79)
     assert 2 * e(54) - e(141) - e(85) > e(56)
-    print(f"Sections 2-3 OK, seven-colour Ramsey bound {ramsey}")
+    print(f"Sections 3-6 OK, seven-colour Ramsey bound {ramsey}")
 
-    # §4. Normalize the cross-pair error by d^2, then the W errors by n^2.
+    # §7. Normalize the cross-pair error by d^2, then the W errors by n^2.
     assert e(15) / 21 >= e(17)
     assert 20 * marginal < e(143)
     assert 3 * e(143) + 70 * tau < e(85)
@@ -60,7 +60,7 @@ def check():
     assert 1 - 2 * (1 + deg) / 7 > Q(1, 2)
     assert (e(18) / 7 - inv_n) / 2 > e(39)
 
-    # §5. Off-diagonal sums, exceptional incidences, majority of a missing colour.
+    # §8. Off-diagonal sums, exceptional incidences, majority of a missing colour.
     assert 2 * e(16) + e(15) <= 2 * e(15)
     assert marginal + 35 * tau < e(86)
     assert 7 * marginal + 6 * e(86) < e(84)
@@ -69,9 +69,9 @@ def check():
     assert Q('2.01') + 1 + deg < Q('3.02')
     assert 2 * e(15) + e(40) < e(13)
     assert 1 - e(13) - Q('3.02') / 7 > Q(1, 2)
-    print("Sections 4-5 OK, cross-pair and majority margins")
+    print("Sections 7-8 OK, cross-pair and majority margins")
 
-    # §6. J-degree, closed two-balls, common neighbours and external colours.
+    # §9. J-degree, closed two-balls, common neighbours and external colours.
     assert deg + 7 * e(13) + 35 * tau / e(36) < e(10)
     assert 4 - 3 * deg - 2 * e(36) - (1 + deg) > Q('2.99')
     assert inv_d + 1 + deg + (1 + e(84)) / Q('2.99') < Q('1.34')
@@ -85,7 +85,7 @@ def check():
     assert 6 * Q('1.01') < 7 * (1 - e(13))
     assert 1 - e(10) > Q('0.99') and 8 * Q('0.99') > 7
     assert 2 * Q('0.999') * Q('0.99') > 1 + deg
-    print("Section 6 OK, diameter at most 2 and exactly 7 components under the reductions")
+    print("Section 9 OK, diameter at most 2 and exactly 7 components under the reductions")
 
 
 if __name__ == "__main__":

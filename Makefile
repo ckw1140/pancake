@@ -11,7 +11,7 @@ ERDOS811_DIR := erdos-811
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
 .PHONY: check-switch-core check-switches check-packing check-divisibility check-811
-.PHONY: docs paper notes cover cover-update rectangular switches packing divisibility rainbow-cycles clean
+.PHONY: docs paper notes cover cover-update rectangular switches packing divisibility rainbow-cycles nearly-balanced clean
 
 check: check-pancake check-notes check-cover check-cover-update check-divisibility check-811
 
@@ -83,13 +83,13 @@ check-cover-update:
 	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
 	cat build/cover-update-check.txt
 
-docs: paper notes cover cover-update rectangular packing divisibility rainbow-cycles
+docs: paper notes cover cover-update rectangular packing divisibility rainbow-cycles nearly-balanced
 
-rainbow-cycles:
+rainbow-cycles nearly-balanced:
 	mkdir -p build
-	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/rainbow-cycles.tex
-	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/rainbow-cycles.tex
-	cp build/rainbow-cycles.pdf $(ERDOS811_DIR)/rainbow-cycles.pdf
+	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/$@.tex
+	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/$@.tex
+	cp build/$@.pdf $(ERDOS811_DIR)/$@.pdf
 
 divisibility:
 	mkdir -p build

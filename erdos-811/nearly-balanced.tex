@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,tikz}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{496378}
+\definecolor{c0}{HTML}{007975}
+\definecolor{c1}{HTML}{C2550D}
+\definecolor{c2}{HTML}{C92551}
+\definecolor{c3}{HTML}{174DC3}
+\definecolor{c4}{HTML}{8450B0}
+\definecolor{c5}{HTML}{4B7624}
+\definecolor{c6}{HTML}{9E6F00}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={A rainbow triangle and four-cycle sharing one vertex in balanced seven-colourings},
+ pdfauthor={Kiwon Choi},pdfsubject={A seven-edge case of the balanced rainbow problem},
+ pdfkeywords={rainbow subgraphs, balanced edge-colourings, Erdos problem 811, integer certificates}}
+\makeatletter
+\newcommand{\ps@opening}{%
+  \let\@oddhead\@empty
+  \def\@oddfoot{{\footnotesize\sffamily\color{muted}Extremal graph theory\quad / \quad Balanced edge-colourings}%
+    \hfil{\sffamily\bfseries\color{ink}\thepage}}}
+\newcommand{\ps@rainbow}{%
+  \ps@opening
+  \def\@oddhead{\vbox{\hbox to \textwidth{%
+    {\small\sffamily\color{ink}Nearly balanced seven-colourings}\hfil
+    {\footnotesize\sffamily\color{teal}K. CHOI\quad / \quad 30 DEC 2026}}%
+    \vskip 3pt\hrule height .35pt}}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2ex plus -.3ex}{1.2ex}{\normalfont\sffamily\bfseries\Large\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.9ex plus -.4ex}{.8ex}{\normalfont\sffamily\bfseries\large\color{teal}}}
+\makeatother
+\pagestyle{rainbow}
+\newtheoremstyle{prop}{7pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\Pals}{\mathcal{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\e}[1]{10^{-#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1.3em}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL GRAPH THEORY\quad / \quad RESEARCH NOTE
+\hfill 30 DECEMBER 2026}\par
+\vspace{2pt}\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{7pt}
+\noindent{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}
+A rainbow triangle and four-cycle sharing\\
+one vertex in balanced seven-colourings\par}
+\medskip
+\noindent{\sffamily\color{teal}Contributed by Kiwon Choi}\par
+\medskip
+\noindent\textbf{Abstract.}
+Let $H$ be the union of a triangle and a four-cycle meeting in exactly one vertex. We prove that every sufficiently large completely balanced seven-colouring of a complete graph contains a rainbow copy of $H$. More precisely, for $n\ge 10^{150}$, minimum degree at least $(1-10^{-150})n/7$ in each colour forces at least $10^{-500}n^6$ labelled copies. An integer certificate restricts the frequent colour triples of rainbow triangles through a vertex to two possible forms. A counting argument rules out one form on a large set of vertices. The other forces a common missing colour and ultimately a proper six-edge-colouring of $K_7$, which is impossible.
+
+\section{The seven-edge graph}
+A subgraph is rainbow if its edges have pairwise distinct colours.
+Erd\H{o}s and Tuza~\cite{ET} asked which graphs with $m$ edges are
+forced as rainbow subgraphs in large complete graphs with $m$ colours
+and equal colour-degrees at every vertex. We study the graph $H$
+with cycles $xuvx$ and $xyzwx$. The two cycles share only $x$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=1cm]
+\coordinate (X) at (0,0);
+\coordinate (U) at (-1.75,.84);
+\coordinate (V) at (-1.75,-.84);
+\coordinate (Y) at (1.45,.84);
+\coordinate (Z) at (2.90,0);
+\coordinate (W) at (1.45,-.84);
+\foreach \a/\b/\i/\where in {X/U/0/above,U/V/1/left,V/X/2/below,X/Y/3/above,Y/Z/4/above,Z/W/5/below,W/X/6/below}
+  \draw[line width=1.8pt,color=c\i] (\a) -- node[midway,\where,font=\sffamily\small\bfseries]{\i} (\b);
+\foreach \a/\name/\where in {U/u/left,V/v/left,X/x/above,Y/y/above,Z/z/right,W/w/below}
+  \fill[ink] (\a) circle(2.2pt) node[\where,text=ink,inner sep=5pt] {$\name$};
+\end{tikzpicture}\par
+{\small\color{muted}\textbf{Figure 1.} One labelling of $H$. The numbers denote the seven colours.}
+\end{center}
+
+\begin{thm}\label{thm:main}
+Let $n\ge 10^{150}$ and $d=n/7$. In a seven-colouring of $E(K_n)$,
+suppose every vertex has degree at least $(1-\e{150})d$ in each colour.
+Then at least $\e{500}n^6$ ordered sextuples $(x,u,v,y,z,w)$ of distinct
+vertices give a rainbow copy of $H$.
+\end{thm}
+
+We impose no condition on the other eight edges of the six vertices.
+In particular the chord $xz$ can have any colour. The constants keep the
+error estimates explicit and have not been optimized.
+
+\begin{cor}\label{cor:balanced}
+For $n=7t+1\ge10^{150}$, every completely balanced seven-colouring
+of $K_n$ contains a rainbow $H$.
+\end{cor}
+Indeed, each colour-degree is $t=(1-1/n)d$, as required.
+This answers the case of $H$ in Erd\H{o}s Problem~\#811~\cite{problem}.
+
+\caseof{Proof outline}
+The obstruction to joining the cycles is local. A four-cycle through
+$x$ excludes a complementary triple at the same vertex if both patterns
+are frequent. Sections~2--4 certify a dichotomy for these triples.
+Sections~5--6 derive its hypotheses from the colouring, and
+Sections~7--9 turn the dichotomy into a contradiction.
+
+\pg{The local alternative}\label{sec:local}
+\subsection*{Context and the colour threshold}
+Axenovich and Clemen~\cite{AC} give clique examples showing that an
+affirmative answer to the balanced problem cannot hold for all graphs.
+The seven-edge census of \texttt{6l5uar}~\cite{census} lists
+\file{Core6_222224} among its open cases at the cited revision.
+The degree sequence identifies $H$ uniquely. Deleting the vertex of
+degree four leaves the degree sequence $2,1,1,1,1$, hence a path on
+three vertices and a separate edge. The four neighbours of the deleted
+vertex are exactly the four endpoints. The disjoint graph $K_3\sqcup C_4$
+in the census has seven vertices. For another related problem, OpenAI
+Codex and Davis~\cite{CD} study two disjoint triangles in six colours.
+
+Following Wang and Yue~\cite{Wang}, let $k(G)$ be the least $r$ for which
+there is some $\varepsilon>0$ such that every sufficiently large $K_n$
+with minimum degree at least $(1-\varepsilon)n/r$ in each of $r$
+colours contains a rainbow $G$. Theorem~\ref{thm:main} gives
+\[
+                           k(H)=7.
+\]
+Indeed, fewer than seven colours cannot distinguish the edges of $H$.
+For each $r<7$ the hypothesis is nonvacuous for arbitrarily large $n$.
+On $\mathbb Z/(2rt+1)\mathbb Z$, group the $rt$ nonzero difference
+pairs $\{\pm j\}$ into $r$ classes of size $t$. Colour an edge by the
+class of its difference. Each colour-degree is $2t=(n-1)/r$.
+
+\subsection*{A finite statement about triples}
+Fix $C=\{0,\ldots,6\}$. A family $\Pals\subseteq\binom C3$ will record
+frequent colour triples of rainbow triangles through $x$. For a colour
+$c$ and a permutation $p$ of $C$ define
+\begin{align*}
+ E(p)&=\bigl\{\{g,p(g)\}:g\ne p(g)\bigr\},\\
+ R(c,p)&=\bigl\{\{c\}\cup e:e\in E(p),\ c\notin e\bigr\},\\
+ F(p)&=\bigl\{C\setminus(e\cup e'):e,e'\in E(p),\ e\cap e'=\varnothing\bigr\}.
+\end{align*}
+Call $(c,p)$ admissible if $R(c,p)\subseteq\Pals$ and
+$F(p)\cap\Pals=\varnothing$. Here $c$ will be the colour of $xz$.
+Two disjoint edges of $E(p)$ supply four distinct colours for the
+four-cycle. Its complementary triple would complete $H$ at $x$.
+
+For nonnegative weights $\lambda_{c,p}$ supported on admissible pairs set
+\[
+ L_{cgh}=\sum_{p:\,p(g)=h}\lambda_{c,p},
+ \qquad m=\sum_{c,p}\lambda_{c,p}\1_{p(c)=c}.
+\]
+\begin{lem}[Local alternative]\label{lem:local}
+If $|L_{cgh}-L_{gch}|\le\e{79}$ for all $c,g,h$ and $m\ge\e{56}$,
+then at least one of the following holds.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item[\textup{(A)}] Some colour belongs to no member of $\Pals$.
+\item[\textup{(B)}] Some pair $P\subset C$ meets every member of $\Pals$ in exactly one colour.
+\end{enumerate}
+\end{lem}
+
+\pg{Reduction to eight cases}\label{sec:cases}
+We prove Lemma~\ref{lem:local} in this section and the next.
+Assume that both (A) and (B) fail. We first fix some of the membership
+decisions for $\Pals$ by permuting the colours.
+
+\subsection*{Selecting a marked permutation}
+Record the length of the cycle containing the marked colour $c$ first
+and the other cycle lengths in increasing order. Every admissible pair
+satisfies $R(c,p)\cap F(p)=\varnothing$. Enumerating the $7\cdot7!$
+marked permutations with this test gives just three possible types with
+no fixed points, in the first three rows below. When $c$ is the unique
+fixed point, only the last row occurs. The checker verifies these
+statements independently of the certificate.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Marked type & $p(0)\,\cdots\,p(6)$ with $c=0$ & Types retained in the test\\
+\midrule
+$(4,3)$ & $6\ 5\ 4\ 2\ 3\ 0\ 1$ & All\\
+$(2,5)$ & $6\ 5\ 4\ 2\ 1\ 3\ 0$ & All except $(4,3)$\\
+$(2,2,3)$ & $6\ 5\ 4\ 2\ 3\ 1\ 0$ & All except $(4,3)$ and $(2,5)$\\
+$(1,3,3)$ & $0\ 6\ 5\ 2\ 1\ 3\ 4$ & All with exactly one fixed point\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If a derangement occurs with positive weight, take the first such type
+in the table. Otherwise, writing $f(p)$ for the number of fixed points,
+\[
+ 0\le \sum_{c,p}\lambda_{c,p}(f(p)-1)
+   =\sum_{c,g}(L_{cgg}-L_{gcg})\le 49\cdot\e{79}.
+\]
+The second sum of $L$-entries counts every weight once, since each
+permutation has a unique preimage of the mark. Discard all terms with
+$f(p)\ge2$, losing at most $5\cdot\e{78}$ in total. As $m\ge\e{56}$,
+some positive term still fixes its mark, so the last row applies.
+In \emph{every} row, the remaining weights have fixed-mark mass at least
+$\e{57}$ and symmetry error at most $\e{76}$. Relabel their colours
+simultaneously to take the chosen marked pair to the representative.
+This is possible by matching equal-length cycles, starting at the marks.
+
+\subsection*{The five subcases for type \texorpdfstring{$(2,5)$}{(2,5)}}
+In each row, $\Pals$ must include $R$ and avoid $F$ of its representative.
+For the second row put $Q=(1\,5\,3\,2\,4)$. Then $R$ consists of $0$
+adjoined to an edge of $Q$. The triples in $F$ are $06i$ for $i$ on $Q$
+and the complements in $Q$ of its edges. We write $012$ for $\{0,1,2\}$.
+
+Failure of (A) gives a triple containing $6$. It consists of $6$ and
+two vertices of $Q$. If they are adjacent, a symmetry of $Q$ gives
+$146$. Similarly, $0$ with any diagonal gives $012$. Otherwise we can
+normalize the triple containing $6$ to $126$. As (B) fails for
+$\{0,6\}$, a triple lies entirely in $Q$. It is the complement of a
+diagonal. Reflection fixing $\{1,2\}$ setwise exchanges $1,2$ and
+$3,5$, leaving the possibilities $123,134,345$ up to symmetry.
+Up to relabelling, $\Pals$ therefore contains one of the following sets.
+\[
+ \{012\},\quad\{146\},\quad\{123,126\},\quad
+ \{126,134\},\quad\{126,345\}.
+\]
+All these symmetries preserve $R,F$ and the type restrictions.
+The other three rows need no extra conditions.
+
+\pg{An integer certificate for the local alternative}\label{sec:cert}
+Each of the eight cases starts with a list of required and forbidden
+triples and the type restriction from Section~\ref{sec:cases}. Keep every
+marked permutation compatible with those decisions. At an internal
+node, test membership of a triple $T$ in $\Pals$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If $T$ is present, delete the pairs for which $T\in F(p)$.
+\item If $T$ is absent, delete the pairs for which $T\in R(c,p)$.
+\end{itemize}
+For the true family $\Pals$ both rules preserve all pairs still carrying
+positive weight along its path. A leaf may still allow extra pairs.
+
+\subsection*{The inequality at a leaf}
+The certificate supplies $147=\binom72\cdot7$ integers $b_{cgh}$
+indexed by $c<g$ and $h\in C$. Extend them by $b_{gch}=-b_{cgh}$
+and $b_{cch}=0$. The program verifies $\abs{b_{cgh}}\le10^5$ and,
+for every pair remaining at the leaf,
+\begin{equation}\label{eq:score}
+                      \sum_{g\in C} b_{cg,p(g)}\ \ge\ \1_{p(c)=c}.
+\end{equation}
+With primes denoting the weights and quantities after the possible
+discard in Section~\ref{sec:cases}, multiplication by $\lambda'_{c,p}$
+and summation yield the contradiction
+\begin{align*}
+ \e{57}\le m' &\le \sum_{c<g}\sum_{h\in C} b_{cgh}(L'_{cgh}-L'_{gch})\\
+             &\le 147\cdot10^5\cdot\e{76}<\e{57}.
+\end{align*}
+This proves Lemma~\ref{lem:local} subject only to the finite checks
+specified here and in Section~\ref{sec:files}.
+
+\subsection*{Why the orientation check works}
+For fixed $c$, group the permutations by their undirected cycles,
+including fixed points and transpositions. All members of a group have
+the same $R$, $F$, marked type and right side in~\eqref{eq:score}.
+Their scores can be minimized one cycle at a time.
+
+Indeed, on a cycle of length at least three, row $g$ can take column
+$p(g)$ or $p^{-1}(g)$. Switching to the second choice displaces
+$p^{-2}(g)$ and forces that row to switch too. This is the binary
+exact-cover argument of~\cite[Lemma 3.2]{switch}. An odd cycle therefore
+switches as a whole. An even cycle has two alternating blocks.
+Switching just one block gives separate transpositions, changing the
+undirected cycle. Within the group the two blocks must switch together.
+
+Thus a cycle $v_0,\ldots,v_{\ell-1}$ contributes the smaller of
+\[
+ \sum_{j=0}^{\ell-1} b_{c v_j v_{j+1}}
+ \quad\text{and}\quad
+ \sum_{j=0}^{\ell-1} b_{c v_j v_{j-1}},
+\]
+with subscripts on $v$ read modulo $\ell$. For $\ell=1,2$ the sums
+coincide. The program also evaluates~\eqref{eq:score} directly on
+\emph{every} surviving orientation and checks that the minimum agrees.
+
+\pg{Triangles through a typical vertex}\label{sec:typical}
+Assume Theorem~\ref{thm:main} fails. Write $V=V(K_n)$ and let
+$\chi(ab)$ denote the colour of $ab$. Set
+$A_i(x)=\{z:\chi(xz)=i\}$, excluding $x$ itself. The lower degree
+bound, summed over the other six colours, also gives an upper bound.
+In particular
+\[
+ \left|\frac{|A_i(x)|}{d}-1\right|\le\e{148},
+ \qquad d=n/7,\quad 1/d\le7\cdot\e{150}.
+\]
+Fix $x$ and abbreviate $A_i(x)$ to $A_i$. Count ordered pairs by
+\[
+ M_{ijh}=d^{-2}\#\{(z,y)\in A_i\times A_j:z\ne y,\ \chi(zy)=h\}.
+\]
+We have $M_{ijh}=M_{jih}$. Both $\sum_hM_{ijh}$ and $\sum_jM_{ijh}$
+are within $\e{145}$ of one. For the former, subtract the diagonal
+from $A_i\times A_j$. For the latter, sum the colour-$h$ degrees over
+$z\in A_i$, subtracting the edge to $x$ when $h=i$.
+In both cases the relative error is bounded by
+$(1+\e{148})(\e{148}+1/d)+\e{148}<\e{145}$.
+
+\subsection*{Good roots}
+Call $x$ good if fewer than $\e{280}d^5$ rainbow copies start at $x$
+and at least $\e{54}d^2$ monochromatic triangles contain $x$.
+Triangles are counted without ordering their other two vertices.
+Fewer than $7^5\cdot\e{220}n$ vertices violate the first condition by our
+assumption on the total number of copies.
+
+Let $B$ be the set violating the second condition. Suppose
+$|B|\ge\e{16}n$. Every set of $10^5$ vertices contains a monochromatic
+triangle. Indeed the bounds $r_1=3$ and $r_s=s(r_{s-1}-1)+2$ give
+$r_7=13701$ by looking at the most frequent colour at one vertex
+and applying induction in its neighbourhood if that colour is absent
+there. Counting subsets of $B$ of size $10^5$ through their triangles
+gives at least
+\[
+   \binom{|B|}{3}\bigg/\binom{10^5}{3}
+       \ \ge\ \frac{|B|^3}{2\cdot10^{15}}
+       \ >\ |B|\e{54}d^2
+\]
+monochromatic triangles, impossible by the definition of $B$.
+Thus fewer than $2\cdot\e{16}n$ vertices are not good.
+
+\subsection*{Two views of an edge}
+For a good $x$, put $\tau=\e{90}$. Let $\Pals_x$ consist of the
+colour triples occurring on at least $\tau d^2$ rainbow triangles
+through $x$. At most $35\tau d^2$ rainbow triangles through $x$
+have a triple outside $\Pals_x$. For $z\in A_c$ put
+\[
+ B^z_{gh}=d^{-1}\#\{y\notin\{x,z\}:\chi(xy)=g,\ \chi(zy)=h\}.
+\]
+Each row and column sum differs from one by at most $\e{147}$.
+Divide by $1+\e{147}$, then fill the row and column deficits $r_g,s_h$
+by adding $r_gs_h/D$ to entry $(g,h)$, where $D$ is their common
+total. If $D=0$ add nothing. Each deficit is at most $2\cdot\e{147}$,
+so the resulting doubly stochastic matrix $Q^z$ differs from $B^z$
+by at most $\e{145}$ in each entry.
+
+\pg{From four-cycles to forbidden triples}\label{sec:admiss}
+The two views of each edge give permutation weights. We show that
+the weights can be made admissible without losing the two bounds of
+Lemma~\ref{lem:local}. The role of the common vertex is crucial here.
+We count both cycles through the same good root $x$.
+
+\subsection*{The weights}
+Write $Q^z$ as a convex combination of permutation matrices,
+\[
+ Q^z_{gh}=\sum_{p:\,p(g)=h}a_{z,p},
+ \qquad a_{z,p}\ge0,\qquad \sum_p a_{z,p}=1.
+\]
+For completeness, in a nonnegative matrix with all row and column
+sums equal to a common positive number, any $s$ rows meet at least
+$s$ columns in the support, by counting their mass. Hall's theorem
+gives a positive permutation diagonal. Subtract its minimum entry
+along that diagonal. The margins remain equal and at least one
+positive entry disappears, so iteration proves the decomposition.
+
+Set $\lambda^0_{c,p}=d^{-1}\sum_{z\in A_c}a_{z,p}$. Then
+\[
+ L^0_{cgh}=d^{-1}\sum_{z\in A_c}Q^z_{gh},\qquad
+ \abs{L^0_{cgh}-M_{cgh}}\le\e{143}.
+\]
+In particular $\sum_c L^0_{ccc}$ is within $\e{141}$ of twice the
+number of monochromatic triangles through $x$ divided by $d^2$.
+Drop all weights smaller than $2\tau$, losing at most
+$7\cdot 7!\cdot 2\tau<\e{85}$. Fix a remaining pair $(c,p)$.
+
+\caseof{Required triples}
+For distinct $c,g,p(g)$ the number of triangles through $x$ in those
+colours is at least $M_{cg,p(g)}d^2\ge(2\tau-\e{143})d^2$.
+There is no double counting since the neighbours in $A_c$ and $A_g$
+are distinguished. Hence $R(c,p)\subseteq\Pals_x$.
+
+\caseof{Forbidden triples}
+Take four distinct colours $g,p(g),h,p(h)$. For $z\in A_c$ count choices of
+$y,w\notin\{x,z\}$ with
+\[
+ (\chi(xy),\chi(zy))=(g,p(g)),\qquad
+ (\chi(xw),\chi(zw))=(h,p(h)).
+\]
+The candidate sets are disjoint and each has size at least $d b_z$
+where $b_z=\max(0,a_{z,p}-\e{145})$. Since $\sum_{z\in A_c}b_z\ge\tau d$
+by $\lambda^0_{c,p}\ge2\tau$ and $|A_c|\le2d$,
+Cauchy--Schwarz gives at least
+$d^2\sum_{z\in A_c}b_z^2\ge\tau^2d^3/2$ ordered choices of $(y,z,w)$.
+
+If the complementary triple were in $\Pals_x$, each choice would
+admit at least $\tau d^2-3n\ge\tau d^2/2$ triangles avoiding $y,z,w$.
+Taking one ordering of each such triangle gives at least
+$\tau^3d^5/4>\e{280}d^5$ distinct labelled copies starting at $x$.
+This is impossible, so $F(p)\cap\Pals_x=\varnothing$.
+
+Thus the remaining weights are admissible with symmetry error at most
+$2(\e{143}+\e{85})<\e{79}$ and $m\ge2\cdot\e{54}-\e{141}-\e{85}>\e{56}$.
+Apply Lemma~\ref{lem:local}, assigning type (A) whenever possible and
+type (B) to the other good vertices.
+
+\pg{Few roots can have type (B)}\label{sec:B}
+Suppose at least $\e{15}n$ vertices have type (B). There are $21$
+possible pairs, so a set $X$ of at least $\e{17}n$ such vertices
+uses the same pair $P$. Write $U=C\setminus P$ and, at every vertex
+$v$, put $W_v=\bigcup_{i\in P} A_i(v)$.
+
+\subsection*{Counting between the five other colours}
+Fix $x\in X$. For $i,j\in U$, $i\ne j$, the total size of the
+ordered products $A_i\times A_j$, divided by $d^2$, is within
+$\e{143}$ of $20$. The joining edges must have colour $i$, $j$ or
+a member of $P$, with at most $70\tau d^2$ exceptions in total.
+Indeed every exception gives a rainbow triangle with a triple
+disjoint from $P$, hence outside $\Pals_x$, and each triangle has two
+orders. The corresponding upper bounds are
+\begin{align*}
+ \sum_{\substack{i,j\in U\\i\ne j}}(M_{iji}+M_{ijj})
+ &\le 2\sum_{i\in U,\,j\in C}M_{iji}\le10+\e{143},\\
+ \sum_{\substack{i,j\in U\\i\ne j}}\sum_{h\in P}M_{ijh}
+ &\le\sum_{i\in U,\,j\in C}\sum_{h\in P}M_{ijh}\le10+\e{143}.
+\end{align*}
+The first line uses symmetry. The combined slack is at most
+$3\cdot\e{143}+70\tau<\e{85}$. In particular the omitted terms satisfy
+\[
+ \sum_{i\in U,\,j\in P}\left(M_{iji}+\sum_{h\in P}M_{ijh}\right)<\e{85}.
+\]
+Hence for $y\in W_x$ and $w\notin W_x\cup\{x\}$, apart from at most
+$\e{85}d^2$ pairs, we have
+\begin{equation}\label{eq:cross}
+             \chi(yw)\notin P,\qquad \chi(yw)\ne\chi(xw).
+\end{equation}
+
+\subsection*{Two incompatible counts}
+The first part of~\eqref{eq:cross} gives
+$\sum_{y\in W_x}|W_y\setminus W_x|\le\e{85}d^2+n$, allowing $w=x$.
+Apart from $\e{42}n$ vertices $y\in W_x$, we have
+$|W_y\setminus W_x|\le\e{41}n$ and hence
+$|W_y\triangle W_x|\le\e{40}n$, since every $|W_v|$ differs from $2d$
+by at most $2\cdot\e{148}d$. Averaging these pairs $(x,y)$ over $y$
+gives one $y$ and $D\subseteq X\cap W_y$ of size at least $\e{18}n$
+such that $|W_x\triangle W_y|\le\e{40}n$ for every $x\in D$.
+
+Put $Z=V\setminus W_y$. For each $x\in D$, at most $\e{39}n^2$ pairs
+$(x',w)\in(D\setminus\{x\})\times Z$ satisfy
+$\chi(x'w)=\chi(xw)$. Indeed the symmetric difference costs at most
+$2\cdot\e{40}n^2$ pairs, and the rest are exceptions to~\eqref{eq:cross}. To see this, remove pairs with
+$x'\in W_y\setminus W_x$ or $w\in W_x\setminus W_y$.
+Then $x'\in W_x$ and $w\notin W_x\cup\{x\}$, since $D\cap Z=\varnothing$.
+Conversely, each $w\in Z$ partitions $D$ into seven colour classes,
+giving at least $|D|^2/7-|D|$ equal-colour ordered pairs. Thus
+\[
+ |Z|(|D|^2/7-|D|)\le\e{39}n^2|D|,
+\]
+which contradicts $|Z|>n/2$ and $|D|\ge\e{18}n$.
+
+\pg{One missing colour on almost all vertices}\label{sec:A}
+Let $X_0$ be the type (A) vertices. We have
+$|X_0|\ge(1-2\cdot\e{15})n$. Assign each $x\in X_0$ any colour
+$k_x$ absent from its family $\Pals_x$. Thus at most $35\tau d^2$
+rainbow triangles through $x$ use $k_x$.
+
+\subsection*{The local budget}
+Fix $x$ and write $k=k_x$. For $i\ne k$, nearly every edge between
+$A_i$ and $A_k$ has colour $i$ or $k$. In particular
+\[
+ M_{iki}+M_{ikk}\ge1-\e{86},\qquad
+ \sum_{i\ne k}M_{ikk}\le1+\e{145},
+\]
+where the second inequality uses $M_{ikk}=M_{kik}$.
+Subtract $M_{iki}$ from $\sum_jM_{iji}\le1+\e{145}$, sum over
+$i\ne k$ and use symmetry to obtain
+\begin{equation}\label{eq:budget}
+ \sum_{\substack{i,j\ne k\\i\ne j}}M_{iji}
+ =\sum_{\substack{i,j\ne k\\i\ne j}}M_{ijj}
+ \le1+\e{84}.
+\end{equation}
+The bound follows since the error is at most $6\cdot\e{86}+7\cdot\e{145}$.
+
+\subsection*{Comparing the assignments}
+Count ordered triples $(y,x,z)$ in which $y\in X_0$ and $yxz$ is
+a rainbow triangle using $k_y$. There are at most $70\tau nd^2$.
+Delete at most $\e{40}n$ vertices from $X_0$ so that for every remaining
+$x$ at most $\e{40}d^2$ pairs $(y,z)$ are counted. Call the result $X_1$.
+
+Fix $x\in X_1$. Consider $y\in X_1$ with $k_y\ne k_x$ and
+$i=\chi(xy)\ne k_x$. If $k_y\ne i$, choose $j=k_y$.
+If $k_y=i$, choose any $j\notin\{i,k_x\}$. In both cases every
+$z\in A_j(x)$ gives a triangle using $k_y$. Except for the counted
+pairs, $\chi(yz)$ must therefore be $i$ or $j$. Since $i,j$ are distinct and both differ from $k_x$, each
+nonexceptional ordered pair $(y,z)$ contributes to one of the two
+sums in~\eqref{eq:budget}. The choice of $j$ was made once for each
+$y$, so no pair is counted twice. If there are $s$ such vertices $y$,
+we get
+\[
+ s(1-\e{148})d\le(2+2\cdot\e{84}+\e{40})d^2,\qquad s<2.01d.
+\]
+Including the edges $xy$ of colour $k_x$ leaves fewer than $3.02d$
+vertices in $X_1$ with a different assignment from $x$.
+Every colour assigned on $X_1$ thus occurs at more than
+$|X_1|-3.02d>n/2$ vertices. There is just one such colour $k$.
+Write $V'=X_1$, so $|V'|\ge(1-\e{13})n$.
+
+\subsection*{Retaining edges of colour \texorpdfstring{$k$}{k}}
+On $V'$ form $J$ from the colour-$k$ edges in at most $\e{36}d$
+rainbow triangles, counted in the full graph. At each $x\in V'$ the
+test removes at most $35\tau d^2/(\e{36}d)$ edges since each rainbow
+triangle uses colour $k$ at most once. At most $7\cdot\e{13}d$ edges are lost to vertices outside $V'$.
+Adding these losses to the original degree error gives
+\[
+    \e{148}+7\cdot\e{13}+35\tau/\e{36}<\e{10}.
+\]
+Consequently, for every $x\in V'$,
+\begin{equation}\label{eq:degree}
+              (1-\e{10})d\le\deg_J(x)\le(1+\e{10})d .
+\end{equation}
+
+\pg{Seven components and a parity contradiction}\label{sec:end}
+Write $K_x=A_k(x)$ in the \emph{full} graph. If $xz\in E(J)$, then
+$\chi(xw)=\chi(zw)$ for every $w\notin K_x\cup K_z$ except at most
+$\e{36}d$ vertices. Each disagreement makes $xzw$ rainbow.
+
+\subsection*{Closed balls of radius two}
+Suppose $x,z,y$ is a path in $J$ with $y\notin K_x$, and put
+$i=\chi(xy)\ne k$. At least $(4-3\cdot\e{148})d$ vertices lie outside
+$K_x\cup K_z\cup K_y$. Apart from at most $2\cdot\e{36}d$ of them,
+\[
+                  \chi(xw)=\chi(zw)=\chi(yw).
+\]
+Even after excluding $A_i(x)$, at least $2.99d$ vertices $w$ remain.
+For each one, $j=\chi(xw)$ lies outside $\{i,k\}$ and $\chi(yw)=j$.
+The pair $(y,w)$ contributes to the second sum in~\eqref{eq:budget}.
+Choosing just one such path for each $y$ bounds the number of these
+$y$ by $(1+\e{84})d/2.99$. Thus the closed ball in $J$ satisfies
+\begin{equation}\label{eq:ball}
+       |B_2(x)|\le 1+|K_x|+(1+\e{84})d/2.99<1.34d.
+\end{equation}
+
+\subsection*{Diameter at most two}
+For vertices at distance one or two, both neighbourhoods lie in
+one closed ball of radius two, centred at an endpoint or the midpoint,
+respectively. By~\eqref{eq:degree} and~\eqref{eq:ball} they share more
+than $0.65d$ neighbours. On a shortest path $a,b,c,e$ of length three,
+the sets $N_J(a)\cap N_J(c)$ and $N_J(e)\cap N_J(c)$ each occupy
+more than half of $N_J(c)$. Their intersection shortens the path.
+Hence each component has diameter at most two and size in
+$[(1-\e{10})d,1.34d)$.
+
+\subsection*{Colours between components}
+For $x$ in a component $D$, at most $\e{9}d$ original colour-$k$
+neighbours lie outside $D$, by~\eqref{eq:degree}. For $x,x'\in D$
+follow a path of length at most two. Outside $D$ we have
+$\chi(xw)=\chi(x'w)$ with fewer than $4\cdot\e{9}d$ exceptions, counting
+external colour-$k$ neighbours at up to three vertices and disagreements
+on up to two edges.
+
+For distinct components $D,E$, choose $x,x'$ uniformly from $D$ and
+$w,w'$ uniformly from $E$, all independently. Comparing $xw$ and
+$x'w'$ via $x'w$, their colours differ with probability below $\e{7}$.
+Thus the colour proportions $q_i$ between $D$ and $E$ satisfy
+$\max_i q_i\ge\sum_i q_i^2>1-\e{7}$. The dominant colour has proportion
+above $0.999$ and cannot be $k$.
+
+There are at least two components by the size bounds. Counting dominant
+edges gives $0.999|D||E|\le(1+\e{148})d|D|$, so every component has
+size between $0.99d$ and $1.01d$. Since together they cover between
+$(1-\e{13})7d$ and $7d$ vertices, there are exactly seven.
+Colour each edge of the complete graph on these seven components
+by the dominant colour of the corresponding pair. If two edges at
+$D$ had the same colour, its average degree from $D$ into those two
+components would be at least $2\cdot0.999\cdot0.99d$, exceeding
+$(1+\e{148})d$. So each of the six colours other than $k$ appears
+exactly once at every component. Each would give a perfect matching
+on seven vertices.
+This parity contradiction proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\pg{Reproducing the finite proof}\label{sec:files}
+The \href{https://github.com/ckw1140/pancake/tree/main/erdos-811}{companion directory}
+contains the certificate and both checkers. From that directory run the following with Python
+3.10 or later. Both commands use only the standard library.
+\begin{verbatim}
+python3 -I -B verify_811_c3_c4.py
+python3 -I -B check_bounds.py
+\end{verbatim}
+Compare the concatenated output with \file{checked.txt}.
+The first command verifies Lemma~\ref{lem:local}. The second checks
+the numerical margins of the proof with rational arithmetic.
+The deductions about large graphs in Sections~\ref{sec:typical}--\ref{sec:end}
+are proved in the text.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Enumeration & Count & Certificate & Count\\
+\midrule
+Marked permutations & 35,280 & Trees & 8\\
+$R\cap F=\varnothing$ & 24,255 & Leaves & 1,194\\
+Orientation groups & 11,977 & Group inequalities & 1,250,077\\
+Witness pairs for $(2,5)$ & 150 & Individual inequalities & 1,944,244\\
+Symmetries of $Q$ & 10 & Maximum $|b_{cgh}|$ & 97,633\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\caseof{Reading the certificate}
+The eight trees in \file{cert_811_c3_c4.json} follow the table in
+Section~\ref{sec:cases}, expanding the second row in the displayed order.
+The leaf counts are $34,33,72,73,57,73,793,59$.
+An internal node is a list of the triple index, the inclusion subtree
+and the exclusion subtree. The 35 triples have zero-based lexicographic
+indices. A leaf lists $b_{cgh}$ in lexicographic order on $(c,g,h)$ with
+$c<g$. The optional \file{generate.py} uses NumPy and SciPy to search
+for certificates. No floating-point output enters the verification.
+
+\caseof{Provenance}
+The original certificate was unavailable. We reconstructed it from
+the finite lemma. The table reports the counts for the
+\href{https://github.com/ckw1140/pancake/blob/main/erdos-811/cert_811_c3_c4.json}{distributed certificate}.
+AI tools assisted with the proof, computation and writing.
+The proof awaits independent review. We make no priority claim.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt plus 1pt}
+\bibitem{AC} M.~Axenovich and F.~C.~Clemen.
+\href{https://doi.org/10.1002/jgt.23063}{Rainbow subgraphs in edge-colored complete graphs:
+Answering two questions by Erd\H{o}s and Tuza}.
+\emph{J. Graph Theory} \textbf{106} (2024), 57--66.
+\bibitem{problem} T.~F.~Bloom.
+\href{https://www.erdosproblems.com/811}{Erd\H{o}s Problem \#811}.
+\bibitem{ET} P.~Erd\H{o}s and Zs.~Tuza.
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{Rainbow subgraphs in edge-colorings of complete graphs}.
+\emph{Ann. Discrete Math.} \textbf{55} (1993), 81--88.
+\bibitem{census} \texttt{6l5uar}.
+\href{https://github.com/6l5uar/erdos-811/blob/5db4b4afd3ff44381bc9bcc787006103b23d3dde/research/v1_5/README.md}{Erd\H{o}s Problem \#811, seven-edge census}.
+GitHub, revision \texttt{5db4b4a}, 2026.
+\bibitem{CD} OpenAI Codex and C.~Davis.
+\href{https://itsdavis.com/solved-conjectures/results/erdos-tuza-rainbow-triangles/}{Erd\H{o}s--Tuza's rainbow disjoint-triangles problem},
+12 December 2026.
+\bibitem{Wang} G.~Wang and J.~Yue.
+\href{https://hexagonmath.org/2612.09175v1}{The growth of the Erd\H{o}s--Tuza rainbow threshold}.
+Hexagon \texttt{2612.09175v1}, 2026.
+\bibitem{switch} \texttt{ckw1140}.
+\href{https://github.com/ckw1140/pancake/tree/60882b1774ead9c056f8c019b1e5b54f69d0c980/transferable-lemmas}{From local obstructions to exact structure},
+\S3, GitHub, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

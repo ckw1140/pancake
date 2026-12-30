@@ -1,6 +1,6 @@
 # Rainbow triangles and four-cycles in balanced edge-colourings
 
-[12-page paper](rainbow-cycles.pdf) · [TeX](rainbow-cycles.tex) · [Korean original](Erdos811-RainbowCycles.ko.pdf) · [한국어 검증 기록](rainbow-cycles.ko.md) · [Research index](../README.md) · [Reproduce](#reproduce)
+[12-page paper](rainbow-cycles.pdf) · [TeX](rainbow-cycles.tex) · [Korean verification guide](rainbow-cycles.ko.md) · [Research index](../README.md) · [Reproduce](#reproduce)
 
 **Two families in Erdős problem #811 · Research draft of 30 December 2026 · Awaiting independent review**
 
@@ -24,9 +24,9 @@ The [cited census](https://github.com/6l5uar/erdos-811/blob/5db4b4afd3ff44381bc9
 
 ## Certificate provenance
 
-**The English paper uses the checked data below.** The [Korean original](Erdos811-RainbowCycles.ko.pdf#page=6) is archived unchanged. The ZIP and both JSON files mentioned on its page 6 did not accompany it. We reconstructed [Lemma 1](cert_811_fan_59.json) and reused the [reconstructed certificate for Lemma 2](cert_811_c3_c4.json) from the earlier study. Different branch orders and coefficients give different tree sizes. The Korean columns are transcribed run statistics, which we could not reproduce from the original files.
+[Page 6 of the paper](rainbow-cycles.pdf#page=6) reports the verified counts below. The earlier draft came without its two JSON certificates. We reconstructed [Lemma 1](cert_811_fan_59.json) and reused the [reconstructed certificate for Lemma 2](cert_811_c3_c4.json) from the earlier study. Different branch orders and coefficients give different tree sizes. The draft columns show the counts reported for the original runs, whose files were unavailable.
 
-| Check | Lemma 1, Korean | Lemma 1, here | Lemma 2, Korean | Lemma 2, here |
+| Check | Lemma 1, draft | Lemma 1, here | Lemma 2, draft | Lemma 2, here |
 | --- | ---: | ---: | ---: | ---: |
 | Trees | 11 | 11 | 8 | 8 |
 | Leaves | 704 | 667 | 1,102 | 1,194 |

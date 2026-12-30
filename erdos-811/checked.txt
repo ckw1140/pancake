@@ -10,6 +10,6 @@ Tree 7 checked, 793 leaves
 Tree 8 checked, 59 leaves
 Leaves 1194, block checks 1250077, direct checks 1944244
 Maximum absolute coefficient 97633
-Sections 2-3 OK, seven-colour Ramsey bound 13701
-Sections 4-5 OK, cross-pair and majority margins
-Section 6 OK, diameter at most 2 and exactly 7 components under the reductions
+Sections 3-6 OK, seven-colour Ramsey bound 13701
+Sections 7-8 OK, cross-pair and majority margins
+Section 9 OK, diameter at most 2 and exactly 7 components under the reductions

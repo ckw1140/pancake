@@ -2,7 +2,7 @@
 
 [English](README.md) · [검증 방법](#검증과-빌드) · [GitHub Actions](https://github.com/ckw1140/pancake/actions/workflows/check.yml)
 
-팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 에르되시 811번의 무지개 순환 논문은 영문판과 한국어 원본을 함께 제공합니다.
+팬케이크 정렬 문제를 연구하다 얻은 아이디어가 다른 문제로 어떻게 이어졌는지 기록합니다. 각 연구의 질문과 결과, 증명에 필요한 가정, 직접 재현할 수 있는 계산을 함께 정리합니다. 논문은 영어로 제공하며, 한국어로 연구 개요와 검증 방법을 안내합니다.
 
 ## 주 연구 문제 · 덧셈표의 횡단선 수는 어떤 수로 나누어떨어질까?
 
@@ -41,8 +41,8 @@ Davis, Jedwab, Wanless, Wiebe는 [논문 9절 질문 2](https://arxiv.org/pdf/26
 
 | 연구 | 핵심 질문 | 원고 |
 | --- | --- | --- |
-| [에르되시 811번 · 균형 색칠에서 만나는 무지개 삼각형과 사각형](erdos-811/rainbow-cycles.ko.md) | 두 순환의 공통 꼭짓점으로 쓸 수 있는 점은 몇 개일까? 두 순환이 서로 떨어져 있을 때도 일곱 색을 모두 다르게 쓸 수 있을까? | [영문 논문 12쪽](erdos-811/rainbow-cycles.pdf) · [TeX](erdos-811/rainbow-cycles.tex) · [한국어 원본](erdos-811/Erdos811-RainbowCycles.ko.pdf) |
-| [에르되시 811번 · 균형 조건을 완화한 일곱 색 색칠](erdos-811/README.ko.md) | 각 색의 차수가 조금씩 달라도 한 꼭짓점을 공유하는 무지개 삼각형과 사각형이 몇 쌍이나 존재할까? | [한국어 PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) · [검증 기록](erdos-811/README.ko.md) |
+| [에르되시 811번 · 균형 색칠에서 만나는 무지개 삼각형과 사각형](erdos-811/rainbow-cycles.ko.md) | 두 순환의 공통 꼭짓점으로 쓸 수 있는 점은 몇 개일까? 두 순환이 서로 떨어져 있을 때도 일곱 색을 모두 다르게 쓸 수 있을까? | [영문 논문 12쪽](erdos-811/rainbow-cycles.pdf) · [TeX](erdos-811/rainbow-cycles.tex) · [검증 기록](erdos-811/rainbow-cycles.ko.md) |
+| [에르되시 811번 · 균형 조건을 완화한 일곱 색 색칠](erdos-811/README.ko.md) | 각 색의 차수가 조금씩 달라도 한 꼭짓점을 공유하는 무지개 삼각형과 사각형이 몇 쌍이나 존재할까? | [영문 논문 10쪽](erdos-811/nearly-balanced.pdf) · [TeX](erdos-811/nearly-balanced.tex) · [검증 기록](erdos-811/README.ko.md) |
 | [초등 아벨 2군 덧셈표의 횡단선 수와 약수](transversal-divisibility/README.md) | 순환 유형별 횡단선 수에서 2의 거듭제곱과 홀수 인수를 얼마나 보장할 수 있을까? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [단면의 합을 지정한 직사각 배열의 퍼머넌트](rectangular-permanents/README.md) | 여분의 열이 생기거나 여분의 좌표를 여러 축에 나누면 최댓값은 어떻게 달라질까? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [가중 정확 덮개와 라틴 정사각형의 횡단선](cover-extrema/README.md) | 각 행에 두 칸만 남겨 두면 횡단선을 최대 몇 개까지 보존할 수 있을까? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
@@ -132,12 +132,12 @@ print(sorted(plan.fixed), plan.count)            # [5] 4
 
 ## 검증과 빌드
 
-저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 에르되시 811번의 한국어 원본 두 편은 그대로 보존합니다. 무지개 순환 영문판과 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드합니다. 직사각 퍼머넌트는 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
+저장소 최상위 폴더에서 실행합니다. 계산 검증에는 Python 3.10 이상과 GNU Make가 필요합니다. 팬케이크 정렬 검증에는 C++17 컴파일러와 Z3도 필요합니다. 에르되시 811번 논문 두 편과 직사각 퍼머넌트 원고는 pdfLaTeX로 빌드합니다. 직사각 퍼머넌트는 공개본을 보존하기 위해 결과를 `build/rectangular-permanents.pdf`에 저장합니다. 나머지 원고는 XeLaTeX를 사용합니다.
 
 | 연구 | 계산 검증 | PDF 빌드 | 검증 자료 |
 | --- | --- | --- | --- |
 | 에르되시 811번 · 무지개 순환 | `make check-811` | `make rainbow-cycles` | [예외점 검증](erdos-811/verify_811_fan_59.py) · [전수 대조](erdos-811/replay.py) · [기대 출력](erdos-811/cycles-checked.txt) |
-| 에르되시 811번 · Core6_222224 | `make check-811` | [원본 PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) | [정수 검증기](erdos-811/verify_811_c3_c4.py) · [수치 검증](erdos-811/check_bounds.py) · [기대 출력](erdos-811/checked.txt) |
+| 에르되시 811번 · Core6_222224 | `make check-811` | `make nearly-balanced` | [정수 검증기](erdos-811/verify_811_c3_c4.py) · [수치 검증](erdos-811/check_bounds.py) · [기대 출력](erdos-811/checked.txt) |
 | 횡단선 수의 약수 | `make check-divisibility` | `make divisibility` | [검증 코드](transversal-divisibility/check.py) · [32차 자료](transversal-divisibility/order32.tsv) · [기대 출력](transversal-divisibility/checked.txt) |
 | 직사각 행렬의 퍼머넌트 | `make check-rectangular` | `make rectangular` | [계산기](rectangular-permanents/one_spare.py) · [기대 출력](rectangular-permanents/checked.txt) |
 | 팬케이크 정렬 | `make check-pancake` | `make paper` | [검증 범위](pancake-sorting/VERIFICATION.md) |
