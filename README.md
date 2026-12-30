@@ -41,7 +41,8 @@ The [six-page preprint](rectangular-permanents/rectangular-permanents.pdf) expan
 
 | Study | Central question | Manuscript |
 | --- | --- | --- |
-| [Erdős #811 · A triangle and a four-cycle sharing one vertex](erdos-811/README.md) | Must a sufficiently large balanced seven-colouring contain this rainbow graph? | [Korean PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) · [Certificate and checks](erdos-811/README.md#reproduce) |
+| [Erdős #811 · Rainbow triangles and four-cycles](erdos-811/rainbow-cycles.md) | How many vertices can be the common centre of a rainbow triangle and four-cycle? When can the cycles be disjoint? | [12-page paper](erdos-811/rainbow-cycles.pdf) · [TeX](erdos-811/rainbow-cycles.tex) · [Verification](erdos-811/rainbow-cycles.md#reproduce) |
+| [Erdős #811 · Nearly balanced seven-colourings](erdos-811/README.md) | How many copies sharing one vertex survive a small relaxation of the degree condition? | [Korean PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) · [Certificate and checks](erdos-811/README.md#reproduce) |
 | [Divisibility of transversal counts in elementary abelian 2-groups](transversal-divisibility/README.md) | Which powers of two and odd factors divide the contribution from each cycle type? | [PDF](transversal-divisibility/transversal-divisibility.pdf) · [TeX](transversal-divisibility/main.tex) |
 | [Sharp bounds for rectangular permanents with prescribed slice sums](rectangular-permanents/README.md) | How does the maximum change as we add columns or distribute spare labels among tensor axes? | [PDF](rectangular-permanents/rectangular-permanents.pdf) · [TeX](rectangular-permanents/main.tex) |
 | [Weighted exact covers and Latin transversals](cover-extrema/README.md) | How many transversals can survive if each row of a Latin square keeps only two cells? | [PDF](cover-extrema/cover-extrema.pdf) · [TeX](cover-extrema/note.tex) |
@@ -60,7 +61,7 @@ These manuscripts are research drafts. The proposed pancake bound remains open t
 3. **[Cover extrema, §§2–3](cover-extrema/README.md#from-exact-covers-to-transversals).** The same proofs appear as Lemma 2.1 and Corollary 2.2. A cell in a Latin square supplies its column and its symbol. A switch between transversals must change at least three rows, giving an upper bound across menus.
 4. **[Rectangular permanents, §§5–6 of the cover study](rectangular-permanents/README.md).** If resources may go unused, switches can also follow paths ending at spare resources. Each spare allows a group of rows to share a new option.
 5. **[Transversal divisibility, §§2–3](transversal-divisibility/README.md).** With the row bits fixed, each cycle of column and symbol constraints is a switch block. Restoring the row constraints joins cycles into components. Marking one cell fixes its whole component under any symmetry that preserves the mark and the three roles.
-6. **[Erdős #811, §2](erdos-811/README.md).** Reversing permutation cycles preserves the colour triples used by the proof. Switch blocks let the checker minimize an integer sum one cycle at a time. The checker also tests every orientation directly.
+6. **[Erdős #811, Rainbow Cycles §6](erdos-811/rainbow-cycles.md).** Reversing permutation cycles preserves the colour triples used by both proofs. Switch blocks let the checker minimize an integer sum one cycle at a time. A separate program tests every orientation directly.
 
 For example, the cover study gives a maximum of **two** surviving transversals at order six and **four** at order seven, allowing both the square and the two cells in each row to vary. The [worked example and finite checks](cover-extrema/README.md) explain why the size of a switch matters.
 
@@ -74,6 +75,7 @@ Run these commands from the repository root. The Python checks use the standard 
 
 | Study | Run checks | Inspect the evidence | Rebuild PDF |
 | --- | --- | --- | --- |
+| Erdős #811 · Rainbow cycles | `make check-811` | [Exceptional vertices](erdos-811/verify_811_fan_59.py) · [Replay](erdos-811/replay.py) · [Expected output](erdos-811/cycles-checked.txt) | `make rainbow-cycles` |
 | Erdős #811 · Core6_222224 | `make check-811` | [Integer verifier](erdos-811/verify_811_c3_c4.py) · [Numerical bounds](erdos-811/check_bounds.py) · [Expected output](erdos-811/checked.txt) | [Archived PDF](erdos-811/Erdos811-Core6_222224.ko.pdf) |
 | Transversal divisibility | `make check-divisibility` | [Enumeration](transversal-divisibility/check.py) · [Order-32 data](transversal-divisibility/order32.tsv) · [Expected output](transversal-divisibility/checked.txt) | `make divisibility` |
 | Rectangular permanents | `make check-rectangular` | [Optimizer](rectangular-permanents/one_spare.py) · [Expected output](rectangular-permanents/checked.txt) | `make rectangular` |
@@ -93,7 +95,7 @@ The tests check finite instances and selected implications. Each manuscript expl
 
 ### Build the manuscripts
 
-The PDFs are included. The Erdős #811 note is archived as supplied, without TeX source. The rectangular permanent preprint uses pdfLaTeX and the other sources use XeLaTeX. To rebuild the available sources and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
+The PDFs are included. Both Korean Erdős #811 notes are archived as supplied. The English rainbow cycles paper and the rectangular permanent preprint use pdfLaTeX. The other sources use XeLaTeX. To rebuild the available sources and run all checks on Debian or Ubuntu, install the dependencies and run the following commands.
 
 ```sh
 sudo apt-get update

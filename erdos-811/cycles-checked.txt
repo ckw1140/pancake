@@ -1,0 +1,22 @@
+Marked permutations 35280, compatible 24255, blocks 11977
+Fan tree 1 checked, 2 leaves
+Fan tree 2 checked, 8 leaves
+Fan tree 3 checked, 2 leaves
+Fan tree 4 checked, 47 leaves
+Fan tree 5 checked, 30 leaves
+Fan tree 6 checked, 130 leaves
+Fan tree 7 checked, 38 leaves
+Fan tree 8 checked, 3 leaves
+Fan tree 9 checked, 2 leaves
+Fan tree 10 checked, 67 leaves
+Fan tree 11 checked, 338 leaves
+Witnesses 720, symmetries 48, signatures 11
+Leaves 667, block checks 752731, direct checks 1172503
+Unrestricted minimum -129881 >= -129961, survivor bound 9997
+Replay c3_c4: 1194 leaves, 1944244 survivor scores
+Replay fan_59: 667 leaves, 1172503 survivor scores
+Unrestricted: 23531760 individual scores, minimum -129881
+PASS
+Seven colours: D <= 29t, at least 217 centres at t = 59
+Eight colours: 105 matchings, 14728 other derangements, 14832 permutations with one fixed point
+Disjoint cycles: Ramsey bound 13701, equation (4) contradicted for t >= 10^16

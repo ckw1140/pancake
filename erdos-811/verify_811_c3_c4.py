@@ -1,4 +1,4 @@
-"""Check Lemma 1 of the Core6_222224 note by exact integer arithmetic."""
+"""Check Lemma 1 of Core6_222224, also Lemma 2 of Rainbow Cycles."""
 
 from collections import defaultdict
 from dataclasses import dataclass
@@ -138,18 +138,24 @@ class Totals:
     largest: int = 0
 
 
-def check_tree(tree, blocks, decided, stats):
+def leaves(tree, blocks, decided):
+    """Follow both answers and keep every block consistent with each path."""
     assert type(tree) is list
     if len(tree) == 3:
         idx, yes, no = tree
         assert type(idx) is int and 0 <= idx < len(TRIPLES)
         t = TRIPLES[idx]
         assert t not in decided
-        check_tree(yes, [b for b in blocks if t not in b.forbidden], decided | {t}, stats)
-        check_tree(no, [b for b in blocks if t not in b.required], decided | {t}, stats)
+        yield from leaves(yes, [b for b in blocks if t not in b.forbidden], decided | {t})
+        yield from leaves(no, [b for b in blocks if t not in b.required], decided | {t})
         return
     assert len(tree) == len(PAIRS) * 7
-    assert all(type(v) is int and abs(v) <= 100_000 for v in tree)
+    assert all(type(v) is int for v in tree)
+    yield tree, blocks
+
+
+def check_scores(tree, blocks, stats, minimum=None):
+    """Compare the orientation minimum to every score. Return the score array."""
     stats.leaves += 1
     stats.largest = max(stats.largest, *map(abs, tree))
     b = [[[0] * 7 for g in C] for c in C]
@@ -168,16 +174,19 @@ def check_tree(tree, blocks, decided, stats):
                 forward += row[u][v]
                 backward += row[v][u]
             best += min(forward, backward)
-        assert best >= int(block.kind[0] == 1), (stats.leaves, c, block.parts)
-        # Independently expand every orientation and check (1) directly.
+        bound = int(block.kind[0] == 1) if minimum is None else minimum
+        assert best >= bound, (stats.leaves, c, block.parts)
+        # Independently expand every orientation and check its score.
         actual = None
         for p in block.members:
             score = sum(row[g][p[g]] for g in C)
-            assert score >= int(p[c] == c), (stats.leaves, c, p)
+            required = int(p[c] == c) if minimum is None else minimum
+            assert score >= required, (stats.leaves, c, p)
             if actual is None or score < actual:
                 actual = score
             stats.pairs += 1
         assert best == actual
+    return b
 
 
 def verify(trees):
@@ -189,7 +198,9 @@ def verify(trees):
     assert type(trees) is list and len(trees) == 8
     for i, (tree, (keep, decided)) in enumerate(zip(trees, roots(blocks), strict=True)):
         before = stats.leaves
-        check_tree(tree, keep, decided, stats)
+        for values, blocks_here in leaves(tree, keep, decided):
+            assert all(abs(v) <= 100_000 for v in values)
+            check_scores(values, blocks_here, stats)
         print(f"Tree {i+1} checked, {stats.leaves-before} leaves")
     print(f"Leaves {stats.leaves}, block checks {stats.blocks}, direct checks {stats.pairs}")
     print(f"Maximum absolute coefficient {stats.largest}")

@@ -4,6 +4,8 @@
 
 **Erdős problem #811, case `Core6_222224` · Research draft of 30 December 2026 · Awaiting independent peer review**
 
+For exact balance see [Rainbow triangles and four-cycles](rainbow-cycles.md) · [12-page paper](rainbow-cycles.pdf) · [TeX](rainbow-cycles.tex). It gives at least 217 possible centres at order 414 and also treats vertex-disjoint cycles. The eight-page note below gives a copy count under a weaker degree condition.
+
 The seven edges are those of $xuvx$ and $xyzwx$. All six vertices must be distinct, and all seven edge colours must differ. The other edges have no restrictions. Removing the unique vertex of degree four leaves a three-vertex path and a single edge. This distinguishes the graph from two vertex-disjoint cycles.
 
 For $n\ge 10^{150}$ put $d=n/7$. The [theorem on page 1](Erdos811-Core6_222224.ko.pdf#page=1) gives at least $10^{-500}n^6$ ordered copies in every seven-colouring of $K_n$ in which each vertex has degree at least $(1-10^{-150})d$ in each colour. In a balanced colouring with $n=7t+1$ the degree is $t=(1-1/n)d$, so this gives an affirmative answer for this graph. The [general classification](https://www.erdosproblems.com/811) remains open. The [cited seven-edge census](https://github.com/6l5uar/erdos-811/blob/5db4b4afd3ff44381bc9bcc787006103b23d3dde/research/v1_5/README.md) lists this case as open at that revision. No priority claim is made.

@@ -11,7 +11,7 @@ ERDOS811_DIR := erdos-811
 
 .PHONY: check check-pancake finite formal check-notes check-cover check-cover-update check-rectangular
 .PHONY: check-switch-core check-switches check-packing check-divisibility check-811
-.PHONY: docs paper notes cover cover-update rectangular switches packing divisibility clean
+.PHONY: docs paper notes cover cover-update rectangular switches packing divisibility rainbow-cycles clean
 
 check: check-pancake check-notes check-cover check-cover-update check-divisibility check-811
 
@@ -46,6 +46,11 @@ check-811:
 	$(PYTHON) -I -B $(ERDOS811_DIR)/check_bounds.py >> build/erdos-811-check.txt
 	diff -u $(ERDOS811_DIR)/checked.txt build/erdos-811-check.txt
 	cat build/erdos-811-check.txt
+	$(PYTHON) -B $(ERDOS811_DIR)/verify_811_fan_59.py > build/erdos-811-cycles.txt
+	$(PYTHON) -I -B $(ERDOS811_DIR)/replay.py >> build/erdos-811-cycles.txt
+	$(PYTHON) -I -B $(ERDOS811_DIR)/check_cycles.py >> build/erdos-811-cycles.txt
+	diff -u $(ERDOS811_DIR)/cycles-checked.txt build/erdos-811-cycles.txt
+	cat build/erdos-811-cycles.txt
 
 check-packing:
 	mkdir -p build
@@ -78,7 +83,13 @@ check-cover-update:
 	diff -u cover-extrema/addendum/results.txt build/cover-update-check.txt
 	cat build/cover-update-check.txt
 
-docs: paper notes cover cover-update rectangular packing divisibility
+docs: paper notes cover cover-update rectangular packing divisibility rainbow-cycles
+
+rainbow-cycles:
+	mkdir -p build
+	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/rainbow-cycles.tex
+	$(PDFLATEX) $(TEXFLAGS) $(ERDOS811_DIR)/rainbow-cycles.tex
+	cp build/rainbow-cycles.pdf $(ERDOS811_DIR)/rainbow-cycles.pdf
 
 divisibility:
 	mkdir -p build

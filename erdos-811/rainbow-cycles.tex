@@ -1,0 +1,822 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,tikz}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{496378}
+\definecolor{c0}{HTML}{007975}
+\definecolor{c1}{HTML}{C2550D}
+\definecolor{c2}{HTML}{C92551}
+\definecolor{c3}{HTML}{174DC3}
+\definecolor{c4}{HTML}{8450B0}
+\definecolor{c5}{HTML}{4B7624}
+\definecolor{c6}{HTML}{9E6F00}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Rainbow triangles and four-cycles in balanced edge-colourings},
+ pdfauthor={Kiwon Choi},pdfsubject={Two families in the balanced rainbow problem},
+ pdfkeywords={rainbow subgraphs, balanced edge-colourings, Erdos problem 811, integer certificates}}
+\makeatletter
+\newcommand{\ps@opening}{%
+  \let\@oddhead\@empty
+  \def\@oddfoot{{\footnotesize\sffamily\color{muted}Extremal graph theory\quad / \quad Balanced edge-colourings}%
+    \hfil{\sffamily\bfseries\color{ink}\thepage}}}
+\newcommand{\ps@rainbow}{%
+  \ps@opening
+  \def\@oddhead{\vbox{\hbox to \textwidth{%
+    {\small\sffamily\color{ink}Rainbow triangles and four-cycles}\hfil
+    {\footnotesize\sffamily\color{teal}K. CHOI\quad / \quad 30 DEC 2026}}%
+    \vskip 3pt\hrule height .35pt}}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2ex plus -.3ex}{1.2ex}{\normalfont\sffamily\bfseries\Large\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.9ex plus -.4ex}{.8ex}{\normalfont\sffamily\bfseries\large\color{teal}}}
+\makeatother
+\pagestyle{rainbow}
+\newtheoremstyle{prop}{7pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{prop}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\caseof}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\Pals}{\mathcal{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1.3em}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.065}
+\raggedbottom
+
+\newcommand{\marked}{\mathbf{1}_{p(c)=c}}
+\newcommand{\score}{s_b(c,p)}
+\newcommand{\Fan}{\mathcal{U}}
+\newcommand{\pool}{\mathcal{L}}
+\newcommand{\arc}[3]{\draw[line width=1.6pt,color=c#3] (#1) -- (#2);}
+\newcommand{\dotat}[1]{\fill[ink] (#1) circle(2pt);}
+\newcommand{\bigdot}[1]{\fill[ink] (#1) circle(2.7pt);}
+\newcommand{\tri}[3]{\arc{#1}{#2}{0}\arc{#2}{#3}{1}\arc{#3}{#1}{2}}
+\newcommand{\quadcycle}[4]{\arc{#1}{#2}{3}\arc{#2}{#3}{4}\arc{#3}{#4}{5}\arc{#4}{#1}{6}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\bfseries\small\color{teal}EXTREMAL GRAPH THEORY\quad / \quad RESEARCH NOTE
+\hfill 30 DECEMBER 2026}\par
+\vspace{2pt}\noindent{\color{teal}\rule{\linewidth}{1.3pt}}\par\vspace{8pt}
+\noindent{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}
+Rainbow triangles and four-cycles\\
+in balanced edge-colourings\par}
+\medskip
+\noindent{\sffamily\color{teal}Contributed by Kiwon Choi}\par
+\medskip
+\noindent\textbf{Abstract.}
+Suppose every vertex of $K_{mt+1}$ sees exactly $t$ edges of each of
+$m$ colours. We seek a triangle and a four-cycle whose seven edges
+have distinct colours. For $m=7$ and $t\ge59$, at least
+$\lceil 11t/3\rceil$ vertices can serve as their unique common vertex.
+For $m\ge8$ every vertex can do so, for every $t$. We also treat
+vertex-disjoint cycles for all fixed $m\ge7$ and sufficiently large $t$.
+Our proof encodes two-edge paths by permutations. Two finite lemmas
+for seven colours use integer certificates. The arguments for eight
+or more colours are purely combinatorial.
+
+\section{Two configurations}
+We call the colouring above \emph{balanced} and take $t$ to be a positive
+integer. A copy is \emph{rainbow} if its edges have pairwise distinct
+colours. Extra edges of the host are unrestricted. Write $H$ for the
+union of $xuvx$ and $xyzwx$ on six distinct vertices, with \emph{centre}
+$x$, and $J=C_3\sqcup C_4$ for their disjoint union on seven vertices.
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1.13cm]
+\coordinate (x) at (0,0);
+\coordinate (u) at (-1.45,.76);
+\coordinate (v) at (-1.45,-.76);
+\coordinate (y) at (1.21,.76);
+\coordinate (z) at (2.42,0);
+\coordinate (w) at (1.21,-.76);
+\tri{x}{u}{v}\quadcycle{x}{y}{z}{w}
+\foreach \a/\pos in {x/above,u/left,v/left,y/above,z/right,w/below}
+  {\dotat{\a}\node[\pos,text=ink,inner sep=5.5pt] at (\a) {$\a$};}
+\bigdot{x}
+\coordinate (a) at (6.25,0);
+\coordinate (b) at (4.8,.76);
+\coordinate (d) at (4.8,-.76);
+\coordinate (r) at (7.05,0);
+\coordinate (s) at (8.26,.76);
+\coordinate (q) at (9.47,0);
+\coordinate (p) at (8.26,-.76);
+\tri{a}{b}{d}\quadcycle{r}{s}{q}{p}
+\foreach \a in {a,b,d,r,s,q,p} {\dotat{\a}}
+\node[text=ink,font=\small\sffamily] at (.49,-1.55) {$H$\quad One common vertex};
+\node[text=ink,font=\small\sffamily] at (7.14,-1.55) {$J$\quad Disjoint cycles};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}\label{thm:H}
+In a balanced seven-colouring with $t\ge59$, at least $\lceil 11t/3\rceil$
+distinct vertices are centres of rainbow copies of $H$.
+In a balanced $m$-colouring with $m\ge8$, every vertex is such a centre.
+\end{thm}
+In particular, a balanced seven-colouring of $K_{414}$ admits at least
+217 choices of centre. The copies for different centres may overlap.
+
+\begin{thm}\label{thm:J}
+A balanced $m$-colouring contains a rainbow $J$ if $m=7$ and
+$t\ge10^{16}$, or if $m\ge8$ and $t>12(m+1)\binom{m}{3}/m$.
+\end{thm}
+
+\begin{cor}\label{cor:core}
+Every finite simple graph whose $2$-core is $H$ or $J$ has an affirmative
+answer to Erd\H{o}s Problem~\#811.
+\end{cor}
+The $2$-core is what remains after repeatedly removing vertices of
+degree at most one. The bounds are sufficient conditions. We make no
+claim of sharpness.
+
+\caseof{Guide to the proof}
+Sections~2--3 explain why a triangle and a four-cycle with disjoint
+colours can still meet twice. Sections~4--7 handle seven colours.
+Readers interested in eight or more colours can go directly from
+Section~3 to Section~8. Sections~9--10 treat $J$ and restore deleted vertices.
+
+\pg{Permutations from two-edge paths}\label{sec:paths}
+\subsection*{The balanced rainbow problem}
+Erd\H{o}s and Tuza~\cite{ET} asked whether every fixed graph $G$ with
+$m$ edges occurs as a rainbow subgraph of every sufficiently large
+balanced $m$-coloured complete graph. Examples of Axenovich and
+Clemen~\cite{AC} rule this out for many cliques. Problem~\#811~\cite{problem}
+asks which graphs have the property. The number of colours is always
+$e(G)$, even if deleting leaves reduces the graph to a smaller core.
+
+The seven-edge census~\cite{census} lists $H$ as \file{Core6_222224}
+among its open cases at the cited revision. Its degree sequence determines
+it. Removing the degree-four vertex leaves degrees $2,1,1,1,1$, so what
+remains is a three-vertex path and a separate edge. The four endpoints
+are the neighbours of the removed vertex. For $J$ with seven colours,
+the repository~\cite{disjoint} reports the smaller sufficient bound
+$t\ge1{,}285{,}577{,}868$. Theorem~\ref{thm:J} uses the same method
+as Theorem~\ref{thm:H} and also covers the extra colours needed in
+Corollary~\ref{cor:core}.
+
+\subsection*{Decomposing the path counts}
+Let $C=\{0,\ldots,m-1\}$ be the colours and $\chi$ the colouring. Fix $x$
+and put $A_i=A_i(x)=\{z:\chi(xz)=i\}$. Each $A_i$ has size $t$.
+For $z\in A_c$ define the integer matrix
+\[
+ B^z_{gh}=\#\{y\notin\{x,z\}:\chi(xy)=g,\ \chi(zy)=h\}
+              +\1_{g=h=c}.
+\]
+The virtual unit at $(c,c)$ compensates for the missing edge $xz$.
+Every row and column sums to $t$. In the bipartite support graph, any
+$k$ rows send $kt$ units to at least $k$ columns. Hall's theorem gives
+a perfect matching. Indeed, if a maximum matching missed a row, follow
+alternating paths from it. Every reached column must be matched, as
+otherwise we could augment. Their matched rows and the initial row
+would then outnumber their neighbouring columns, a contradiction.
+
+Subtract the permutation matrix of a perfect matching and repeat until
+all entries vanish. Assign a distinct contributing unit to each use
+of an entry, keeping the intermediate vertex $y$ on each real unit.
+
+This gives $t$ copies $(z,c,p)$ per $z$, with $p(g)$ the column used
+by row $g$. Repetitions count separately. There are $mt^2$ copies,
+exactly $t^2$ with each mark $c$. One copy at each $z$ uses the virtual
+unit, so its permutation fixes the mark.
+
+\subsection*{Two identities}
+Set $M_{cgh}=\sum_{z\in A_c}B^z_{gh}$. Swapping $z$ and $y$ gives
+$M_{cgh}=M_{gch}$, also true for the virtual units. For any array
+$b_{cgh}=-b_{gch}$ define the score $\score=\sum_g b_{cg,p(g)}$. Then
+\begin{equation}\label{eq:sum}
+  \sum_{\text{copies}}\score=\sum_{c,g,h} b_{cgh}M_{cgh}=0.
+\end{equation}
+Colour $i$ is fixed in $\sum_c M_{cii}=\sum_c M_{ici}=t^2$ copies,
+since each copy marked $i$ uses column $i$ once. Write $f(p)$ for the
+number of fixed points and $a_x$ for the number of monochromatic triangles
+through $x$. Summing over all copies gives
+\begin{equation}\label{eq:fixed}
+  \sum f(p)=mt^2,\qquad \sum\marked=\sum_c M_{ccc}=mt+2a_x .
+\end{equation}
+The last count includes one virtual unit per $z$ and both orders of
+the other two vertices of each monochromatic triangle through $x$.
+
+\pg{When the cycles meet twice}\label{sec:collision}
+A permutation $p$ gives a graph on the colours. Discard fixed points
+and forget directions, putting
+\[
+ E(p)=\{\{g,p(g)\}:g\ne p(g)\}.
+\]
+For a fixed $z$, let $E_z$ be the union of these edge sets over its
+$t$ copies. Thus $\{g,h\}\in E_z$ precisely when $g\ne h$ and at least
+one of $B^z_{gh},B^z_{hg}$ is positive. Define two families of triples
+\begin{align*}
+ R(c,p)&=\{\{c\}\cup e:e\in E(p),\ c\notin e\},\\
+ F(p)&=\left\{T\in\binom C3:
+    \text{two disjoint edges of } E(p) \text{ avoid }T\right\}.
+\end{align*}
+Let $\Pals_x$ be the colour triples of all rainbow triangles through $x$.
+For each copy $(z,c,p)$ we have $R(c,p)\subseteq\Pals_x$. Indeed, an
+off-diagonal arrow $g\to h$ avoiding $c$ supplies a real intermediate
+vertex $y$ with $\chi(xy)=g$ and $\chi(zy)=h$. The triangle $xzyx$
+has colours $c,h,g$.
+
+Two disjoint edges of $E_z$ supply a rainbow four-cycle $xyzwx$,
+even if they come from different copies. Their intermediate vertices
+$y,w$ must be distinct since each vertex supplies a single ordered
+pair of colours. In particular, every $T\in F(p)$ has a witnessing
+four-cycle avoiding its three colours.
+
+\subsection*{The collision rule}
+Assume that $x$ is not a centre of a rainbow $H$. If $T\in\Pals_x$
+and two disjoint edges of $E_z$ avoid $T$, then \emph{every triangle
+through $x$ with triple $T$ must contain $z$}.
+
+To see this, take the witnessing four-cycle $xyzwx$. The triangle
+cannot contain $y$ or $w$ because neither $\chi(xy)$ nor $\chi(xw)$
+belongs to $T$. If it also avoids $z$, the cycles meet only at $x$
+and their seven colours are distinct, contrary to the assumption.
+
+\subsection*{Exceptional vertices in seven colours}
+Now take $m=7$. Call $z\in A_c$ \emph{exceptional} if $E_z$ has three
+disjoint edges covering $C\setminus\{c\}$. If $T\in F(p)\cap\Pals_x$
+for a copy at $z$, the collision rule puts $z$ in a triangle with
+triple $T$. Thus $c\in T$ and $T\setminus\{c\}$ is an edge of $E_z$.
+Together with the two witnessing edges this makes $z$ exceptional.
+
+Conversely, take a matching $e_1,e_2,e_3$ at an exceptional $z$.
+The three triples $T_i=\{c\}\cup e_i$ all occur at $x$. For each $i$
+the other two matching edges avoid $T_i$. Every triangle through $x$
+with triple $T_i$ therefore contains $z$. A triple can force at most
+two such vertices, since both must lie on any one of its triangles
+through $x$. Counting incidences gives at most
+\[
+             \left\lfloor\frac{2\binom73}{3}\right\rfloor=23
+\]
+exceptional vertices. The simultaneous requirement on all three
+triples will also control the copies lost in the next section.
+
+\caseof{Example}
+Suppose $xz$ has colour 0 and the three pairs are $\{1,2\}$,
+$\{3,4\}$ and $\{5,6\}$. The last two pairs supply a four-cycle
+avoiding colours $0,1,2$. Every triangle through $x$ using precisely
+these colours must contain $z$. The same conclusion holds for
+$\{0,3,4\}$ and $\{0,5,6\}$.
+
+\pg{A certificate for exceptional vertices}\label{sec:fan}
+For a family $\Pals\subseteq\binom C3$, call $(c,p)$ \emph{admissible}
+if $R(c,p)\subseteq\Pals$ and $F(p)\cap\Pals=\varnothing$. In
+Sections~4--7, $m=7$ and $012$ denotes the set $\{0,1,2\}$, and
+similarly for other triples. Put
+\[
+       \Fan=\{012,034,056\},\qquad S=9997.
+\]
+\begin{lem}\label{lem:fan}
+Suppose $\Fan\subseteq\Pals$ and let $\pool$ consist of the admissible
+pairs with $R(c,p)\cap\Fan=\varnothing$. Consider either of the following
+choices of witness and test set.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{3pt}
+\item A pair in $\pool$ has no fixed point. Test all of $\pool$.
+\item A pair in $\pool$ has mark $0$ and exactly one fixed point.
+Test all pairs in $\pool$ having at least one fixed point.
+\end{enumerate}
+In either case an integer array $b_{cgh}=-b_{gch}$ exists with
+$\score\ge S$ on the test set and $\score\ge-13S$ on \emph{all}
+marked permutations.
+\end{lem}
+
+\begin{proof}
+The witness determines the two families $R,F$ and the number of fixed
+points. Enumerating witnesses with $R\cap F=\varnothing$ and
+$(R\cup F)\cap\Fan=\varnothing$ gives 720 possibilities. A relabelling
+preserving $\Fan$ fixes 0, permutes the three pairs and independently
+exchanges their endpoints. These 48 maps reduce the data $(f,R,F)$
+to 11 cases. For each, start with $\Fan\cup R$ present and $F$ absent.
+The tree verification in Section~\ref{sec:cert} checks the entire test set.
+
+For the unrestricted bound let $D_c(L)$ be the minimum cost of assigning
+the first $|L|$ rows, starting at zero, to the columns in $L$. Removing
+the last row gives
+\[
+ D_c(\varnothing)=0,\qquad
+ D_c(L)=\min_{h\in L}\bigl(D_c(L\setminus\{h\})+b_{c,|L|-1,h}\bigr).
+\]
+Every leaf satisfies $D_c(C)\ge-13S$ for every mark $c$.
+\end{proof}
+
+\subsection*{Eliminating exceptions}
+Suppose $t\ge59$, $x$ is not a centre, and $z_*$ is exceptional.
+Relabel so its three forced triples form $\Fan$. Take $\Pals=\Pals_x$.
+Delete the copies of all exceptional vertices, at most $23t$ copies.
+Next delete any remaining copy with $R(c,p)$ meeting $\Fan$. Its
+corresponding triangle must use $z_*$ as intermediate vertex, since
+its own $z$ survived. Its mark cannot be 0, as the edge $xz_*$ already
+has colour 0. Each of the $6t$ possible vertices $z$ uses $z_*$ only
+once. Thus the total number $D$ of deletions is at most $29t$.
+
+All survivors lie in $\pool$. If a derangement survives, use case 1.
+Otherwise $\sum(f(p)-1)=0$ by~\eqref{eq:fixed}, so at most $D$ survivors
+have two or more fixed points. The $t^2>2D$ copies marked 0 supply a
+witness for case 2. In either case~\eqref{eq:sum} gives
+\[
+       0\ge S(7t^2-D)-13SD\ge 7St(t-58)>0.
+\]
+Consequently a vertex that cannot be a centre has no exceptional vertex.
+
+\pg{An alternative for admissible pairs}\label{sec:ordinary}
+Consider the following properties of a family $\Pals\subseteq\binom C3$.
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\topsep}{4pt}
+\item[(A)] Some colour occurs in no member of $\Pals$.
+\item[(B)] Some pair of colours meets each member of $\Pals$ in exactly one colour.
+\end{description}
+
+\begin{lem}\label{lem:ordinary}
+Assume that neither \textup{(A)} nor \textup{(B)} holds. Let $\mathcal V$
+be a finite multiset of admissible pairs. Suppose that it contains
+a derangement, or that every permutation in it has exactly one fixed
+point. Then an integer array $b_{cgh}=-b_{gch}$ exists with
+\[
+         |b_{cgh}|\le10^5,\qquad
+         \score\ge\marked\quad\text{for every }(c,p)\in\mathcal V .
+\]
+\end{lem}
+
+\begin{proof}
+List the length of the cycle containing the mark first, followed by
+the other cycle lengths in increasing order. Enumerating pairs with
+$R\cap F=\varnothing$ gives just the first three types below for
+derangements. Select the earliest type represented in $\mathcal V$.
+If every permutation has one fixed point and none fixes its mark,
+$b=0$ works. Otherwise, in this second case choose a pair fixing its
+mark. Its only possible type is the last row.
+
+Relabel the chosen pair to have mark 0 and the indicated permutation,
+given in order of its values on $0,\ldots,6$. This is possible by
+matching cycles and aligning the marked elements.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Representative & Types retained\\
+\midrule
+$(4,3)$ & \texttt{6542301} & All\\
+$(2,5)$ & \texttt{6542130} & All except $(4,3)$\\
+$(2,2,3)$ & \texttt{6542310} & All except $(4,3)$ and $(2,5)$\\
+$(1,3,3)$ & \texttt{0652134} & Exactly one fixed point\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The representative forces $R$ present and $F$ absent. Only type
+$(2,5)$ requires additional witnesses. On $\{1,\ldots,5\}$ take the
+cycle $Q=(1\,5\,3\,2\,4)$. The family of all triples avoiding 6
+has property (A). A second family consists of the edges of $Q$ with
+0 adjoined and its diagonals with 6 adjoined. The pair $\{0,6\}$
+witnesses (B) for it.
+
+Choose a member of $\Pals$ outside each family. These two members
+may coincide. For every one of the 150 possible ordered pairs avoiding
+$F$, a relabelling fixing 0 and 6 and preserving $R,F$ makes their
+union with $R$, as a family of triples, contain one of
+\[
+ \{012\},\quad \{146\},\quad \{123,126\},\quad
+ \{126,134\},\quad \{126,345\}.
+\]
+The first checker enumerates all permutations of the five middle
+colours, finding ten such relabellings. The replay checks the same
+coverage using rotations and reflections of $Q$. The retained types
+are unchanged. This gives eight roots, five for the second row and
+one for each other row. Section~\ref{sec:cert} verifies the required
+inequalities. Undoing the relabellings preserves the bounds.
+\end{proof}
+
+\pg{Checking the finite lemmas}\label{sec:cert}
+The two JSON certificates are part of the proof. This section describes
+how to verify them using integer arithmetic. The search that produced
+their coefficients plays no role in the deductions.
+
+\subsection*{From roots to leaves}
+Enumerate the $7\cdot7!=35{,}280$ marked permutations. Exactly 24,255
+satisfy $R\cap F=\varnothing$. In each case of Lemma~\ref{lem:fan} or
+\ref{lem:ordinary} impose the stated test-set or type restriction.
+Discard any pair requiring a known absent triple or forbidding a
+known present one. In Lemma~\ref{lem:fan}, also discard pairs with
+$R\cap\Fan\ne\varnothing$ throughout.
+
+Index the 35 triples lexicographically from zero. A node $[i,Y,N]$
+asks whether triple $i$ belongs to $\Pals$. On the $Y$ branch discard
+pairs forbidding it. On the $N$ branch discard pairs requiring it.
+For any actual family, following its answers retains every pair to
+which the conclusion must apply. A leaf may be reached before all
+questions have been decided. Checking the larger surviving list
+still proves the claim.
+
+Each leaf consists of the 147 integers $b_{cgh}$ with $c<g$ in
+lexicographic order on $(c,g,h)$. Set $b_{gch}=-b_{cgh}$ and
+$b_{cch}=0$. For Lemma~\ref{lem:fan} check the unrestricted assignment
+bound from Section~\ref{sec:fan} and the score bound $S$ on survivors.
+For Lemma~\ref{lem:ordinary} check the coefficient cap and the
+mark-dependent lower bound on each survivor.
+
+\subsection*{Reversing cycles}
+View a permutation as an exact cover of its columns, with one choice
+per row. On a cycle of length at least three, row $g$ may use either
+$p(g)$ or $p^{-1}(g)$. Switching it forces row $p^{-2}(g)$ to switch.
+The switch blocks of~\cite[Lemma~3.2]{switch} are therefore the
+whole cycle for odd length and the two parity classes for even length.
+
+To preserve the undirected cycle both parity classes must reverse
+together. Switching only one splits the cycle into transpositions.
+Different cycles reverse independently. Fixed points and transpositions
+have no orientation choice. Thus each group has size $2^\ell$ for
+$\ell$ cycles of length at least three. The mark, $R,F$, cycle type
+and right-hand side are invariant. The minimum score is the sum of
+the separate cycle minima. The checkers verify the group sizes and
+invariants, and compare all 11,977 groups against direct enumeration
+whenever they survive at a leaf.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Certificate & Trees & Leaves & Group tests & Individual tests\\
+\midrule
+Lemma~\ref{lem:fan} & 11 & 667 & 752,731 & 1,172,503\\
+Lemma~\ref{lem:ordinary} & 8 & 1,194 & 1,250,077 & 1,944,244\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The independent replay also tries every marked permutation at every
+leaf of Lemma~\ref{lem:fan}. The minimum among the $23{,}531{,}760$
+unrestricted scores is $-129{,}881\ge-13S=-129{,}961$.
+For Lemma~\ref{lem:ordinary} the largest absolute coefficient is 97,633.
+
+\pg{Counting centres in seven colours}\label{sec:seven}
+Suppose $t\ge59$ and $x$ cannot be a centre. Section~\ref{sec:fan}
+excludes exceptional vertices. By Section~\ref{sec:collision}, every
+copy is then admissible for $\Pals_x$. Either a derangement occurs
+or, by the mean in~\eqref{eq:fixed}, every permutation has exactly
+one fixed point. If both (A) and (B) fail, Lemma~\ref{lem:ordinary}
+and~\eqref{eq:sum}--\eqref{eq:fixed} give
+\[
+          0=\sum\score\ge\sum\marked=7t+2a_x>0.
+\]
+Thus (A) or (B) holds. The next two counting arguments use only balance.
+
+\subsection*{Two colours cannot meet every rainbow triangle at a vertex}
+More generally let $m\ge7$. Suppose two colours together meet all
+rainbow triangles through $x$. Consider the $q=m-2$ other classes
+$A_i$. An edge between distinct classes $A_i,A_j$ must have colour
+$i$ or $j$, or one of the two distinguished colours. Call edges of
+the first kind \emph{repeated edges}. Charge each to the endpoint
+whose colour to $x$ it repeats. That endpoint has already used one
+edge of this colour, so the total charge is at most $qt(t-1)$.
+The two distinguished colours contribute at most $qt^2$ edges by
+counting both ends. This is impossible since
+\[
+              \binom q2 t^2>qt(t-1)+qt^2\qquad(q\ge5).
+\]
+In particular every non-centre for $m=7$, $t\ge59$ has a
+\emph{missing colour}, one absent from all rainbow triangles through it.
+
+\subsection*{Few vertices miss a colour}
+Return to $m=7$. If no vertex misses a colour the proof is complete.
+Otherwise choose any $x$ missing a colour $k$. For $y\in A_i$ with
+$i\ne k$, all $t$ edges from $y$ to $A_k$ have colour $i$ or $k$.
+Write $d_y$ for the number with colour $k$. Since $yx$ has colour $i$,
+$d_y\ge1$. Summing over the six classes gives $\sum_y d_y\le t(t-1)$
+because vertices in $A_k$ already use colour $k$ on their edge to $x$.
+
+Count ordered pairs $(y,w)\in A_i\times A_j$ with $i,j,k$ distinct.
+At $y$, colour $i$ has already been used $1+t-d_y$ times. Thus at
+most $\sum_y(d_y-1)\le t^2$ of the pairs satisfy $\chi(yw)=i$.
+By reversal at most $t^2$ satisfy $\chi(yw)=j$.
+
+\caseof{If $y$ also misses $k$}
+Choose $z\in A_k$ with $\chi(yz)=k$. Outside $A_i$ and the three
+colour-$k$ neighbourhoods of $x,y,z$ there are at least $3t+1$ vertices
+$w$. The excluded sets contain $x,y,z$. Neither $xzw$ nor $yzw$ can
+be rainbow, so $\chi(xw)=\chi(zw)=\chi(yw)=j$ for $j\ne i,k$.
+There are at most $t^2/(3t+1)<t/3$ such vertices $y$.
+
+\caseof{If $y$ misses $h\ne k$}
+Use $j=h$ when $h\ne i$, and any $j\ne i,k$ otherwise. For every
+$w\in A_j$ the triangle $xyw$ uses $h$, so $\chi(yw)$ is $i$ or $j$.
+Each such $y$ contributes $t$ distinct ordered pairs. There are at most
+$2t$ such vertices $y$.
+
+At least $6t-t/3-2t=11t/3$ vertices have no missing colour. Each can
+be a centre, proving the seven-colour part of Theorem~\ref{thm:H}.
+
+\pg{Every vertex is a centre with eight or more colours}\label{sec:eight}
+This proof uses the path decomposition and the collision rule of
+Sections~\ref{sec:paths}--\ref{sec:collision} alone. Fix $m\ge8$ and
+suppose that $x$ cannot be a centre.
+
+\subsection*{Forbidden pairs and edge capacity}
+In any subset of the non-loop arrows of a permutation, if no two
+arrows have disjoint endpoints then at most three arrows remain.
+In the equality case they form a directed triangle. Indeed, pairwise
+intersecting undirected edges form a star or a triangle. The indegree
+and outdegree are each at most one. Opposite arrows between two
+vertices already use both capacities there.
+
+Call $\{i,j\}$ \emph{forbidden at $z$} if a copy at $z$ has permutation
+$p$ for which every triple containing $i,j$ belongs to $F(p)$. By
+the collision rule, every edge between $A_i\setminus\{z\}$ and
+$A_j\setminus\{z\}$ has colour $i$ or $j$. Otherwise it completes
+a rainbow triangle at $x$ avoiding $z$.
+
+Suppose the forbidden pairs form a simple cycle of length $k\ge3$
+on the colours, with the prohibitions witnessed by one or two vertices.
+Remove those witnesses and let $r$ be the number removed from the
+$k$ classes on the cycle. Between consecutive classes there remain
+at least $kt^2-2rt$ edges. Each repeats an endpoint colour, so their
+number is at most $(kt-r)(t-1)$. The difference of the bounds is
+\[
+                kt^2-2rt-(kt-r)(t-1)=(k-r)t-r.
+\]
+This is positive for one witness. It is also positive for two witnesses
+when $k\ge4$ and $t\ge2$.
+
+\subsection*{Derangements}
+Suppose a copy at $z$ has a permutation $p$ with no fixed point.
+If $m\ge9$, deleting the endpoints of an arrow and one more colour
+loses at most five arrows, as the chosen arrow is counted at both
+ends. At least four remain, so two are disjoint. Every edge of
+$E(p)$ is therefore forbidden at $z$. Any cycle of length at least
+three gives a contradiction. If all cycles have length two, then
+$m\ge10$ and deleting any three colours still leaves at least four
+arrows. Now all pairs are forbidden, again impossible.
+
+Take $m=8$. The degree sum of any one colour on $8t+1$ vertices
+shows that $t$ is even, so $t\ge2$. If $p$ has no 3-cycle, deleting
+the endpoints of an arrow and one more colour leaves at least three
+arrows. They cannot form a directed triangle. Again all adjacent
+pairs are forbidden, leaving only four transpositions.
+
+If there is a 3-cycle, the cycle lengths are $(3,5)$ or $(2,3,3)$.
+In the former case delete one colour in each cycle. If the third
+deletion is in the 3-cycle, a four-vertex path remains in the 5-cycle.
+If it is in the 5-cycle, at least one edge remains in each cycle.
+In the latter case choose one colour from each 3-cycle. Whatever the
+third deletion, at least two cycles retain an edge. In either case all
+cross-pairs between the two chosen cycles are forbidden. They contain
+a four-cycle, contradicting the capacity bound.
+
+\clearpage
+\subsection*{The case of four transpositions}
+Each matched pair is forbidden at $z$. Deleting the pair and any third
+colour leaves two other pairs intact. Suppose two distinct vertices
+$z,z'$ give derangements. If the perfect matchings on the colours
+differ, their symmetric difference contains an alternating cycle of
+length at least four. This violates the two-witness capacity bound.
+
+If the matchings agree, choose a matched pair $\{g,h\}$ avoiding
+$c=\chi(xz)$. The two arrows $g\to h$ and $h\to g$ give distinct
+intermediate vertices, hence two triangles through $x,z$ with triple
+$\{c,g,h\}$. At least one avoids $z'$, contradicting the prohibition
+at $z'$. Thus all derangements occur at a single vertex $z$, if at all.
+
+Fix one such matching at $z$. At each $z'\ne x,z$ take the copy using
+the virtual unit. It fixes $c'=\chi(xz')$. Let $d'$ be its partner in
+the fixed matching. If $d'$ moves in this copy, its incoming and outgoing
+arrows both avoid $c'$ and have different starting rows. They produce
+two distinct rainbow triangles through $x,z'$ using $c',d'$. One avoids
+$z$, which is impossible since that pair is forbidden there.
+
+Each of the chosen $8t-1$ copies therefore has at least two fixed
+points. At most $t$ copies, all at $z$, can be derangements. This
+contradicts $\sum(f(p)-1)=0$. We have excluded derangements for
+every $m\ge8$.
+
+\subsection*{One fixed point per copy}
+By~\eqref{eq:fixed}, every copy now has precisely one fixed point.
+
+\caseof{At least nine colours}
+A rainbow triangle exists at $x$, as at most $mt(t-1)$ of the
+$\binom m2 t^2$ edges between distinct classes repeat an endpoint
+colour. Let $T$ be its triple. Choose $z$ outside the triangle with
+$\chi(xz)\in T$. There are $3t-2$ choices. In the copy using the
+virtual unit at $z$, deleting $T$ deletes the fixed point and at
+most four non-loop arrows. At least $m-1-4\ge4$ arrows remain.
+Two are disjoint, contradicting the collision rule.
+
+\caseof{Eight colours}
+For each $c$ choose $z_c\in A_c$ and its virtual copy. Consider a
+rainbow triangle at $x$ that uses $c$ and avoids $z_c$. Deleting its
+triple from the permutation leaves at least three non-loop arrows.
+No two can be disjoint by the collision rule. Thus exactly a directed
+3-cycle remains. Among the seven moving colours there is at most one
+3-cycle, since two would leave another fixed point.
+
+So at least three colours $i\ne c$ cannot occur alongside $c$ on such
+a triangle. They are the colours of that 3-cycle, or all seven other
+colours if there is no 3-cycle. Counting over $c$ gives at least
+$8\cdot3/2=12$ distinct unordered pairs. For each choose one witnessing
+order $(c,i)$. All $t(t-1)$ edges between $A_c\setminus\{z_c\}$ and $A_i$
+must repeat an endpoint colour. Different pairs count disjoint edge
+sets, exceeding the total capacity $8t(t-1)$. This proves
+Theorem~\ref{thm:H}.\hfill$\square$
+
+\subsection*{A check at the boundary}
+As a separate check, among the $8!$ permutations there are 105
+derangements consisting of four transpositions. For each of the
+other 14,728 derangements the graph of forbidden pairs contains a
+cycle. For each of the 14,832 permutations fixing a single colour $a$,
+at most four other colours occur with $a$ in triples outside $F(p)$.
+The enumeration provides a separate check of the structural argument.
+
+\pg{Separating the cycles}\label{sec:J}
+Assume the hypotheses of Theorem~\ref{thm:J} and suppose that there is
+no rainbow $J$. Now take $\Pals$ to be the family of colour triples of
+rainbow triangles \emph{anywhere} in the graph. Select one triangle for
+each $T\in\Pals$ and let $W$ be the union of their vertex sets. Then
+$|W|\le3\binom m3<mt+1$ under either hypothesis.
+
+\subsection*{Making the surviving copies admissible}
+Fix any $x\notin W$ and use the decomposition of Section~\ref{sec:paths}.
+Delete copies with $z\in W$. Also delete any copy having an off-diagonal
+arrow whose intermediate vertex lies in $W$. At each $z$ a given
+intermediate vertex occurs only once. The number $D$ of copies deleted
+therefore satisfies
+\begin{equation}\label{eq:D}
+       D\le |W|t+mt|W|\le3(m+1)\binom m3 t.
+\end{equation}
+Every survivor is admissible for $\Pals$. Indeed $R(c,p)\subseteq\Pals$
+automatically. If $T\in F(p)\cap\Pals$, the witnessing four-cycle
+avoids $W$, whereas the chosen triangle for $T$ lies in $W$.
+The colours are disjoint as well, giving a rainbow $J$.
+
+\subsection*{Eight or more colours}
+No survivor can be a derangement. For a forbidden pair of colours
+in a surviving copy, every triple containing it is absent from the
+global family $\Pals$. The one-witness cycle argument in
+Section~\ref{sec:eight} thus applies, with the stronger conclusion that
+all edges between the two classes repeat an endpoint colour. It leaves
+only the case of four transpositions when $m=8$. Take a matching
+edge $e$ avoiding the mark $c$. Then $\{c\}\cup e$ belongs to $R(c,p)$.
+Two other matching edges avoid the triple, putting it in $F(p)$ as
+well, a contradiction.
+
+By~\eqref{eq:fixed}, at most $D$ survivors have two or more fixed
+points. Write $\mathcal Q$ for the surviving copies with exactly
+one fixed point. Thus
+\[
+                         |\mathcal Q|\ge mt^2-2D .
+\]
+Suppose a copy in $\mathcal Q$ fixes colour $a$. For $T\in\Pals$
+containing $a$, deleting $T$ leaves at least $m-5$ non-loop arrows.
+No two are disjoint, by admissibility. For $m\ge9$ this rules out
+every such $T$. For $m=8$ the remaining arrows must form the unique
+3-cycle described in Section~\ref{sec:eight}. Only the four moving
+colours outside this cycle can occur with $a$ in such triples.
+
+If any copy in $\mathcal Q$ has mark $a$, at least $m-3\ge5$ of its
+non-loop arrows avoid $a$. Their distinct starting colours all appear
+with $a$ in required triples. This is impossible in either case.
+Consequently the marks and the fixed colours of $\mathcal Q$ form
+disjoint sets. Each colour occurs $t^2$ times as a mark and $t^2$
+times as a fixed point among all copies. Hence
+\[
+              2(mt^2-2D)\le 2|\mathcal Q|\le mt^2 .
+\]
+This forces $mt^2\le4D$, contradicting~\eqref{eq:D} and the assumed
+strict lower bound on $t$.
+
+\clearpage
+\subsection*{Seven colours}
+If the global family $\Pals$ satisfied (A), every vertex would miss the
+same colour. This contradicts the missing-colour count in
+Section~\ref{sec:seven}. Property (B) contradicts the edge count in
+that section at any vertex. Both counts hold without assuming the
+absence of a rainbow $H$.
+
+Now $D\le840t$ by~\eqref{eq:D}. If no derangement survives, further
+delete all survivors having at least two fixed points. There are at
+most $D$ of these by~\eqref{eq:fixed}. In either case the copies left
+meet the hypotheses of Lemma~\ref{lem:ordinary}. On each deleted copy,
+the score is at least $-6\cdot10^5$ since $b_{cch}=0$. Its contribution
+to the marked fixed-point count is at most one. Summing over the
+survivors and using~\eqref{eq:sum}--\eqref{eq:fixed} gives, for every
+$x\notin W$,
+\begin{equation}\label{eq:upper}
+       2a_x+7t\le(6\cdot10^5+1)\,2D\le1{,}008{,}001{,}680\,t.
+\end{equation}
+
+For an $r$-colouring a monochromatic triangle is guaranteed on $b_r$
+vertices, where
+\[
+            b_1=3,\qquad b_r=r(b_{r-1}-1)+2,\qquad b_7=13{,}701 .
+\]
+Indeed, some vertex has $b_{r-1}$ neighbours in the same colour.
+Their induced graph either contains an edge of that colour or uses
+at most $r-1$ colours, giving the induction.
+
+Let $s=mt+1-|W|$. Every set of 21,000 vertices outside $W$ contains
+at least 7,300 distinct monochromatic triangles. Find a triangle and
+remove one of its vertices, repeating through the step with 13,701
+vertices remaining. Each triangle outside $W$ lies in
+$\binom{s-3}{21000-3}$ such subsets and contributes three to
+$\sum_{x\notin W}a_x$. Double counting and averaging give
+\[
+ \max_{x\notin W}2a_x\ \ge\
+ \frac{6\cdot7300(s-1)(s-2)}{21000\cdot20999\cdot20998}
+ > 1.6\cdot10^{-7}t^2 ,
+\]
+using $s-2\ge7t-106\ge6t$. For $t\ge10^{16}$ this contradicts
+\eqref{eq:upper} and proves Theorem~\ref{thm:J}.\hfill$\square$
+
+\section{Restoring leaves and isolated vertices}\label{sec:peel}
+Record the order in which vertices of degree zero or one are removed
+from $G$ until its $2$-core remains. Keep $m=e(G)$ fixed. Impose the
+relevant theorem's bound for the core and also $t\ge |V(G)|-1$.
+First embed a rainbow copy of the core.
+
+Restore vertices in reverse order. If the new vertex has no neighbour
+already placed, use any unused host vertex. If it has one, choose a
+colour not yet used. Such a colour exists because at least one edge
+remains to be added. Of the $t$ neighbours of the prescribed image in
+this colour, at most $|V(G)|-2$ are occupied, excluding the image
+itself. Choose a fresh vertex. The embedding stays injective and
+rainbow at every step. This gives a finite threshold for every fixed
+$G$ in Corollary~\ref{cor:core}.\hfill$\square$
+
+\pg{Reproducing the computations}\label{sec:replay}
+The \href{https://github.com/ckw1140/pancake/tree/main/erdos-811}{companion directory}
+contains the two certificates, the checkers, the search programs and
+the recorded outputs. From that directory run the following commands
+with Python 3.10 or later. Verification uses only the standard library.
+\begin{verbatim}
+python3 -I -B verify_811_c3_c4.py
+python3 -B verify_811_fan_59.py
+python3 -I -B replay.py
+python3 -I -B check_cycles.py
+\end{verbatim}
+The first checker covers Lemma~\ref{lem:ordinary}. The second imports
+the shared enumeration, tree traversal and score checks for
+Lemma~\ref{lem:fan}. The third uses neither checker. It encodes colour
+sets as bit masks and tests each full decision path against individual
+permutations. The last program checks the numerical estimates and
+enumerates all $8!$ permutations as a cross-check of Section~\ref{sec:eight}.
+The command \file{make check-811} at the repository root also runs
+the estimates for the earlier note~\cite{earlier} and compares all
+outputs with the recorded values.
+
+\subsection*{Order of the trees}
+For \file{cert_811_fan_59.json}, take each eligible witness and form
+the tuple consisting of its fixed-point count and the sorted index
+lists of $R$ and $F$, in that order. Take the lexicographically least
+tuple under the 48 relabellings preserving $\Fan$, remove duplicates
+and sort. The eleven trees have $2,8,2,47,30,130,38,3,2,67,338$ leaves.
+
+For \file{cert_811_c3_c4.json}, follow the table in
+Section~\ref{sec:ordinary}, expanding its second row in the displayed
+order of the five extra conditions. The eight trees have
+$34,33,72,73,57,73,793,59$ leaves. The optional searches in
+\file{generate_fan.py} and \file{generate.py} use NumPy and SciPy.
+Only the integer checks are required.
+
+\subsection*{Provenance}
+This English version follows the
+\href{https://github.com/ckw1140/pancake/blob/main/erdos-811/Erdos811-RainbowCycles.ko.pdf}{Korean manuscript}.
+The original certificate files were unavailable. The counts on page~\pageref{sec:cert}
+refer to the reconstructed trees distributed here. Lemma~\ref{lem:ordinary}
+uses the same certificate as the earlier note on nearly balanced
+colourings~\cite{earlier}. AI tools assisted with the proof analysis,
+computations and writing. The manuscript awaits independent review.
+No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt plus 1pt}
+\bibitem{AC} M.~Axenovich and F.~C.~Clemen.
+\href{https://doi.org/10.1002/jgt.23063}{Rainbow subgraphs in edge-colored complete graphs:
+Answering two questions by Erd\H{o}s and Tuza}.
+\emph{J. Graph Theory} \textbf{106} (2024), 57--66.
+\bibitem{problem} T.~F.~Bloom.
+\href{https://www.erdosproblems.com/811}{Erd\H{o}s Problem \#811}.
+\bibitem{ET} P.~Erd\H{o}s and Zs.~Tuza.
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{Rainbow subgraphs in edge-colorings of complete graphs}.
+\emph{Ann. Discrete Math.} \textbf{55} (1993), 81--88.
+\bibitem{census} \texttt{6l5uar}.
+\href{https://github.com/6l5uar/erdos-811/blob/5db4b4afd3ff44381bc9bcc787006103b23d3dde/research/v1_5/README.md}{Erd\H{o}s Problem \#811, seven-edge census}.
+GitHub, revision \texttt{5db4b4a}, 2026.
+\bibitem{disjoint} \texttt{6l5uar}.
+\href{https://github.com/6l5uar/erdos-811}{Erd\H{o}s Problem \#811, seven-edge case $K_3\sqcup C_4$}.
+GitHub, accessed 30 December 2026.
+\bibitem{switch} \texttt{ckw1140}.
+\href{https://github.com/ckw1140/pancake/tree/60882b1774ead9c056f8c019b1e5b54f69d0c980/transferable-lemmas}{From local obstructions to exact structure},
+\S3, GitHub, 2026.
+\bibitem{earlier} \texttt{ckw1140}.
+\href{https://github.com/ckw1140/pancake/tree/60882b1774ead9c056f8c019b1e5b54f69d0c980/erdos-811}{Korean note and reconstructed certificate for \file{Core6_222224}}.
+GitHub, revision \texttt{60882b1}, 30 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
